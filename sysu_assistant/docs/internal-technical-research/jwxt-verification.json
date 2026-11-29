@@ -1,0 +1,2629 @@
+[
+  {
+    "method": "GET",
+    "path": "jwxt/base-info/acadyearterm/showNewAcadlist",
+    "section": "1.1 当前学期",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_keys": [
+      "acadEnddate",
+      "acadSemester",
+      "acadStartdate",
+      "acadYear",
+      "acadYearSemester",
+      "sequence"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/base-info/acadyearterm/findAcadyeartermNamesBox",
+    "section": "1.2 学期列表",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_list_len": 64,
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/base-info/school-calender/weekly",
+    "section": "1.3 周次列表",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "academicYear=2026-1",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_keys": [
+      "nowTimeWeekly",
+      "nowWeekly",
+      "weeklyList"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/base-info/school-calender",
+    "section": "1.4 周次日期范围",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "academicYear=2026-1&weekly=1",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_keys": [
+      "endTime",
+      "startTime"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/timetable-search/classTableInfo/getDateWeekly",
+    "section": "1.5 今日对应周次",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "academicYear=2026-1",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_list_len": 1,
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/base-info/campus/findCampusNamesBox",
+    "section": "1.6 字典接口",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_list_len": 5,
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/base-info/teaching-building/pull",
+    "section": "1.6 字典接口",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_list_len": 151,
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/base-info/classroom/queryclassroombymulticondition",
+    "section": "1.6 字典接口",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_list_len": 20,
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/base-info/department/findCommonDepartmentPull",
+    "section": "1.6 字典接口",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_list_len": 20,
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/base-info/codedata/findcodedataNames",
+    "section": "1.6 字典接口",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "datableNumber=97",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_list_len": 6,
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/base-info/base-category/SfqyBox",
+    "section": "1.6 字典接口",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_list_len": 6,
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/base-info/AcadyeartermSet/minorName",
+    "section": "1.6 字典接口",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "schoolYear=2026-1",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_list_len": 11,
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/timetable-search/classTableInfo/queryTodayStudentClassTable",
+    "section": "2.1 今日课程",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "academicYear=2026-1",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_list_len": 2,
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/timetable-search/classTableInfo/queryStudentClassTable",
+    "section": "2.2 指定周课表",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "academicYear=2026-1&weekly=1",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_list_len": 13,
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/timetable-search/stuTimeTabPrint/studentQuery",
+    "section": "2.4 新课表查询（学生课表打印）",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "",
+    "body": {
+      "acadYear": "2026-1",
+      "stuId": "1EAA9A9BEE4D62C3E0631F00110AAC1F",
+      "submitFlag": "1",
+      "week": "12",
+      "nothroughCourseFlag": "1"
+    },
+    "code": 200,
+    "message": null,
+    "data_keys": [
+      "timetable",
+      "weekMax"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/timetable-search/stuTimeTabPrint/query",
+    "section": "2.4 新课表查询（学生课表打印）",
+    "http": 403,
+    "content_type": "application/json",
+    "query": "",
+    "body": {
+      "acadYear": "2026-1",
+      "stuId": "1EAA9A9BEE4D62C3E0631F00110AAC1F",
+      "submitFlag": "1",
+      "week": "12",
+      "nothroughCourseFlag": "1"
+    },
+    "code": 53000012,
+    "message": "没有该接口的执行权限",
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/timetable-search/stuTimeTabPrint/output",
+    "section": "2.4 新课表查询（学生课表打印）",
+    "http": 403,
+    "content_type": "application/json",
+    "query": "",
+    "body": null,
+    "code": 53000012,
+    "message": "没有该接口的执行权限",
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/schedule/agg/classRoomUseState/week/classTimes",
+    "section": "2.5 教学班周占用",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "sumClassesID=\"2074441838349488128\"&weekTimesList=[1]` 或 `[1,2]&acadYear=2026-1&submitFlag=1&containKey=1,2,3,4,5",
+    "body": {
+      "sumClassesID": "2074441838349488128",
+      "weekTimesList": [
+        1
+      ]
+    },
+    "code": 200,
+    "message": null,
+    "data_keys": [
+      "teachingTyp-null"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/timetable-search/stuTimeTabPrint/output",
+    "section": "2.5 教学班周占用",
+    "http": 200,
+    "content_type": "application/force-download",
+    "query": "sumClassesID=\"2074441838349488128\"&weekTimesList=[1]` 或 `[1,2]&acadYear=2026-1&submitFlag=1&containKey=1,2,3,4,5",
+    "body": {
+      "sumClassesID": "2074441838349488128",
+      "weekTimesList": [
+        1
+      ]
+    },
+    "status": "binary",
+    "body_bytes": 390895
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/timetable-search/classTableInfo/selectStudentClassTable?academicYear=2026-1&weekly=12",
+    "section": "2.6 首页课表与周次辅助",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "academicYear=2026-1&weekly=12&schoolYear=2026-1",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_list_len": 9,
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/base-info/AcadyeartermSet/minorName?schoolYear=2026-1",
+    "section": "2.6 首页课表与周次辅助",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "schoolYear=2026-1&academicYear=2026-1&weekly=12",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_list_len": 11,
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/choose-course-front-server/classCourseInfo/selectCourseInfo",
+    "section": "3.1 选课阶段信息",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_keys": [
+      "code",
+      "enrolmentCode"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/choose-course-front-server/classCourseInfo/course/list",
+    "section": "3.2 选课课程列表",
+    "http": 600,
+    "content_type": "application/json",
+    "query": "",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": true,
+      "param": {
+        "semesterYear": "2026-1",
+        "selectedType": "1",
+        "selectedCate": "1",
+        "hiddenConflictStatus": "0",
+        "hiddenSelectedStatus": "0",
+        "hiddenEmptyStatus": "0",
+        "vacancySortStatus": "0",
+        "collectionStatus": "0"
+      }
+    },
+    "code": 52021100,
+    "message": "该阶段选课已经结束",
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/choose-course-front-server/classCourseInfo/course/choose",
+    "section": "3.3 选课与退课",
+    "status": "skipped_write",
+    "note": "写操作未执行，避免改动选课数据"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/choose-course-front-server/classCourseInfo/course/back",
+    "section": "3.3 选课与退课",
+    "status": "skipped_write",
+    "note": "写操作未执行，避免改动选课数据"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/choose-course-front-server/stuCollectedCourse/create",
+    "section": "3.3 选课与退课",
+    "status": "skipped_write",
+    "note": "写操作未执行，避免改动选课数据"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/choose-course-front-server/selectedCourse/updateSportsSelectedlist",
+    "section": "3.3 选课与退课",
+    "status": "skipped_write",
+    "note": "写操作未执行，避免改动选课数据"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/choose-course-front-server/selectedCourse/setTwoTier?type=类型",
+    "section": "3.3 选课与退课",
+    "http": 600,
+    "content_type": "application/json",
+    "query": "type=类型&clazzId=\"2074437648052391937\"&selectedType=\"1\"&selectedCate=\"1\"&check=true&courseId=\"205087006\"&classesID=\"2074437648052391937\"&studentFilterID=\"2072223636512141313\"&volunteerNum=1",
+    "body": {
+      "clazzId": "教学班ID",
+      "selectedType": "1",
+      "selectedCate": "1",
+      "check": true
+    },
+    "code": 50021006,
+    "message": "修改失败",
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/choose-course-front-server/electiveCourseResult/queryHistory",
+    "section": "3.4 选课结果",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 100,
+      "total": true,
+      "param": {
+        "yearTerm": "2026-1",
+        "successStatus": "1",
+        "failureStatus": "0",
+        "retiredClass": "0",
+        "waitingScreen": "0"
+      }
+    },
+    "code": 200,
+    "message": null,
+    "rows": 16,
+    "total": 16,
+    "data_keys": [
+      "rows",
+      "total"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/choose-course-front-server/stuCollectedCourse/getYearTerm",
+    "section": "3.6 新选课系统阶段与学期",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_scalar": "2026-1",
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/choose-course-front-server/postGraduateCoursesElective/additionalCourseElectiveSetting",
+    "section": "3.6 新选课系统阶段与学期",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_keys": [
+      "code",
+      "userCity"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/choose-course-front-server/schoolCourse/pageList",
+    "section": "3.7 新选课系统课程列表",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `false&param.courseName=\"\"` 或 `\"电磁场\"&param.studyCampusId=\"5063559\"&param.week / classTimes=\"3\"` / `\"5\"&param.courseUnitNum / teachingTeacherNum=\"76120\"` / `\"\"&param.hiddenSelectedStatus=\"0\"&param.teachingLanguageCode=\"\"&param.type=\"1\"&param.stuNum=\"24308152\"&param.courseNum=\"EIT363\"&param.selectedType=\"4\"&param.applyStatus=\"1\"&param.semesterYear=\"\"` 或 `\"2026-1\"",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": false,
+      "param": {
+        "courseName": "",
+        "studyCampusId": "",
+        "week": "",
+        "classTimes": "",
+        "courseUnitNum": "",
+        "teachingTeacherNum": "",
+        "hiddenSelectedStatus": "0",
+        "teachingLanguageCode": "",
+        "type": "1"
+      }
+    },
+    "code": 200,
+    "message": null,
+    "rows": 10,
+    "total": 22,
+    "data_keys": [
+      "rows",
+      "total"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/choose-course-front-server/hotCourse/selectSemester",
+    "section": "3.7 新选课系统课程列表",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `false&param.courseName=\"\"` 或 `\"电磁场\"&param.studyCampusId=\"5063559\"&param.week / classTimes=\"3\"` / `\"5\"&param.courseUnitNum / teachingTeacherNum=\"76120\"` / `\"\"&param.hiddenSelectedStatus=\"0\"&param.teachingLanguageCode=\"\"&param.type=\"1\"&param.stuNum=\"24308152\"&param.courseNum=\"EIT363\"&param.selectedType=\"4\"&param.applyStatus=\"1\"&param.semesterYear=\"\"` 或 `\"2026-1\"",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": false,
+      "param": {
+        "courseName": "",
+        "studyCampusId": "",
+        "week": "",
+        "classTimes": "",
+        "courseUnitNum": "",
+        "teachingTeacherNum": "",
+        "hiddenSelectedStatus": "0",
+        "teachingLanguageCode": "",
+        "type": "1"
+      }
+    },
+    "code": 200,
+    "message": null,
+    "data_scalar": "2026-1",
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/choose-course-front-server/electiveCourseJudge/judge/student",
+    "section": "3.7 新选课系统课程列表",
+    "http": 403,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `false&param.courseName=\"\"` 或 `\"电磁场\"&param.studyCampusId=\"5063559\"&param.week / classTimes=\"3\"` / `\"5\"&param.courseUnitNum / teachingTeacherNum=\"76120\"` / `\"\"&param.hiddenSelectedStatus=\"0\"&param.teachingLanguageCode=\"\"&param.type=\"1\"&param.stuNum=\"24308152\"&param.courseNum=\"EIT363\"&param.selectedType=\"4\"&param.applyStatus=\"1\"&param.semesterYear=\"\"` 或 `\"2026-1\"",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": false,
+      "param": {
+        "courseName": "",
+        "studyCampusId": "",
+        "week": "",
+        "classTimes": "",
+        "courseUnitNum": "",
+        "teachingTeacherNum": "",
+        "hiddenSelectedStatus": "0",
+        "teachingLanguageCode": "",
+        "type": "1"
+      }
+    },
+    "code": 53000012,
+    "message": "没有该接口的执行权限",
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/choose-course-front-server/electiveCourseJudge/teachingClass/judge",
+    "section": "3.7 新选课系统课程列表",
+    "http": 403,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `false&param.courseName=\"\"` 或 `\"电磁场\"&param.studyCampusId=\"5063559\"&param.week / classTimes=\"3\"` / `\"5\"&param.courseUnitNum / teachingTeacherNum=\"76120\"` / `\"\"&param.hiddenSelectedStatus=\"0\"&param.teachingLanguageCode=\"\"&param.type=\"1\"&param.stuNum=\"24308152\"&param.courseNum=\"EIT363\"&param.selectedType=\"4\"&param.applyStatus=\"1\"&param.semesterYear=\"\"` 或 `\"2026-1\"",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": false,
+      "param": {
+        "courseName": "",
+        "studyCampusId": "",
+        "week": "",
+        "classTimes": "",
+        "courseUnitNum": "",
+        "teachingTeacherNum": "",
+        "hiddenSelectedStatus": "0",
+        "teachingLanguageCode": "",
+        "type": "1"
+      }
+    },
+    "code": 53000012,
+    "message": "没有该接口的执行权限",
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/choose-course-front-server/exChangeStuElective/info",
+    "section": "3.7 新选课系统课程列表",
+    "http": 403,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `false&param.courseName=\"\"` 或 `\"电磁场\"&param.studyCampusId=\"5063559\"&param.week / classTimes=\"3\"` / `\"5\"&param.courseUnitNum / teachingTeacherNum=\"76120\"` / `\"\"&param.hiddenSelectedStatus=\"0\"&param.teachingLanguageCode=\"\"&param.type=\"1\"&param.stuNum=\"24308152\"&param.courseNum=\"EIT363\"&param.selectedType=\"4\"&param.applyStatus=\"1\"&param.semesterYear=\"\"` 或 `\"2026-1\"",
+    "body": null,
+    "code": 53000012,
+    "message": "没有该接口的执行权限",
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/choose-course-front-server/exChangeStuElective/exchangeStuInfo",
+    "section": "3.7 新选课系统课程列表",
+    "http": 403,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `false&param.courseName=\"\"` 或 `\"电磁场\"&param.studyCampusId=\"5063559\"&param.week / classTimes=\"3\"` / `\"5\"&param.courseUnitNum / teachingTeacherNum=\"76120\"` / `\"\"&param.hiddenSelectedStatus=\"0\"&param.teachingLanguageCode=\"\"&param.type=\"1\"&param.stuNum=\"24308152\"&param.courseNum=\"EIT363\"&param.selectedType=\"4\"&param.applyStatus=\"1\"&param.semesterYear=\"\"` 或 `\"2026-1\"",
+    "body": null,
+    "code": 53000012,
+    "message": "没有该接口的执行权限",
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/choose-course-front-server/exChangeStuElective/printList",
+    "section": "3.7 新选课系统课程列表",
+    "http": 403,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `false&param.courseName=\"\"` 或 `\"电磁场\"&param.studyCampusId=\"5063559\"&param.week / classTimes=\"3\"` / `\"5\"&param.courseUnitNum / teachingTeacherNum=\"76120\"` / `\"\"&param.hiddenSelectedStatus=\"0\"&param.teachingLanguageCode=\"\"&param.type=\"1\"&param.stuNum=\"24308152\"&param.courseNum=\"EIT363\"&param.selectedType=\"4\"&param.applyStatus=\"1\"&param.semesterYear=\"\"` 或 `\"2026-1\"",
+    "body": null,
+    "code": 53000012,
+    "message": "没有该接口的执行权限",
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/choose-course-front-server/exChangeStuElective/list",
+    "section": "3.7 新选课系统课程列表",
+    "http": 403,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `false&param.courseName=\"\"` 或 `\"电磁场\"&param.studyCampusId=\"5063559\"&param.week / classTimes=\"3\"` / `\"5\"&param.courseUnitNum / teachingTeacherNum=\"76120\"` / `\"\"&param.hiddenSelectedStatus=\"0\"&param.teachingLanguageCode=\"\"&param.type=\"1\"&param.stuNum=\"24308152\"&param.courseNum=\"EIT363\"&param.selectedType=\"4\"&param.applyStatus=\"1\"&param.semesterYear=\"\"` 或 `\"2026-1\"",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": false,
+      "param": {
+        "courseName": "",
+        "studyCampusId": "",
+        "week": "",
+        "classTimes": "",
+        "courseUnitNum": "",
+        "teachingTeacherNum": "",
+        "hiddenSelectedStatus": "0",
+        "teachingLanguageCode": "",
+        "type": "1"
+      }
+    },
+    "code": 53000012,
+    "message": "没有该接口的执行权限",
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/choose-course-front-server/selectedCourse/list",
+    "section": "3.8 新选课系统已选与历史",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize=1` / `5&param.successFlag / failureFlag / retiredFlag=\"1\"` / `\"\"` / `\"\"&pageNo / pageSize / total=1` / `20` / `false&param.successStatus / failureStatus=\"1\"` / `\"0\"&param.retiredClass / waitingScreen=\"0\"` / `\"0\"&param.courseCateCode=\"10\"",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 20
+    },
+    "code": 200,
+    "message": null,
+    "rows": 16,
+    "total": 16,
+    "data_keys": [
+      "rows",
+      "total"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/choose-course-front-server/selectedCourse/getTwoTier",
+    "section": "3.8 新选课系统已选与历史",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize=1` / `5&param.successFlag / failureFlag / retiredFlag=\"1\"` / `\"\"` / `\"\"&pageNo / pageSize / total=1` / `20` / `false&param.successStatus / failureStatus=\"1\"` / `\"0\"&param.retiredClass / waitingScreen=\"0\"` / `\"0\"&param.courseCateCode=\"10\"",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_list_len": 2,
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/choose-course-front-server/selectedCourse/sportsSelectedlist",
+    "section": "3.8 新选课系统已选与历史",
+    "http": 600,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize=1` / `5&param.successFlag / failureFlag / retiredFlag=\"1\"` / `\"\"` / `\"\"&pageNo / pageSize / total=1` / `20` / `false&param.successStatus / failureStatus=\"1\"` / `\"0\"&param.retiredClass / waitingScreen=\"0\"` / `\"0\"&param.courseCateCode=\"10\"",
+    "body": null,
+    "code": 50021000,
+    "message": "系统异常",
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/schedule/agg/commonScheduleExamTime/queryExamWeekName",
+    "section": "4.1 考试周",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "yearTerm=2025-2",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_list_len": 3,
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/examination-manage/classroomResource/queryStuEaxmInfo?code=jwxsd_ksxxck",
+    "section": "4.2 学生考试安排",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "code=jwxsd_ksxxck",
+    "body": {},
+    "code": 200,
+    "message": null,
+    "data_list_len": 2,
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/examination-manage/classroomResource/queryStuEaxmInfo",
+    "section": "4.4 新系统学生考试安排",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "acadYear=\"2026-1\"&examWeekId=\"2067400831807963137\"&examWeekName=\"10-17周结课考试\"&examDate=\"\"` 或 `\"2026-11-12\"",
+    "body": {
+      "acadYear": "2026-1",
+      "examWeekId": "2067400831807963137",
+      "examWeekName": "10-17周结课考试",
+      "examDate": ""
+    },
+    "code": 200,
+    "message": null,
+    "data_list_len": 0,
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/examination-manage/classroomResource/output",
+    "section": "4.4 新系统学生考试安排",
+    "http": 403,
+    "content_type": "application/json",
+    "query": "acadYear=\"2026-1\"&examWeekId=\"2067400831807963137\"&examWeekName=\"10-17周结课考试\"&examDate=\"\"` 或 `\"2026-11-12\"",
+    "body": null,
+    "code": 53000012,
+    "message": "没有该接口的执行权限",
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/achievement-manage/score-check/getPull",
+    "section": "5.1 成绩筛选条件",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_keys": [
+      "selectTermPull",
+      "selectTrainType",
+      "selectYearPull"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/achievement-manage/score-check/list",
+    "section": "5.2 成绩列表",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "scoSchoolYear=2025-2026&scoSemester=1&trainTypeCode=01&addScoreFlag=true",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_list_len": 13,
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/achievement-manage/score-check/getSortByYear",
+    "section": "5.3 排名与学分统计",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "scoSchoolYear / scoSemester=2025-2026` / `1&trainTypeCode=01&addScoreFlag=true",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_keys": [
+      "check",
+      "compulsorySelectList",
+      "compulsorySelectTotal",
+      "stuCredit",
+      "stuTotal"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/achievement-manage/achievement/selfPageList",
+    "section": "5.4 等级制成绩明细",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param.categoryCode=\"01\"&param.schoolSemester=\"2024-1\"&param.courseTypeCode=\"11\"&param.courseName / courseNum=\"工程\"` / `\"EIT\"&param.finalAchievement=80",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": true,
+      "param": {
+        "categoryCode": "01",
+        "schoolSemester": "2024-1",
+        "courseTypeCode": "11",
+        "courseName": "工程",
+        "courseNum": "EIT",
+        "finalAchievement": 80
+      }
+    },
+    "code": 200,
+    "message": null,
+    "rows": 0,
+    "total": 0,
+    "data_keys": [
+      "rows",
+      "total"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/achievement-manage/englishGradeAchievement/stuPageList",
+    "section": "5.5 四六级成绩",
+    "http": 600,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param={}",
+    "body": {
+      "languageLevel": "CET4",
+      "writtenExaminationTotalScore": "575",
+      "hearingScore": "164",
+      "readingScore": "220",
+      "writingScore": "191",
+      "comprehensiveScore": "0",
+      "examYear": "2025",
+      "thePastOrNextHalfYearName": "上半年",
+      "whetherMissingTest": "否",
+      "whetherViolation": "否",
+      "oralExamAchievement": "--"
+    },
+    "code": 50011000,
+    "message": "系统异常",
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/gradua-degree/graduatemsg/studentsGraduationExamination/creditHoursStu?cultureTypeCode=01",
+    "section": "5.6 毕业学分完成情况",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "cultureTypeCode=01",
+    "body": {
+      "courseCategoryNumber": "10",
+      "courseCategoryName": "公必",
+      "trainingCredit": 39.0,
+      "exemptCredit": 0.0,
+      "actualCredit": 39.0,
+      "earnedCredit": 30.0,
+      "earnedPoint": 105.2,
+      "allPoint": 3.6638,
+      "avgOblAndSpeSelPoint": 3.7,
+      "pretrialCredit": 0.0
+    },
+    "code": 200,
+    "message": null,
+    "data_list_len": 8,
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/achievement-manage/score-check/checkStuStatus",
+    "section": "5.8 新成绩模块前置状态",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_keys": [
+      "addScoreFlag"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/achievement-manage/score-check/stuCreditSitlist",
+    "section": "5.11 学分统计与成绩分布",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "semester=2026-1&pageNo / pageSize=1` / `10000&param.recordTypeCodeList=[\"01\",\"03\"]",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_list_len": 1,
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/achievement-manage/score-check/getPicPie",
+    "section": "5.11 学分统计与成绩分布",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "semester=2026-1&pageNo / pageSize=1` / `10000&param.recordTypeCodeList=[\"01\",\"03\"]",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_keys": [
+      "selectBar",
+      "selectPie"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/achievement-manage/score-check/credit-situation",
+    "section": "5.11 学分统计与成绩分布",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "semester=2026-1&pageNo / pageSize=1` / `10000&param.recordTypeCodeList=[\"01\",\"03\"]",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_list_len": 1,
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/achievement-manage/score-check/listV2",
+    "section": "5.11 学分统计与成绩分布",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "semester=2026-1&pageNo / pageSize=1` / `10000&param.recordTypeCodeList=[\"01\",\"03\"]",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_list_len": 0,
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/achievement-manage/scorePointSetting/query",
+    "section": "5.11 学分统计与成绩分布",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "semester=2026-1&pageNo / pageSize=1` / `10000&param.recordTypeCodeList=[\"01\",\"03\"]",
+    "body": {
+      "code": 200,
+      "data": [
+        {
+          "publicGetCredit": "30.0",
+          "majorGetCredit": "64.0",
+          "majorSelectGetCredit": "9.0",
+          "publicSelectGetCredit": "6.0",
+          "honorCourseGetCredit": "0.0",
+          "allGetCredit": "109.0",
+          "finishCredit": "109.0",
+          "minGraduationCredit": "170.0",
+          "publicPoint": "3.7571",
+          "majorPoint": "3.5797",
+          "majorSelectPoint": "3.8222",
+          "publicSelectPoint": "4.0000",
+          "totalPoint": "3.6638"
+        }
+      ]
+    },
+    "code": 200,
+    "message": null,
+    "rows": 117,
+    "total": 117,
+    "data_keys": [
+      "rows",
+      "total"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/gradua-degree/graduatemsg/studentsGraduationExamination/studentCourse",
+    "section": "5.12 学生四六级成绩",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param={}&param.cultureTypeCode=\"01\"&param.courseName=\"\"&param.achievementCourseNumber=\"EIT113\"&param.beforeAchievementPoint / afterAchievementPoint=\"100\"` / `\"100\"",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": true,
+      "param": {}
+    },
+    "code": 200,
+    "message": null,
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/schedule/agg/schoolOpeningCoursesSchedule/querySchoolOpeningCourses",
+    "section": "6.1 全校开课查询",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param.yearTerm / endYearTerm=\"2026-1\"` / `\"2026-1\"&param.weekDay=\"2\"&param.beginWeek / endWeek=\"1\"` / `\"16\"&param.beginLesson / endLesson=\"1\"` / `\"2\"&param.classLevelNumber=\"1\"&param.openingSchoolNumber=\"5063559\"&param.courseCategoryNumber=\"10\"&param.teachingBuildingID / classRoomID=\"2513833\"` / `\"2513901\"&param.teachingTypeNumber=\"0\"&param.openingUnitNumber=\"76120\"&param.courseName / courseNumber=\"通信\"` / `\"EIT363\"&param.teachingNum / classNumber / className=\"\"` / `\"202613729\"` / `\"\"",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": true,
+      "param": {
+        "yearTerm": "2026-1",
+        "endYearTerm": "2026-1",
+        "weekDay": "2",
+        "beginWeek": "1",
+        "endWeek": "16",
+        "beginLesson": "1",
+        "endLesson": "2",
+        "classLevelNumber": "1",
+        "openingSchoolNumber": "5063559",
+        "courseCategoryNumber": "10",
+        "teachingBuildingID": "2513833",
+        "teachingTypeNumber": "0",
+        "classRoomID": "2513901",
+        "openingUnitNumber": "76120",
+        "courseName": "通信",
+        "teachingNum": "教师编号",
+        "classNumber": "202613729",
+        "className": "教学班名称",
+        "courseNumber": "EIT363"
+      }
+    },
+    "code": 200,
+    "message": null,
+    "rows": 0,
+    "total": 0,
+    "data_keys": [
+      "rows",
+      "total"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/training-programe/courseoutline/getalloutlineinfo",
+    "section": "6.2 课程大纲",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "courseNum=EIT363&auditStatus=99&pageNo / pageSize / total=1` / `10` / `true&param.outlineCourseInfoId=\"1072333087070810112\"&id=205087006&outlineUpdateId=2097162522106798080",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_keys": [
+      "outlineInfo",
+      "principalList",
+      "scheduleList",
+      "teacherList"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/training-programe/courseoutline/showOutlineUpdataCourse",
+    "section": "6.2 课程大纲",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "courseNum=EIT363&auditStatus=99&pageNo / pageSize / total=1` / `10` / `true&param.outlineCourseInfoId=\"1072333087070810112\"&id=205087006&outlineUpdateId=2097162522106798080",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": true,
+      "param": {
+        "outlineCourseInfoId": "1072333087073819504"
+      }
+    },
+    "code": 200,
+    "message": null,
+    "rows": 0,
+    "total": 0,
+    "data_keys": [
+      "rows",
+      "total"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/base-info/courseLibrary/findById?id=205087006",
+    "section": "6.2 课程大纲",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "id=205087006&courseNum=EIT363&auditStatus=99&pageNo / pageSize / total=1` / `10` / `true&param.outlineCourseInfoId=\"1072333087070810112\"&outlineUpdateId=2097162522106798080",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_keys": [
+      "buildSchoolSemester",
+      "courseCategoryNumber",
+      "courseCategoryNumberName",
+      "courseEngName",
+      "courseKindNumber",
+      "courseName",
+      "courseNumber",
+      "coursePrincipal",
+      "courseTeachTypeNumber",
+      "courseTeachTypeNumberName",
+      "courseTypeNumber",
+      "credit",
+      "editeTime",
+      "editor",
+      "establishUnitNumber",
+      "establishUnitNumberName",
+      "faceProfession",
+      "giveLessSemtster",
+      "giveLessWayCode",
+      "id"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/training-programe/courseoutline/outlineupdateworddownload?outlineUpdateId=大纲更新ID",
+    "section": "6.2 课程大纲",
+    "http": 600,
+    "content_type": "application/json",
+    "query": "outlineUpdateId=大纲更新ID&courseNum=EIT363&auditStatus=99&pageNo / pageSize / total=1` / `10` / `true&param.outlineCourseInfoId=\"1072333087070810112\"&id=205087006",
+    "body": null,
+    "code": 51011114,
+    "message": "未查询到大纲信息",
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/schedule/agg/selfStudyClassRoom/buildingConditionPull",
+    "section": "6.3 自习教室",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "campusIdList=[\"5063559\"]&pageNo / pageSize=1` / `20&param.dateStr=\"2026-11-24\"&param.teachingBuildIDs=[\"2513833\"]&param.startClassTimes / endClassTimes=1` / `2&param.classRoomTagList=[\"003\"]",
+    "body": {
+      "campusIdList": [
+        "5063559"
+      ]
+    },
+    "code": 200,
+    "message": null,
+    "data_list_len": 5,
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/schedule/agg/selfStudyClassRoom/pageListStudyClassroom",
+    "section": "6.3 自习教室",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "campusIdList=[\"5063559\"]&pageNo / pageSize=1` / `20&param.dateStr=\"2026-11-24\"&param.teachingBuildIDs=[\"2513833\"]&param.startClassTimes / endClassTimes=1` / `2&param.classRoomTagList=[\"003\"]",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 20,
+      "param": {
+        "dateStr": "2026-11-24",
+        "teachingBuildIDs": [
+          "2513833"
+        ],
+        "startClassTimes": 1,
+        "endClassTimes": 2,
+        "classRoomTagList": [
+          "003"
+        ]
+      }
+    },
+    "code": 200,
+    "message": null,
+    "rows": 10,
+    "total": 10,
+    "data_keys": [
+      "rows",
+      "total"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/base-info/classroom/list",
+    "section": "6.7 教室列表与教室课表",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `false&param.id=null` 或 `\"1779720001578823680\"&param.schoolSemester=\"2026-1\"&param.classroomID=\"1779720001578823680\"&param.depName / teacher=\"1\"` / `\"1\"&param.title=\"0\"&param.receiveTotalNum=\"1\"&param.studyObj=\"1\"&param.nothroughCourseFlag=\"\"&param.campusId=\"5063559\"&param.teachingBuildID=\"2513833\"&param.weekOrTime=\"time\"&param.dateA / dateB=\"2026-11-24\"` / `\"2026-11-24\"&param.sectionA / sectionB=\"1\"` / `\"4\"",
+    "body": {
+      "param": {
+        "id": null
+      },
+      "pageSize": 10,
+      "pageNo": 1,
+      "total": false
+    },
+    "code": 200,
+    "message": null,
+    "rows": 10,
+    "total": 0,
+    "data_keys": [
+      "rows",
+      "total"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/schedule/agg/classRoomTab/pageList",
+    "section": "6.7 教室列表与教室课表",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `false&param.id=null` 或 `\"1779720001578823680\"&param.schoolSemester=\"2026-1\"&param.classroomID=\"1779720001578823680\"&param.depName / teacher=\"1\"` / `\"1\"&param.title=\"0\"&param.receiveTotalNum=\"1\"&param.studyObj=\"1\"&param.nothroughCourseFlag=\"\"&param.campusId=\"5063559\"&param.teachingBuildID=\"2513833\"&param.weekOrTime=\"time\"&param.dateA / dateB=\"2026-11-24\"` / `\"2026-11-24\"&param.sectionA / sectionB=\"1\"` / `\"4\"",
+    "body": {
+      "param": {
+        "id": null
+      },
+      "pageSize": 10,
+      "pageNo": 1,
+      "total": false
+    },
+    "code": 200,
+    "message": null,
+    "data_list_len": 7,
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/schedule/agg/classroomOccupy/pageCheckList",
+    "section": "6.7 教室列表与教室课表",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `false&param.id=null` 或 `\"1779720001578823680\"&param.schoolSemester=\"2026-1\"&param.classroomID=\"1779720001578823680\"&param.depName / teacher=\"1\"` / `\"1\"&param.title=\"0\"&param.receiveTotalNum=\"1\"&param.studyObj=\"1\"&param.nothroughCourseFlag=\"\"&param.campusId=\"5063559\"&param.teachingBuildID=\"2513833\"&param.weekOrTime=\"time\"&param.dateA / dateB=\"2026-11-24\"` / `\"2026-11-24\"&param.sectionA / sectionB=\"1\"` / `\"4\"",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": true,
+      "param": {
+        "campusId": "5063559",
+        "teachingBuildID": "2513833",
+        "classroomID": "2513901",
+        "weekOrTime": "time",
+        "dateA": "2026-11-24",
+        "dateB": "2026-11-24",
+        "sectionA": "1",
+        "sectionB": "4"
+      }
+    },
+    "code": 200,
+    "message": null,
+    "data_keys": [
+      "data",
+      "dateList"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/base-info/classroom/queryclassroombymulticonditionV2",
+    "section": "6.7 教室列表与教室课表",
+    "http": 403,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `false&param.id=null` 或 `\"1779720001578823680\"&param.schoolSemester=\"2026-1\"&param.classroomID=\"1779720001578823680\"&param.depName / teacher=\"1\"` / `\"1\"&param.title=\"0\"&param.receiveTotalNum=\"1\"&param.studyObj=\"1\"&param.nothroughCourseFlag=\"\"&param.campusId=\"5063559\"&param.teachingBuildID=\"2513833\"&param.weekOrTime=\"time\"&param.dateA / dateB=\"2026-11-24\"` / `\"2026-11-24\"&param.sectionA / sectionB=\"1\"` / `\"4\"",
+    "body": {
+      "param": {
+        "id": null
+      },
+      "pageSize": 10,
+      "pageNo": 1,
+      "total": false
+    },
+    "code": 53000012,
+    "message": "没有该接口的执行权限",
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/student-status/countrystu/studentRollView",
+    "section": "7.1 学籍总览",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_keys": [
+      "basicBirthday",
+      "basicExaNumber",
+      "basicIdentityNumber",
+      "basicIdentityTypeCode",
+      "basicIdentityTypeNAME",
+      "basicName",
+      "basicNameSpell",
+      "basicNationCode",
+      "basicNationNAME",
+      "basicNationalityCode",
+      "basicNationalityNAME",
+      "basicNativeCode",
+      "basicNativeNAME",
+      "basicOnceName",
+      "basicPoliticsCode",
+      "basicPoliticsNAME",
+      "basicSexCode",
+      "basicSexName",
+      "basicSign",
+      "contaArrive"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/student-status/stuFamily/showStudentFamily",
+    "section": "7.2 分页学籍记录",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param={}",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": true,
+      "param": {}
+    },
+    "code": 200,
+    "message": null,
+    "rows": 4,
+    "total": 4,
+    "data_keys": [
+      "rows",
+      "total"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/student-status/stuExperience/showStudentExperience",
+    "section": "7.2 分页学籍记录",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param={}",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": true,
+      "param": {}
+    },
+    "code": 200,
+    "message": null,
+    "rows": 3,
+    "total": 3,
+    "data_keys": [
+      "rows",
+      "total"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/student-status/abroadInformation/myStulistInformation",
+    "section": "7.2 分页学籍记录",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param={}",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": true,
+      "param": {}
+    },
+    "code": 200,
+    "message": null,
+    "rows": 0,
+    "total": 0,
+    "data_keys": [
+      "rows",
+      "total"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/student-status-move/moveStuAgg/showStuChangeRoll",
+    "section": "7.2 分页学籍记录",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param={}",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": true,
+      "param": {}
+    },
+    "code": 200,
+    "message": null,
+    "rows": 1,
+    "total": 1,
+    "data_keys": [
+      "rows",
+      "total"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/minor-status/minDouDegMajRoll/queryMinDouDegMajRoll",
+    "section": "7.2 分页学籍记录",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param={}",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": true,
+      "param": {}
+    },
+    "code": 200,
+    "message": null,
+    "rows": 0,
+    "total": 0,
+    "data_keys": [
+      "rows",
+      "total"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/student-status/stuRewPunish/showMyStudentRewPunish",
+    "section": "7.2 分页学籍记录",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param={}",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": true,
+      "param": {}
+    },
+    "code": 200,
+    "message": null,
+    "rows": 0,
+    "total": 0,
+    "data_keys": [
+      "rows",
+      "total"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/reports-register/stuRegistration/getSelfRegisterInfo",
+    "section": "7.3 注册",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param={}&acadYear=2026-2027",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_keys": [
+      "academicYearTerm",
+      "campusId",
+      "checkInDate",
+      "checkInStatus",
+      "checkInStatusName",
+      "collegeCode",
+      "gradeMajorId",
+      "payedStatus",
+      "payedStatusName",
+      "registerDate",
+      "registerId",
+      "registerStatus",
+      "registerStatusName",
+      "remark",
+      "reportLeaveName",
+      "stuNum",
+      "whetherNewEnroll"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/reports-register/stuRegistration/getSelfRegisterList",
+    "section": "7.3 注册",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param={}&acadYear=2026-2027",
+    "body": {
+      "academicYearTerm": "2026-1",
+      "checkInStatusName": "已报到",
+      "registerStatusName": "已注册",
+      "payedStatusName": "缴费已完成",
+      "checkInDate": "2026-09-05",
+      "registerDate": "2026-09-05",
+      "reportLeaveName": "否"
+    },
+    "code": 200,
+    "message": null,
+    "rows": 0,
+    "total": 5,
+    "data_keys": [
+      "rows",
+      "total"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/reports-register/stuRegistration/getSelfPayInfoDetail?acadYear=2026-2027",
+    "section": "7.3 注册",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "acadYear=2026-2027&pageNo / pageSize / total=1` / `10` / `true&param={}",
+    "body": null,
+    "code": 52000000,
+    "message": "未查询到缴费欠费信息",
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/student-status/schoolColl/printStudent",
+    "section": "7.8 学籍信息采集与打印",
+    "http": 200,
+    "content_type": "application/force-download",
+    "query": "sign=1&type=1&code=jwxsd_xjxxxc",
+    "body": null,
+    "status": "binary",
+    "body_bytes": 64414
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/student-status/schoolColl/selectVerificationTime",
+    "section": "7.8 学籍信息采集与打印",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "sign=1&type=1&code=jwxsd_xjxxxc",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_scalar": "0",
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/student-status/schoolColl/getCollections",
+    "section": "7.8 学籍信息采集与打印",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "sign=1&type=1&code=jwxsd_xjxxxc",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/student-status/rollGatherNotice/getNoticeInTime",
+    "section": "7.8 学籍信息采集与打印",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "sign=1&type=1&code=jwxsd_xjxxxc&targetType=2",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/student-status/agg/sendStuPersonalInfo/allstuapplyinfo",
+    "section": "7.9 聚合学籍信息",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize=1` / `10&param={}",
+    "body": {},
+    "code": 200,
+    "message": null,
+    "data_keys": [
+      "countryStuGather",
+      "otherLangues",
+      "otherMaterials",
+      "stuInfo",
+      "travelDocuments"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/student-status/sendStuApply/queryBatchApplyProjects",
+    "section": "7.10 交流项目与外派申请",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param={}&semester=\"2026-1\"&batchNum=1&nameParm=\"\"` 或 `\"香港\"&campusId=\"5063559\"&code=\"\"",
+    "body": {
+      "semester": "2026-1",
+      "batchNum": 1
+    },
+    "code": 200,
+    "message": null,
+    "data_list_len": 0,
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/student-status/sendStuApply/queryBatchWishApplyInfo",
+    "section": "7.10 交流项目与外派申请",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param={}&semester=\"2026-1\"&batchNum=1&nameParm=\"\"` 或 `\"香港\"&campusId=\"5063559\"&code=\"\"",
+    "body": {
+      "semester": "2026-1",
+      "batchNum": 1,
+      "wishNum": 1
+    },
+    "code": 200,
+    "message": null,
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/student-status/sendApplyBatchSettings/queryPage",
+    "section": "7.10 交流项目与外派申请",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param={}&semester=\"2026-1\"&batchNum=1&nameParm=\"\"` 或 `\"香港\"&campusId=\"5063559\"&code=\"\"",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": true,
+      "param": {}
+    },
+    "code": 200,
+    "message": null,
+    "rows": 6,
+    "total": 6,
+    "data_keys": [
+      "rows",
+      "total"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/student-status/exchangeProjectApply/findCooperationAgreeName",
+    "section": "7.10 交流项目与外派申请",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param={}&semester=\"2026-1\"&batchNum=1&nameParm=\"\"` 或 `\"香港\"&campusId=\"5063559\"&code=\"\"",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_list_len": 0,
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/student-status/sendStuApply/selfBlacklistInfo",
+    "section": "7.10 交流项目与外派申请",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param={}&semester=\"2026-1\"&batchNum=1&nameParm=\"\"` 或 `\"香港\"&campusId=\"5063559\"&code=\"\"",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_scalar": "0",
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/student-status/sendStuApply/queryBatchPutProjects",
+    "section": "7.10 交流项目与外派申请",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param={}&semester=\"2026-1\"&batchNum=1&nameParm=\"\"` 或 `\"香港\"&campusId=\"5063559\"&code=\"\"",
+    "body": {
+      "semester": "2026-1",
+      "batchNum": 1
+    },
+    "code": 200,
+    "message": null,
+    "rows": 92,
+    "total": 92,
+    "data_keys": [
+      "rows",
+      "total"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/student-status/sendStuApply/auditprocesses",
+    "section": "7.10 交流项目与外派申请",
+    "http": 600,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param={}&semester=\"2026-1\"&batchNum=1&nameParm=\"\"` 或 `\"香港\"&campusId=\"5063559\"&code=\"\"",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": true,
+      "param": {
+        "status": ""
+      }
+    },
+    "code": 50006000,
+    "message": "系统异常",
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/student-status/sendStuApply/queryApplyInfoByCode",
+    "section": "7.10 交流项目与外派申请",
+    "http": 403,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param={}&semester=\"2026-1\"&batchNum=1&nameParm=\"\"` 或 `\"香港\"&campusId=\"5063559\"&code=\"\"",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": true,
+      "param": {}
+    },
+    "code": 53000012,
+    "message": "没有该接口的执行权限",
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/student-status/exchangeProjectApply/findMessage",
+    "section": "7.10 交流项目与外派申请",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param={}&semester=\"2026-1\"&batchNum=1&nameParm=\"\"` 或 `\"香港\"&campusId=\"5063559\"&code=\"\"&messageApplyId=925615993498726435",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/student-status/abroadInformation/listInforStudent",
+    "section": "7.10 交流项目与外派申请",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param={}&semester=\"2026-1\"&batchNum=1&nameParm=\"\"` 或 `\"香港\"&campusId=\"5063559\"&code=\"\"",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": true,
+      "param": {}
+    },
+    "code": 200,
+    "message": null,
+    "rows": 0,
+    "total": 0,
+    "data_keys": [
+      "rows",
+      "total"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/student-status/exchangeProjectMessage/cooperationNumber",
+    "section": "7.12 辅修异动与专业下拉",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "nameParm=\"\"` 或 `\"香港\"&minorMajorPlanId=\"1410514967532961805\"&departmentNameOrNumber=\"\"` 或 `\"计算机\"&trainTypeCode=\"01\"&departmentNumber=\"\"` 或 `\"65000\"&gradeMajorMsg=\"\"` 或 `\"通信\"&pageNo / pageSize / total=1` / `10` / `true&param={}",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_list_len": 0,
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/minor-status/minorMajorApply/queryMinorMajorPlan",
+    "section": "7.12 辅修异动与专业下拉",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "nameParm=\"\"` 或 `\"香港\"&minorMajorPlanId=\"1410514967532961805\"&departmentNameOrNumber=\"\"` 或 `\"计算机\"&trainTypeCode=\"01\"&departmentNumber=\"\"` 或 `\"65000\"&gradeMajorMsg=\"\"` 或 `\"通信\"&pageNo / pageSize / total=1` / `10` / `true&param={}",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": true,
+      "param": {}
+    },
+    "code": 200,
+    "message": null,
+    "rows": 0,
+    "total": 0,
+    "data_keys": [
+      "rows",
+      "total"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/minor-status/minorMoveApply/collegePulldown",
+    "section": "7.12 辅修异动与专业下拉",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "nameParm=\"\"` 或 `\"香港\"&minorMajorPlanId=\"1410514967532961805\"&departmentNameOrNumber=&trainTypeCode=01&departmentNumber=\"\"` 或 `\"65000\"&gradeMajorMsg=\"\"` 或 `\"通信\"&pageNo / pageSize / total=1` / `10` / `true&param={}",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_list_len": 60,
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/minor-status/minorMoveApply/gradeMajorPulldown",
+    "section": "7.12 辅修异动与专业下拉",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "nameParm=\"\"` 或 `\"香港\"&minorMajorPlanId=\"1410514967532961805\"&departmentNameOrNumber=\"\"` 或 `\"计算机\"&trainTypeCode=01&departmentNumber=\"\"` 或 `\"65000\"&gradeMajorMsg=\"\"` 或 `\"通信\"&pageNo / pageSize / total=1` / `10` / `true&param={}",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_list_len": 0,
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/minor-status/minorMoveApply/showMinorMoveList",
+    "section": "7.12 辅修异动与专业下拉",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "nameParm=\"\"` 或 `\"香港\"&minorMajorPlanId=\"1410514967532961805\"&departmentNameOrNumber=\"\"` 或 `\"计算机\"&trainTypeCode=\"01\"&departmentNumber=\"\"` 或 `\"65000\"&gradeMajorMsg=\"\"` 或 `\"通信\"&pageNo / pageSize / total=1` / `10` / `true&param={}",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": true,
+      "param": {}
+    },
+    "code": 200,
+    "message": null,
+    "data_list_len": 0,
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/minor-status/minorMajorApply/queryStuBaseInfo",
+    "section": "7.12 辅修异动与专业下拉",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "nameParm=\"\"` 或 `\"香港\"&minorMajorPlanId=\"1410514967532961805\"&departmentNameOrNumber=\"\"` 或 `\"计算机\"&trainTypeCode=\"01\"&departmentNumber=\"\"` 或 `\"65000\"&gradeMajorMsg=\"\"` 或 `\"通信\"&pageNo / pageSize / total=1` / `10` / `true&param={}",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_keys": [
+      "mainMajorCampusName",
+      "mainMajorCode",
+      "mainMajorCollegeName",
+      "mainMajorGrade",
+      "mainMajorName",
+      "majorProfessionCode",
+      "stuEmail",
+      "stuName",
+      "stuNum",
+      "stuTelNum"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/minor-status/minorMajorApply/querySelfAchievementInfo",
+    "section": "7.12 辅修异动与专业下拉",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "nameParm=\"\"` 或 `\"香港\"&minorMajorPlanId=\"1410514967532961805\"&departmentNameOrNumber=\"\"` 或 `\"计算机\"&trainTypeCode=\"01\"&departmentNumber=\"\"` 或 `\"65000\"&gradeMajorMsg=\"\"` 或 `\"通信\"&pageNo / pageSize / total=1` / `10` / `true&param={}",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_keys": [
+      "allCreditPoint",
+      "allGetCredit",
+      "avgCreditPoint1",
+      "avgCreditPoint2",
+      "avgCreditPointAll",
+      "gradeRanking",
+      "majorElectiveHasCredit",
+      "majorRequiredHasCredit",
+      "minorMajorGetCredit",
+      "preGradeRanking1",
+      "preGradeRanking2",
+      "publicElectiveHasCredit",
+      "publicRequiredHasCredit"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/minor-status/minorMajorApply/queryApplyTimeInfo",
+    "section": "7.12 辅修异动与专业下拉",
+    "http": 600,
+    "content_type": "application/json",
+    "query": "nameParm=\"\"` 或 `\"香港\"&minorMajorPlanId=\"1410514967532961805\"&departmentNameOrNumber=\"\"` 或 `\"计算机\"&trainTypeCode=\"01\"&departmentNumber=\"\"` 或 `\"65000\"&gradeMajorMsg=\"\"` 或 `\"通信\"&pageNo / pageSize / total=1` / `10` / `true&param={}",
+    "body": null,
+    "code": 51024105,
+    "message": "申请时间异常！",
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/minor-status/minorMajorApply/whetherInWhiteList",
+    "section": "7.12 辅修异动与专业下拉",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "nameParm=\"\"` 或 `\"香港\"&minorMajorPlanId=\"1410514967532961805\"&departmentNameOrNumber=\"\"` 或 `\"计算机\"&trainTypeCode=\"01\"&departmentNumber=\"\"` 或 `\"65000\"&gradeMajorMsg=\"\"` 或 `\"通信\"&pageNo / pageSize / total=1` / `10` / `true&param={}",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_scalar": "0",
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/minor-status/minorMajorApply/querySelfMinorMajorApply",
+    "section": "7.12 辅修异动与专业下拉",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "nameParm=\"\"` 或 `\"香港\"&minorMajorPlanId=\"1410514967532961805\"&departmentNameOrNumber=\"\"` 或 `\"计算机\"&trainTypeCode=\"01\"&departmentNumber=\"\"` 或 `\"65000\"&gradeMajorMsg=\"\"` 或 `\"通信\"&pageNo / pageSize / total=1` / `10` / `true&param={}",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": true,
+      "param": {}
+    },
+    "code": 200,
+    "message": null,
+    "data_list_len": 0,
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/minor-status/minorMajorApply/queryMinorMajorPlanDetail",
+    "section": "7.12 辅修异动与专业下拉",
+    "http": 600,
+    "content_type": "application/json",
+    "query": "nameParm=\"\"` 或 `\"香港\"&minorMajorPlanId=1812663571570143290&departmentNameOrNumber=\"\"` 或 `\"计算机\"&trainTypeCode=\"01\"&departmentNumber=\"\"` 或 `\"65000\"&gradeMajorMsg=\"\"` 或 `\"通信\"&pageNo / pageSize / total=1` / `10` / `true&param={}",
+    "body": null,
+    "code": 50025000,
+    "message": "系统异常",
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/minor-status/minorMoveApply/queryStuMinorRollMsg",
+    "section": "7.12 辅修异动与专业下拉",
+    "http": 403,
+    "content_type": "application/json",
+    "query": "nameParm=\"\"` 或 `\"香港\"&minorMajorPlanId=\"1410514967532961805\"&departmentNameOrNumber=\"\"` 或 `\"计算机\"&trainTypeCode=\"01\"&departmentNumber=\"\"` 或 `\"65000\"&gradeMajorMsg=\"\"` 或 `\"通信\"&pageNo / pageSize / total=1` / `10` / `true&param={}",
+    "body": null,
+    "code": 53000012,
+    "message": "没有该接口的执行权限",
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/exchange-achievement-convert/scoreTransformStandard/pageList",
+    "section": "7.14 校外成绩转换",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param.messageApplyId=\"1134284661511872512\"&param.yearTerm=\"2025-2\"&param.stuNum=\"25309144\"&param.courseName=\"HONG KONG CINEMA\"&param={}&askLeaveId=\"2043290648779526144\"&filePath=\"reports-register/2026-04/12/2043290312362156032.jpg\"",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": true,
+      "param": {}
+    },
+    "code": 200,
+    "message": null,
+    "rows": 10,
+    "total": 1142,
+    "data_keys": [
+      "rows",
+      "total"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/exchange-achievement-convert/exchangeSchoolCourseAchievement/list",
+    "section": "7.14 校外成绩转换",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param.messageApplyId=\"1134284661511872512\"&param.yearTerm=\"2025-2\"&param.stuNum=\"25309144\"&param.courseName=\"HONG KONG CINEMA\"&param={}&askLeaveId=\"2043290648779526144\"&filePath=\"reports-register/2026-04/12/2043290312362156032.jpg\"",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": true,
+      "param": {}
+    },
+    "code": 200,
+    "message": null,
+    "rows": 10,
+    "total": 4546,
+    "data_keys": [
+      "rows",
+      "total"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/reports-register/askLeaveAgg/selfAskLeaveInfoList",
+    "section": "7.14 校外成绩转换",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param.messageApplyId=\"1134284661511872512\"&param.yearTerm=\"2025-2\"&param.stuNum=\"25309144\"&param.courseName=\"HONG KONG CINEMA\"&param={}&askLeaveId=\"2043290648779526144\"&filePath=\"reports-register/2026-04/12/2043290312362156032.jpg\"",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": true,
+      "param": {}
+    },
+    "code": 200,
+    "message": null,
+    "rows": 2,
+    "total": 2,
+    "data_keys": [
+      "rows",
+      "total"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/reports-register/askLeaveAgg/selfLeaveDaysInfo",
+    "section": "7.14 校外成绩转换",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param.messageApplyId=\"1134284661511872512\"&param.yearTerm=\"2025-2\"&param.stuNum=\"25309144\"&param.courseName=\"HONG KONG CINEMA\"&param={}&askLeaveId=\"2043290648779526144\"&filePath=\"reports-register/2026-04/12/2043290312362156032.jpg\"",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_keys": [
+      "curSemesterDaysCount",
+      "curStuLeaveDaysCount"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/student-status/countrystu/myselfRollView",
+    "section": "7.14 校外成绩转换",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param.messageApplyId=\"1134284661511872512\"&param.yearTerm=\"2025-2\"&param.stuNum=\"25309144\"&param.courseName=\"HONG KONG CINEMA\"&param={}&askLeaveId=\"2043290648779526144\"&filePath=\"reports-register/2026-04/12/2043290312362156032.jpg\"",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_keys": [
+      "verdictIdenti"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/exchange-achievement-convert/exchangeStuAchieveConvertApply/queryConvertApply",
+    "section": "7.14 校外成绩转换",
+    "http": 600,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param.messageApplyId=\"1134284661511872512\"&param.yearTerm=\"2025-2\"&param.stuNum=\"25309144\"&param.courseName=\"HONG KONG CINEMA\"&param={}&askLeaveId=\"2043290648779526144\"&filePath=\"reports-register/2026-04/12/2043290312362156032.jpg\"",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": true,
+      "param": {}
+    },
+    "code": 50037000,
+    "message": "系统异常",
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/reports-register/askLeaveAgg/selfAskLeavePaper",
+    "section": "7.14 校外成绩转换",
+    "http": 200,
+    "content_type": "application/force-download",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param.messageApplyId=\"1134284661511872512\"&param.yearTerm=\"2025-2\"&param.stuNum=\"25309144\"&param.courseName=\"HONG KONG CINEMA\"&param={}&askLeaveId=2043290648779526144&filePath=\"reports-register/2026-04/12/2043290312362156032.jpg\"",
+    "body": null,
+    "status": "binary",
+    "body_bytes": 94625
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/reports-register/askLeaveAgg/downloadFile",
+    "section": "7.14 校外成绩转换",
+    "http": 200,
+    "content_type": "",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param.messageApplyId=\"1134284661511872512\"&param.yearTerm=\"2025-2\"&param.stuNum=\"25309144\"&param.courseName=\"HONG KONG CINEMA\"&param={}&askLeaveId=\"2043290648779526144\"&filePath=reports-register/2026-04/12/2043290312362156032.jpg",
+    "body": null,
+    "status": "binary",
+    "body_bytes": 532960
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/reports-register/askLeaveAgg/applyLeave",
+    "section": "7.14 校外成绩转换",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param.messageApplyId=\"1134284661511872512\"&param.yearTerm=\"2025-2\"&param.stuNum=\"25309144\"&param.courseName=\"HONG KONG CINEMA\"&param={}&askLeaveId=\"2043290648779526144\"&filePath=\"reports-register/2026-04/12/2043290312362156032.jpg\"",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": true,
+      "param": {}
+    },
+    "code": 52000000,
+    "message": "参数错误",
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/reports-register/askLeaveAgg/importFile",
+    "section": "7.14 校外成绩转换",
+    "http": 600,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param.messageApplyId=\"1134284661511872512\"&param.yearTerm=\"2025-2\"&param.stuNum=\"25309144\"&param.courseName=\"HONG KONG CINEMA\"&param={}&askLeaveId=\"2043290648779526144\"&filePath=\"reports-register/2026-04/12/2043290312362156032.jpg\"",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": true,
+      "param": {}
+    },
+    "code": 51018000,
+    "message": "Current request is not a multipart request",
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/training-programe/training-programe/undergradute/student/personalMainProgram",
+    "section": "8.1 个人培养方案",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_list_len": 2,
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/training-programe/trainingBasicInfo/getBasicInformation?id=1812663571570143290",
+    "section": "8.2 方案基础信息",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "id=1812663571570143290",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_keys": [
+      "auditStatus",
+      "belongGradeMajorId",
+      "categoryCode",
+      "collegeCode",
+      "collegeName",
+      "confirmationLetterName",
+      "confirmationLetterPath",
+      "createTime",
+      "creator",
+      "creatorName",
+      "currentProcess",
+      "degreeType",
+      "degreeTypeCode",
+      "editeTime",
+      "editor",
+      "editorName",
+      "grade",
+      "gradeMajorId",
+      "id",
+      "professionCode"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/training-programe/schemeSubmitAgg/getTableByProgramId?programId=1812663571570143290",
+    "section": "8.3 方案课程表",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "programId=1812663571570143290",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_keys": [
+      "creditPeriod",
+      "honorCourse",
+      "honorCourseBigClass",
+      "honorCourseVo",
+      "minorCourse",
+      "minorCourseBigClass",
+      "minorCourseVo",
+      "practiceList",
+      "proRequired",
+      "proRequiredVo",
+      "proSelect",
+      "proSelectBigClass",
+      "proSelectVo",
+      "publicCourseRequiredCredit",
+      "publicRequired",
+      "publicRequiredVo",
+      "publicSelect",
+      "publicSelectVo"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/training-programe/trainingReqGraduate/showReqGraduateCreits?grade&cultivateId=1812663571570143290&cultivateCategoryId=01",
+    "section": "8.4 毕业学分要求",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "cultivateId=1812663571570143290&cultivateCategoryId=01&grade=2024",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_list_len": 5,
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/base-info/department/recruitUnitPull",
+    "section": "8.5 培养方案检索",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "departmentName=\"\"` 或 `\"电子\"&subordinateDepartmentNumber=null` 或 `\"76120\"&id=null&majorProfessionDircetion=1&nameCode=\"\"` 或 `\"通信\"&pageNo / pageSize / total=1` / `10` / `true&param.manageUnitNum=\"76120\"&param.grade=\"2024\"&param.professionCode=\"n08070300\"&param.trainTypeCode=\"01\"&param.majorProfessionDircetion=\"0\"&param.disciplineCateCode=\"01\"",
+    "body": {
+      "departmentName": "",
+      "subordinateDepartmentNumber": null,
+      "id": null
+    },
+    "code": 200,
+    "message": null,
+    "data_list_len": 20,
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/base-info/profession-direction/pull?majorProfessionDircetion=1&nameCode=",
+    "section": "8.5 培养方案检索",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "majorProfessionDircetion=1&nameCode=&departmentName=\"\"` 或 `\"电子\"&subordinateDepartmentNumber=null` 或 `\"76120\"&id=null&pageNo / pageSize / total=1` / `10` / `true&param.manageUnitNum=\"76120\"&param.grade=\"2024\"&param.professionCode=\"n08070300\"&param.trainTypeCode=\"01\"&param.majorProfessionDircetion=\"0\"&param.disciplineCateCode=\"01\"",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_list_len": 20,
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/training-programe/training-programe/undergradute/profession-info",
+    "section": "8.5 培养方案检索",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "departmentName=\"\"` 或 `\"电子\"&subordinateDepartmentNumber=null` 或 `\"76120\"&id=null&majorProfessionDircetion=1&nameCode=\"\"` 或 `\"通信\"&pageNo / pageSize / total=1` / `10` / `true&param.manageUnitNum=\"76120\"&param.grade=\"2024\"&param.professionCode=\"n08070300\"&param.trainTypeCode=\"01\"&param.majorProfessionDircetion=\"0\"&param.disciplineCateCode=\"01\"",
+    "body": {
+      "departmentName": "",
+      "subordinateDepartmentNumber": null,
+      "id": null
+    },
+    "code": 200,
+    "message": null,
+    "rows": 0,
+    "total": 3835,
+    "data_keys": [
+      "rows",
+      "total"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/base-info/profession-direction/list",
+    "section": "8.5 培养方案检索",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "departmentName=\"\"` 或 `\"电子\"&subordinateDepartmentNumber=null` 或 `\"76120\"&id=null&majorProfessionDircetion=1&nameCode=\"\"` 或 `\"通信\"&pageNo / pageSize / total=1` / `10` / `true&param.manageUnitNum=\"76120\"&param.grade=\"2024\"&param.professionCode=\"n08070300\"&param.trainTypeCode=\"01\"&param.majorProfessionDircetion=\"0\"&param.disciplineCateCode=\"01\"",
+    "body": {
+      "departmentName": "",
+      "subordinateDepartmentNumber": null,
+      "id": null
+    },
+    "code": 200,
+    "message": null,
+    "rows": 0,
+    "total": 0,
+    "data_keys": [
+      "rows",
+      "total"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/alarm/alarm-archives/student/archives",
+    "section": "8.6 学业预警",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param.publicationStatus=\"1\"&param.alarmOperationTerm=\"2025-1\"&param.alarmTerm=\"2025-1\"",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": true,
+      "param": {
+        "publicationStatus": "1",
+        "alarmOperationTerm": "2025-1",
+        "alarmTerm": "2025-1"
+      }
+    },
+    "code": 200,
+    "message": null,
+    "rows": 1,
+    "total": 1,
+    "data_keys": [
+      "rows",
+      "total"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/alarm/alarm-archives/selfDetail",
+    "section": "8.7 学业预警详情",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "archiveId=2108100961379631986&alarmTerm=2024-1",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_keys": [
+      "archiveDetail",
+      "failCredit",
+      "gradeMajorName",
+      "selectionCredit",
+      "studentName",
+      "studentNo"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/alarm/alarm-archives/studentAlarmNumber",
+    "section": "8.7 学业预警详情",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "archiveId=2108100961379631986&alarmTerm=2024-1",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_list_len": 5,
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/training-programe/trainingBasicInfo/getBasicInformation",
+    "section": "8.8 培养方案基础信息（新系统）",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "id=1410514967532961805",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_keys": [
+      "auditStatus",
+      "categoryCode",
+      "collegeCode",
+      "collegeName",
+      "confirmationLetterName",
+      "confirmationLetterPath",
+      "createTime",
+      "creator",
+      "creatorName",
+      "currentProcess",
+      "degreeType",
+      "degreeTypeCode",
+      "editeTime",
+      "editor",
+      "editorName",
+      "grade",
+      "gradeMajorId",
+      "id",
+      "professionCode",
+      "professionId"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/training-programe/schemeSubmitAgg/getTableByProgramId",
+    "section": "8.9 培养方案课程表（新系统）",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "programId=1410514967532961805",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "data_keys": [
+      "creditPeriod",
+      "honorCourse",
+      "honorCourseBigClass",
+      "honorCourseVo",
+      "minorCourse",
+      "minorCourseBigClass",
+      "minorCourseVo",
+      "practiceList",
+      "proRequired",
+      "proRequiredVo",
+      "proSelect",
+      "proSelectBigClass",
+      "proSelectVo",
+      "publicCourseRequiredCredit",
+      "publicRequired",
+      "publicRequiredVo",
+      "publicSelect",
+      "publicSelectVo"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/process-template/processtype/querylist",
+    "section": "8.10 通用流程模板",
+    "http": 403,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param.typeName / param.typeCode=\"\"` / `\"PYFA\"&param.templateName=\"\"&param.typeCode=\"\"&temId=\"1410514967532961805\"",
+    "body": null,
+    "code": 53000012,
+    "message": "没有该接口的执行权限",
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/process-template/processtype/querypage",
+    "section": "8.10 通用流程模板",
+    "http": 403,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param.typeName / param.typeCode=\"\"` / `\"PYFA\"&param.templateName=\"\"&param.typeCode=\"\"&temId=\"1410514967532961805\"",
+    "body": {
+      "code": 200,
+      "data": [
+        {
+          "id": "流程类型ID",
+          "typeName": "流程类型名称",
+          "typeCode": "类型编码"
+        }
+      ]
+    },
+    "code": 53000012,
+    "message": "没有该接口的执行权限",
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/process-template/processtemplate/querypage",
+    "section": "8.10 通用流程模板",
+    "http": 403,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param.typeName / param.typeCode=\"\"` / `\"PYFA\"&param.templateName=\"\"&param.typeCode=\"\"&temId=\"1410514967532961805\"",
+    "body": {
+      "code": 200,
+      "data": [
+        {
+          "id": "流程类型ID",
+          "typeName": "流程类型名称",
+          "typeCode": "类型编码"
+        }
+      ]
+    },
+    "code": 53000012,
+    "message": "没有该接口的执行权限",
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/process-template/processtemplate/getnodelistbytemid",
+    "section": "8.10 通用流程模板",
+    "http": 403,
+    "content_type": "application/json",
+    "query": "pageNo / pageSize / total=1` / `10` / `true&param.typeName / param.typeCode=\"\"` / `\"PYFA\"&param.templateName=\"\"&param.typeCode=\"\"&temId=\"1410514967532961805\"",
+    "body": null,
+    "code": 53000012,
+    "message": "没有该接口的执行权限",
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/system-manage/info-delivery/noticeId?id=通知ID",
+    "section": "9.2 通知详情",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "id=通知ID&status=1&number=4&deliveryObject=02&column=不传",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/system-manage/info-delivery?status=1&number=4&deliveryObject=02",
+    "section": "9.2 通知详情",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "status=1&number=4&deliveryObject=02&id=\"2120699501145227264\"&column=不传",
+    "body": null,
+    "code": 200,
+    "message": null,
+    "list": 0,
+    "data_keys": [
+      "list"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/assistant-manage/assistantInfoQuery/pageList?code=jwxsd_zjxxck",
+    "section": "9.3 助教信息与评价",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "code=jwxsd_zjxxck&pageNo / pageSize / total=1` / `10` / `true&param.semester=\"2026-1\"&param.studyCampusCode=\"5063559\"&param.courseNum / courseName=\"EIT363\"` / `\"通信\"&param.teacherName=\"江明\"&param.yearTerm=\"2026-1\"&param.openUnitNum=\"76120\"&param.courseName / teacherName=\"通信\"` / `\"江明\"&param={}&id=\"2118253648583065600\"&acadYear=\"2026-1\"",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": true,
+      "param": {
+        "semester": "2026-1",
+        "studyCampusCode": "5063559",
+        "courseNum": "EIT363",
+        "courseName": "通信",
+        "teacherName": "江明"
+      }
+    },
+    "code": 200,
+    "message": null,
+    "rows": 0,
+    "total": 0,
+    "data_keys": [
+      "rows",
+      "total"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/assistant-manage/assistantEvaluation/evaluationResultPageList?code=jwxsd_zjpjck",
+    "section": "9.3 助教信息与评价",
+    "http": 200,
+    "content_type": "application/json",
+    "query": "code=jwxsd_zjpjck&pageNo / pageSize / total=1` / `10` / `true&param.semester=\"2026-1\"&param.studyCampusCode=\"5063559\"&param.courseNum / courseName=\"EIT363\"` / `\"通信\"&param.teacherName=\"江明\"&param.yearTerm=\"2026-1\"&param.openUnitNum=\"76120\"&param.courseName / teacherName=\"通信\"` / `\"江明\"&param={}&id=\"2118253648583065600\"&acadYear=\"2026-1\"",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": true,
+      "param": {
+        "semester": "2026-1",
+        "studyCampusCode": "5063559",
+        "courseNum": "EIT363",
+        "courseName": "通信",
+        "teacherName": "江明"
+      }
+    },
+    "code": 200,
+    "message": null,
+    "rows": 0,
+    "total": 0,
+    "data_keys": [
+      "rows",
+      "total"
+    ],
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/evaluation-manage/evaluationResultCheckSetting/getEvaluationResult",
+    "section": "9.3 助教信息与评价",
+    "http": 403,
+    "content_type": "application/json",
+    "query": "code=jwxsd_zjxxck&pageNo / pageSize / total=1` / `10` / `true&param.semester=\"2026-1\"&param.studyCampusCode=\"5063559\"&param.courseNum / courseName=\"EIT363\"` / `\"通信\"&param.teacherName=\"江明\"&param.yearTerm=\"2026-1\"&param.openUnitNum=\"76120\"&param.courseName / teacherName=\"通信\"` / `\"江明\"&param={}&id=\"2118253648583065600\"&acadYear=\"2026-1\"",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": true,
+      "param": {
+        "semester": "2026-1",
+        "studyCampusCode": "5063559",
+        "courseNum": "EIT363",
+        "courseName": "通信",
+        "teacherName": "江明"
+      }
+    },
+    "code": 53000012,
+    "message": "没有该接口的执行权限",
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/evaluation-manage/evaluationResult/getEvaluationResultDetail",
+    "section": "9.3 助教信息与评价",
+    "http": 403,
+    "content_type": "application/json",
+    "query": "code=jwxsd_zjxxck&pageNo / pageSize / total=1` / `10` / `true&param.semester=\"2026-1\"&param.studyCampusCode=\"5063559\"&param.courseNum / courseName=\"EIT363\"` / `\"通信\"&param.teacherName=\"江明\"&param.yearTerm=\"2026-1\"&param.openUnitNum=\"76120\"&param.courseName / teacherName=\"通信\"` / `\"江明\"&param={}&id=\"2118253648583065600\"&acadYear=\"2026-1\"",
+    "body": null,
+    "code": 53000012,
+    "message": "没有该接口的执行权限",
+    "status": "ok"
+  },
+  {
+    "method": "POST",
+    "path": "jwxt/stuLinkageInfo-manage/linkageTask/queryStuLinkageTaskHistory",
+    "section": "9.3 助教信息与评价",
+    "http": 403,
+    "content_type": "application/json",
+    "query": "code=jwxsd_zjxxck&pageNo / pageSize / total=1` / `10` / `true&param.semester=\"2026-1\"&param.studyCampusCode=\"5063559\"&param.courseNum / courseName=\"EIT363\"` / `\"通信\"&param.teacherName=\"江明\"&param.yearTerm=\"2026-1\"&param.openUnitNum=\"76120\"&param.courseName / teacherName=\"通信\"` / `\"江明\"&param={}&id=\"2118253648583065600\"&acadYear=\"2026-1\"",
+    "body": {
+      "pageNo": 1,
+      "pageSize": 10,
+      "total": true,
+      "param": {
+        "semester": "2026-1",
+        "studyCampusCode": "5063559",
+        "courseNum": "EIT363",
+        "courseName": "通信",
+        "teacherName": "江明"
+      }
+    },
+    "code": 53000012,
+    "message": "没有该接口的执行权限",
+    "status": "ok"
+  },
+  {
+    "method": "GET",
+    "path": "jwxt/stuLinkageInfo-manage/linkageTask/showNextYearTerm",
+    "section": "9.3 助教信息与评价",
+    "http": 403,
+    "content_type": "application/json",
+    "query": "code=jwxsd_zjxxck&pageNo / pageSize / total=1` / `10` / `true&param.semester=\"2026-1\"&param.studyCampusCode=\"5063559\"&param.courseNum / courseName=\"EIT363\"` / `\"通信\"&param.teacherName=\"江明\"&param.yearTerm=\"2026-1\"&param.openUnitNum=\"76120\"&param.courseName / teacherName=\"通信\"` / `\"江明\"&param={}&id=\"2118253648583065600\"&acadYear=\"2026-1\"",
+    "body": null,
+    "code": 53000012,
+    "message": "没有该接口的执行权限",
+    "status": "ok"
+  }
+]

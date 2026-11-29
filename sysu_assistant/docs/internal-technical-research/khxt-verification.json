@@ -1,0 +1,163 @@
+[
+  {
+    "section": "1. 会话与环境",
+    "method": "GET",
+    "path": "/archive/archiving/getBaseEnvInfo",
+    "query": "",
+    "note": "会话探活；返回 currentUser 与各子系统 basePath",
+    "http": 200,
+    "content_type": "application/json",
+    "evidence": "Python requests; khxt cached session; live call",
+    "response_kind": "json",
+    "top_keys": [
+      "answersheetBasePath",
+      "archiveBasePath",
+      "crossAjaxBasePath",
+      "currentUser",
+      "examBasePath",
+      "isCollegeAdmin",
+      "markingBasePath",
+      "ossDownloadPath",
+      "platBasePath"
+    ],
+    "currentUser_keys": [
+      "id",
+      "isAdmin",
+      "isSubAdmin",
+      "loginName",
+      "mobile",
+      "name",
+      "role",
+      "roles",
+      "schoolId",
+      "schoolName"
+    ],
+    "status": "ok"
+  },
+  {
+    "section": "1. 会话与环境",
+    "method": "GET",
+    "path": "/exam/user/roleList",
+    "query": "",
+    "note": "当前账号可用角色列表",
+    "http": 200,
+    "content_type": "application/json",
+    "evidence": "Python requests; khxt cached session; live call",
+    "response_kind": "json-list",
+    "list_len": 1,
+    "item_keys": [
+      "isCurrent",
+      "roleCode",
+      "roleName"
+    ],
+    "status": "ok"
+  },
+  {
+    "section": "2. 查分中心筛选项",
+    "method": "GET",
+    "path": "/archive/archiving/getFilterList",
+    "query": "",
+    "note": "考试学期/类型/课程/科目/开课单位筛选项",
+    "http": 200,
+    "content_type": "application/json",
+    "evidence": "Python requests; khxt cached session; live call",
+    "response_kind": "json",
+    "top_keys": [
+      "courseList",
+      "status",
+      "subjectList",
+      "teachUnitList",
+      "termList"
+    ],
+    "termList_len": 5,
+    "termList_item_keys": [
+      "endDate",
+      "id",
+      "name",
+      "num",
+      "schoolid",
+      "splitKey",
+      "startDate",
+      "year"
+    ],
+    "biz_status": "1",
+    "status": "ok"
+  },
+  {
+    "section": "3. 成绩档案",
+    "method": "GET",
+    "path": "/archive/archiving/getScoreForSelf",
+    "query": "itemId=&examType=&searchParam=&pageSize=10&currentPage=1",
+    "note": "本人考试成绩档案分页列表",
+    "http": 200,
+    "content_type": "application/json",
+    "evidence": "Python requests; khxt cached session; live call",
+    "response_kind": "json",
+    "top_keys": [
+      "statisticStudentList",
+      "status"
+    ],
+    "statisticStudentList_keys": [
+      "list",
+      "totalCount"
+    ],
+    "biz_status": "1",
+    "status": "ok"
+  },
+  {
+    "section": "3. 成绩档案",
+    "method": "GET",
+    "path": "/archive/archiving/getScoreForSelf",
+    "query": "itemId=&examType=&searchParam=&pageSize=10&currentPage=2",
+    "note": "翻页验证：currentPage=2",
+    "http": 200,
+    "content_type": "application/json",
+    "evidence": "Python requests; khxt cached session; live call",
+    "response_kind": "json",
+    "top_keys": [
+      "statisticStudentList",
+      "status"
+    ],
+    "statisticStudentList_keys": [
+      "list",
+      "totalCount"
+    ],
+    "biz_status": "1",
+    "status": "ok"
+  },
+  {
+    "section": "4. 页面路由",
+    "method": "GET",
+    "path": "/archive/views/archiveCenter/lookup-center.html",
+    "query": "roleName=student",
+    "note": "查分中心前端页面（HTML，非 JSON API）",
+    "http": 200,
+    "content_type": "text/html",
+    "evidence": "Python requests; khxt cached session; live call",
+    "response_kind": "html",
+    "body_bytes": 6154,
+    "status": "ok"
+  },
+  {
+    "section": "4. 页面路由",
+    "method": "GET",
+    "path": "/iplat/html/home/home.html",
+    "query": "",
+    "note": "平台首页（HTML）",
+    "http": 200,
+    "content_type": "text/html",
+    "evidence": "Python requests; khxt cached session; live call",
+    "response_kind": "html",
+    "body_bytes": 19793,
+    "status": "ok"
+  },
+  {
+    "section": "5. 写操作（未执行）",
+    "method": "POST",
+    "path": "/exam/user/changeRole",
+    "query": "roleCode=teacher",
+    "note": "切换当前角色；会改变会话状态，未执行",
+    "status": "skipped_write",
+    "evidence": "declined: mutates session role"
+  }
+]

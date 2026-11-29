@@ -1,0 +1,875 @@
+[
+ {
+  "app": "portal",
+  "method": "GET",
+  "path": "api/sm-sso/authority/users/current",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[\"xsgz_query_duty_roster\", \"xsgz_business_tag_query_display\", \"xsgz_query_search_drop_down_data\", \"xsgz_academic_year_pull_down_2\", \"xsgz_scholarship_student_role\", \"xsgz_class_member_tag_drop_down\", \"xsgz_room_number\", \"xsgz_individual_withdrawal_member\", \"xsgz_query_current_processing_progress_5\", \"xsgz_query_current_processing_progress_8\", \"xsgz_qr_code_sign_in\", \"xsgz_query_health_status_drop_down_box_data\", \"xsgz_team_member_registration\", \"xsgz_send_verification_code_for_interview_records\", \"xsgz_querying_works\", \"xsgz_query_family_account_type\", \"xsgz_tuition_deduction\", \"xsgz_query_scoring_mechanism_standard\", \"xsgz_list_of_participating_associations\", \"xsgz_activity_points\", \"xsgz_recent_business_module_display\", \"xsgz_class_details_1\", \"xsgz_class_details_2\", \"xsgz_class_status_drop_down\", \"xsgz_query_dormitory_information\", \"xsgz_query_work_card\", \"xsgz_ideological_and_political\", \"xsgz_query_academic_conference_results\", \"xsgz_class_registration\", \"xsgz_business_module_display\", \"xsgz_release_year_drop_down_box\", \"xsgz_check_out_details\", \"xsgz_work_year_drop_down\", \"xsgz_leave_information_display\", \"xsgz_selection_list\", \"xsgz_details_1\", \"xsgz_item_level_drop_down_box_1\", \"xsgz_daily_leave_approval\", \"xsgz_query_activity_information_and_collect_patent_results\", \"xsgz_query_student_type\", \"xsgz_club_member_page_1\", \"xsgz_mobile_terminal\", \"xsgz_the_counselor_is_responsible_for_the_department\", \"xsgz_distribution_status_drop_down_box\", \"xsgz_year_drop_down\", \"xsgz"
+ },
+ {
+  "app": "portal",
+  "method": "GET",
+  "path": "api/sm-sy/business/apply-page?page=1&size=2",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "{\"pageNum\": 1, \"pageSize\": 10, \"total\": 9, \"pageCount\": 1, \"list\": [{\"id\": \"2be06713-e71e-4ad8-ad89-634a1d3e0101\", \"title\": \"2026-2027学年本科生国家助学金\", \"startTime\": \"2026-10-13 14:33:18\", \"endTime\": \"2026-10-31 16:33:18\", \"status\": \"已结束\", \"auditStatus\": \"审核通过\", \"pcUrl\": \"https://xgxt.sysu.edu.cn/zxj/#/list/detail/2be06713-e71e-4ad8-ad89-634a1d3e0101\", \"mobileUrl\": null, \"businessName\": \"助学金\", \"applyTime\": \"2026-10-16 15:54:11\", \"iconId\": \"77c47996-4e15-4536-b81e-7571a00e6a89\"}, {\"id\": \"092809f7-09fa-418c-8384-55d97c2e7394\", \"title\": \"2025-2026学年本科生国家奖学金、国家励志奖学金-国家励志奖学金（2025-2026）\", \"startTime\": \"2026-09-11 16:00:00\", \"endTime\": \"2026-10-12 16:59:59\", \"status\": \"已结束\", \"auditStatus\": \"审核中\", \"pcUrl\": \"https://freshman.sysu.edu.cn/jxj/#/awardList/applyDetail/092809f7-09fa-418c-8384-55d97c2e7394\", \"mobileUrl\": null, \"businessName\": \"奖学金\", \"applyTime\": \"2026-09-21 16:01:05\", \"iconId\": \"f0099b08-ad40-4559-8549-0fbb0a858306\"}, {\"id\": \"1cadae64-2f87-4126-bfa7-49da78618ced\", \"title\": \"2026-2027学年家庭经济困难学生认定（本科生）\", \"startTime\": \"2026-05-13 08:45:08\", \"endTime\": \"2026-11-13 23:59:27\", \"status\": \"已结束\", \"auditStatus\": \"审核通过\", \"pcUrl\": \"https://freshman.sysu.edu.cn/jkxs/#/handle/detail/1cadae64-2f87-4126-bfa7-49da78618ced\", \"mobileUrl\": \"https://freshman.sysu.edu.cn/jkxs-mobile\", \"businessName\": \"家庭经济困难学生认定\", \"applyTime\": \"2026-06-02 11:14:02\", \"iconId\": \"60e9f33c-bb61-43c4-916e-6214aa4563c0\"}, {\"id\": \"bbae2fb6-f323-4676-8b84-92da0057d1ae\", \"title\": \"2025-2026学年本科生国家助学金\", \"startTime\": \"2025-10-15"
+ },
+ {
+  "app": "portal",
+  "method": "GET",
+  "path": "api/sm-sy/business/apply?size=3",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"id\": \"2be06713-e71e-4ad8-ad89-634a1d3e0101\", \"title\": \"2026-2027学年本科生国家助学金\", \"startTime\": \"2026-10-13 14:33:18\", \"endTime\": \"2026-10-31 16:33:18\", \"status\": \"已结束\", \"auditStatus\": \"审核通过\", \"pcUrl\": \"https://xgxt.sysu.edu.cn/zxj/#/list/detail/2be06713-e71e-4ad8-ad89-634a1d3e0101\", \"mobileUrl\": null, \"businessName\": \"助学金\", \"applyTime\": \"2026-10-16 15:54:11\", \"iconId\": \"77c47996-4e15-4536-b81e-7571a00e6a89\"}, {\"id\": \"092809f7-09fa-418c-8384-55d97c2e7394\", \"title\": \"2025-2026学年本科生国家奖学金、国家励志奖学金-国家励志奖学金（2025-2026）\", \"startTime\": \"2026-09-11 16:00:00\", \"endTime\": \"2026-10-12 16:59:59\", \"status\": \"已结束\", \"auditStatus\": \"审核中\", \"pcUrl\": \"https://freshman.sysu.edu.cn/jxj/#/awardList/applyDetail/092809f7-09fa-418c-8384-55d97c2e7394\", \"mobileUrl\": null, \"businessName\": \"奖学金\", \"applyTime\": \"2026-09-21 16:01:05\", \"iconId\": \"f0099b08-ad40-4559-8549-0fbb0a858306\"}, {\"id\": \"1cadae64-2f87-4126-bfa7-49da78618ced\", \"title\": \"2026-2027学年家庭经济困难学生认定（本科生）\", \"startTime\": \"2026-05-13 08:45:08\", \"endTime\": \"2026-11-13 23:59:27\", \"status\": \"已结束\", \"auditStatus\": \"审核通过\", \"pcUrl\": \"https://freshman.sysu.edu.cn/jkxs/#/handle/detail/1cadae64-2f87-4126-bfa7-49da78618ced\", \"mobileUrl\": \"https://freshman.sysu.edu.cn/jkxs-mobile\", \"businessName\": \"家庭经济困难学生认定\", \"applyTime\": \"2026-06-02 11:14:02\", \"iconId\": \"60e9f33c-bb61-43c4-916e-6214aa4563c0\"}]"
+ },
+ {
+  "app": "portal",
+  "method": "GET",
+  "path": "api/sm-sy/business/todo-page?page=1&size=2",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "{\"pageNum\": 1, \"pageSize\": 10, \"total\": 11, \"pageCount\": 2, \"list\": [{\"id\": \"918900cc-41ec-481d-9514-f9607603a0ff\", \"title\": \"珠海校区大气科学学院海洋科学考察中心办公室学生助理招聘通知\", \"startTime\": \"2026-11-18 00:00:00\", \"endTime\": \"2026-11-30 23:59:59\", \"status\": \"进行中\", \"auditStatus\": null, \"pcUrl\": \"https://xgxt.sysu.edu.cn/qgzx/#/stuApply/postList/applyDetail/918900cc-41ec-481d-9514-f9607603a0ff/2026/0\", \"mobileUrl\": \"https://xgxt.sysu.edu.cn/qgzx-mobile/#/position/918900cc-41ec-481d-9514-f9607603a0ff?sfrz=0&xn=2026\", \"businessName\": \"勤工助学\", \"applyTime\": null, \"iconId\": \"b888bd32-88ac-417c-8ed6-3d8062ea2ba0\"}, {\"id\": \"2c923a23-286f-487c-b1ee-23a114e4956f\", \"title\": \"【广告】深圳柔电招兼辅\", \"startTime\": \"2026-11-02 00:00:00\", \"endTime\": \"2026-11-30 23:59:59\", \"status\": \"进行中\", \"auditStatus\": null, \"pcUrl\": \"https://xgxt.sysu.edu.cn/qgzx/#/stuApply/postList/applyDetail/2c923a23-286f-487c-b1ee-23a114e4956f/2026/0\", \"mobileUrl\": \"https://xgxt.sysu.edu.cn/qgzx-mobile/#/position/2c923a23-286f-487c-b1ee-23a114e4956f?sfrz=0&xn=2026\", \"businessName\": \"勤工助学\", \"applyTime\": null, \"iconId\": \"b888bd32-88ac-417c-8ed6-3d8062ea2ba0\"}, {\"id\": \"677521c1-80b2-405f-8c57-5c222a933679\", \"title\": \"科研与科技开发部\", \"startTime\": \"2026-10-28 00:00:00\", \"endTime\": \"2027-06-30 23:59:59\", \"status\": \"进行中\", \"auditStatus\": null, \"pcUrl\": \"https://xgxt.sysu.edu.cn/qgzx/#/stuApply/postList/applyDetail/677521c1-80b2-405f-8c57-5c222a933679/2026/0\", \"mobileUrl\": \"https://xgxt.sysu.edu.cn/qgzx-mobile/#/position/677521c1-80b2-405f-8c57-5c222a933679?sfrz=0"
+ },
+ {
+  "app": "portal",
+  "method": "GET",
+  "path": "api/sm-sy/business/todo?size=3",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"id\": \"918900cc-41ec-481d-9514-f9607603a0ff\", \"title\": \"珠海校区大气科学学院海洋科学考察中心办公室学生助理招聘通知\", \"startTime\": \"2026-11-18 00:00:00\", \"endTime\": \"2026-11-30 23:59:59\", \"status\": \"进行中\", \"auditStatus\": null, \"pcUrl\": \"https://xgxt.sysu.edu.cn/qgzx/#/stuApply/postList/applyDetail/918900cc-41ec-481d-9514-f9607603a0ff/2026/0\", \"mobileUrl\": \"https://xgxt.sysu.edu.cn/qgzx-mobile/#/position/918900cc-41ec-481d-9514-f9607603a0ff?sfrz=0&xn=2026\", \"businessName\": \"勤工助学\", \"applyTime\": null, \"iconId\": \"b888bd32-88ac-417c-8ed6-3d8062ea2ba0\"}, {\"id\": \"2c923a23-286f-487c-b1ee-23a114e4956f\", \"title\": \"【广告】深圳柔电招兼辅\", \"startTime\": \"2026-11-02 00:00:00\", \"endTime\": \"2026-11-30 23:59:59\", \"status\": \"进行中\", \"auditStatus\": null, \"pcUrl\": \"https://xgxt.sysu.edu.cn/qgzx/#/stuApply/postList/applyDetail/2c923a23-286f-487c-b1ee-23a114e4956f/2026/0\", \"mobileUrl\": \"https://xgxt.sysu.edu.cn/qgzx-mobile/#/position/2c923a23-286f-487c-b1ee-23a114e4956f?sfrz=0&xn=2026\", \"businessName\": \"勤工助学\", \"applyTime\": null, \"iconId\": \"b888bd32-88ac-417c-8ed6-3d8062ea2ba0\"}, {\"id\": \"677521c1-80b2-405f-8c57-5c222a933679\", \"title\": \"科研与科技开发部\", \"startTime\": \"2026-10-28 00:00:00\", \"endTime\": \"2027-06-30 23:59:59\", \"status\": \"进行中\", \"auditStatus\": null, \"pcUrl\": \"https://xgxt.sysu.edu.cn/qgzx/#/stuApply/postList/applyDetail/677521c1-80b2-405f-8c57-5c222a933679/2026/0\", \"mobileUrl\": \"https://xgxt.sysu.edu.cn/qgzx-mobile/#/position/677521c1-80b2-405f-8c57-5c222a933679?sfrz=0&xn=2026\", \"businessName\": \"勤工助学\", \"applyTime\": null, \"iconId\": \"b88"
+ },
+ {
+  "app": "portal",
+  "method": "GET",
+  "path": "api/sm-sy/syxx?size=2",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "{\"pageNum\": 1, \"pageSize\": 20, \"total\": 0, \"pageCount\": 0, \"list\": []}"
+ },
+ {
+  "app": "portal",
+  "method": "GET",
+  "path": "api/sm-sy/ywmk/sc/show",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[]"
+ },
+ {
+  "app": "portal",
+  "method": "GET",
+  "path": "api/sm-sy/ywmk/show",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"ywmkId\": \"066fbeaf-cb34-4538-9694-bf609fa2d05e\", \"ywmkmc\": \"绿色通道\", \"pcfwlj\": \"https://freshman.sysu.edu.cn/lstd/\", \"yddfwlj\": \"https://freshman.sysu.edu.cn/lstd-mobile/\", \"ywmktblj\": \"api/docrepo/download?attachmentId=4ea0f67f-548b-482d-be46-3c31269bbcf6\", \"ywmktbid\": \"4ea0f67f-548b-482d-be46-3c31269bbcf6\", \"zcsb\": \"pc,mobile\", \"bllcsm\": null, \"zysx\": null, \"lctid\": null, \"lctlj\": null, \"clwjid\": null, \"clwjmc\": null, \"cxkblywjk\": \"http://sysu-sm-lstd-svc:6062/sm-lstd/business/todo\", \"cxdshywjk\": \"http://sysu-sm-lstd-svc:6062/sm-lstd/business/audit\", \"cxwdbljk\": \"http://sysu-sm-lstd-svc:6062/sm-lstd/business/apply\", \"sfqy\": \"1\", \"ywmkbqs\": [{\"bqId\": \"eea2a081-fead-4ec8-b506-bc46ebd67f69\", \"bqmc\": \"资助服务\", \"pxh\": null, \"cjsj\": null, \"cjr\": null, \"cjrxm\": null, \"zhxgsj\": null, \"zhxgr\": null, \"zhxgrxm\": null}], \"djrd\": 127, \"sfsc\": \"0\", \"yhscywmkId\": null, \"roles\": null}, {\"ywmkId\": \"494892bb-b9cc-428d-8c7f-defdb4e58bd4\", \"ywmkmc\": \"一年级奖学金\", \"pcfwlj\": \"https://xgxt.sysu.edu.cn/ynjjxj/\", \"yddfwlj\": null, \"ywmktblj\": \"api/docrepo/download?attachmentId=0555811b-e4ec-4f4c-87ac-e0f26e0313cf\", \"ywmktbid\": \"0555811b-e4ec-4f4c-87ac-e0f26e0313cf\", \"zcsb\": \"pc\", \"bllcsm\": null, \"zysx\": null, \"lctid\": null, \"lctlj\": null, \"clwjid\": null, \"clwjmc\": null, \"cxkblywjk\": null, \"cxdshywjk\": null, \"cxwdbljk\": null, \"sfqy\": \"1\", \"ywmkbqs\": [{\"bqId\": \"d5917ceb-51f5-43a2-97d8-fcdcfecdb114\", \"bqmc\": \"评奖评优\", \"pxh\": null, \"cjsj\": null, \"cjr\": null, \"cjrxm\": null, \"zhxgsj\": null, \"zhxgr\": null, \"zhxgr"
+ },
+ {
+  "app": "portal",
+  "method": "GET",
+  "path": "api/sm-sy/ywmk/zjsy/show",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"ywmkId\": \"494892bb-b9cc-428d-8c7f-defdb4e58bd4\", \"ywmkmc\": \"一年级奖学金\", \"pcfwlj\": \"https://xgxt.sysu.edu.cn/ynjjxj/\", \"yddfwlj\": null, \"ywmktblj\": \"api/docrepo/download?attachmentId=0555811b-e4ec-4f4c-87ac-e0f26e0313cf\", \"ywmktbid\": \"0555811b-e4ec-4f4c-87ac-e0f26e0313cf\", \"zcsb\": \"pc\", \"bllcsm\": null, \"zysx\": null, \"lctid\": null, \"lctlj\": null, \"clwjid\": null, \"clwjmc\": null, \"cxkblywjk\": null, \"cxdshywjk\": null, \"cxwdbljk\": null, \"sfqy\": \"1\", \"ywmkbqs\": [{\"bqId\": \"d5917ceb-51f5-43a2-97d8-fcdcfecdb114\", \"bqmc\": \"评奖评优\", \"pxh\": null, \"cjsj\": null, \"cjr\": null, \"cjrxm\": null, \"zhxgsj\": null, \"zhxgr\": null, \"zhxgrxm\": null}], \"djrd\": 303, \"sfsc\": \"0\", \"yhscywmkId\": null, \"roles\": null}, {\"ywmkId\": \"1f6ad174-5876-4b93-817e-b6792ea8836f\", \"ywmkmc\": \"奖学金\", \"pcfwlj\": \"https://xgxt.sysu.edu.cn/jxj/\", \"yddfwlj\": null, \"ywmktblj\": \"api/docrepo/download?attachmentId=f0099b08-ad40-4559-8549-0fbb0a858306\", \"ywmktbid\": \"f0099b08-ad40-4559-8549-0fbb0a858306\", \"zcsb\": \"pc\", \"bllcsm\": null, \"zysx\": null, \"lctid\": null, \"lctlj\": null, \"clwjid\": null, \"clwjmc\": null, \"cxkblywjk\": \"http://sysu-sm-jxj-svc:6232/sm-jxj/common/todo-works\", \"cxdshywjk\": \"http://sysu-sm-jxj-svc:6232/sm-jxj/common/audit-works\", \"cxwdbljk\": \"http://sysu-sm-jxj-svc:6232/sm-jxj/common/user-apply\", \"sfqy\": \"1\", \"ywmkbqs\": [{\"bqId\": \"d5917ceb-51f5-43a2-97d8-fcdcfecdb114\", \"bqmc\": \"评奖评优\", \"pxh\": null, \"cjsj\": null, \"cjr\": null, \"cjrxm\": null, \"zhxgsj\": null, \"zhxgr\": null, \"zhxgrxm\": null}], \"djrd\": 5326, \"sfsc\": \"0\", \"yhscyw"
+ },
+ {
+  "app": "xsxx",
+  "method": "GET",
+  "path": "api/sm-xsxx/guide",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "{\"xsxxgnzyztId\": null, \"xgh\": null, \"xsmdlbzy\": null, \"xsmdzdylzy\": null, \"xsmdzdylpxzy\": null, \"cjsj\": null, \"cjr\": null, \"cjrxm\": null, \"zhxgsj\": null, \"zhxgr\": null, \"zhxgrxm\": null}"
+ },
+ {
+  "app": "xsxx",
+  "method": "GET",
+  "path": "api/sm-xsxx/info/student/view",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"xsxxzdflId\": \"e84764caf64b422b9df4d3010da909b4\", \"zdflmc\": \"学生基本信息\", \"zdfllx\": \"1\", \"pxh\": 1, \"fields\": [{\"xsxxzdId\": \"bf4398051ed44066aed81df096a853d3\", \"xsxxzdflId\": \"e84764caf64b422b9df4d3010da909b4\", \"zdmc\": \"xm\", \"zdzwm\": \"姓名\", \"zdlk\": 80, \"kjlx\": \"TEXT\", \"kjsjly\": null, \"pxh\": 1, \"tsxx\": null, \"sfbt\": \"0\", \"sfkbj\": \"0\", \"zdcd\": 8, \"dataIndex\": \"xm\", \"sjjybds\": null, \"sskjlx\": \"TEXT\", \"dmwbzdmc\": null}, {\"xsxxzdId\": \"08b350f5b07d459486db9339bc459000\", \"xsxxzdflId\": \"e84764caf64b422b9df4d3010da909b4\", \"zdmc\": \"xh\", \"zdzwm\": \"学号\", \"zdlk\": 80, \"kjlx\": \"TEXT\", \"kjsjly\": null, \"pxh\": 2, \"tsxx\": null, \"sfbt\": \"0\", \"sfkbj\": \"0\", \"zdcd\": 8, \"dataIndex\": \"xh\", \"sjjybds\": null, \"sskjlx\": \"TEXT\", \"dmwbzdmc\": null}, {\"xsxxzdId\": \"409c3bba3f304a2786eab3292079bbc8\", \"xsxxzdflId\": \"e84764caf64b422b9df4d3010da909b4\", \"zdmc\": \"ywxm\", \"zdzwm\": \"英文名\", \"zdlk\": 80, \"kjlx\": \"TEXT\", \"kjsjly\": null, \"pxh\": 3, \"tsxx\": null, \"sfbt\": \"0\", \"sfkbj\": \"0\", \"zdcd\": 8, \"dataIndex\": \"ywxm\", \"sjjybds\": null, \"sskjlx\": \"TEXT\", \"dmwbzdmc\": null}, {\"xsxxzdId\": \"a4c54fb4c324463e9c3bf1d82f3531fd\", \"xsxxzdflId\": \"e84764caf64b422b9df4d3010da909b4\", \"zdmc\": \"mz\", \"zdzwm\": \"民族\", \"zdlk\": 80, \"kjlx\": \"SELECT\", \"kjsjly\": null, \"pxh\": 4, \"tsxx\": null, \"sfbt\": \"0\", \"sfkbj\": \"0\", \"zdcd\": 0, \"dataIndex\": \"mz\", \"sjjybds\": null, \"sskjlx\": \"SELECT\", \"dmwbzdmc\": null}, {\"xsxxzdId\": \"edc09d09b77e443ea7e0b78e24c46c3d\", \"xsxxzdflId\": \"e84764caf64b422b9df4d3010da909b4\", \"zdmc\": \"xsrxzp\", \"zdzwm\": \"入学照片\", \"zdlk\": 80, \"kjlx\": \""
+ },
+ {
+  "app": "jxj",
+  "method": "GET",
+  "path": "api/sm-jxj/apply/cypx/drop",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"value\": \"01\", \"label\": \"项目主持人\"}, {\"value\": \"02\", \"label\": \"第一参与人\"}, {\"value\": \"03\", \"label\": \"第二参与人\"}, {\"value\": \"04\", \"label\": \"第三参与人\"}, {\"value\": \"05\", \"label\": \"第四参与人\"}, {\"value\": \"06\", \"label\": \"其他\"}]"
+ },
+ {
+  "app": "jxj",
+  "method": "GET",
+  "path": "api/sm-jxj/apply/hjxn/drop",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"value\": \"2025-2026\", \"label\": \"2025-2026\"}, {\"value\": \"2024-2025\", \"label\": \"2024-2025\"}, {\"value\": \"2023-2024\", \"label\": \"2023-2024\"}, {\"value\": \"2022-2023\", \"label\": \"2022-2023\"}, {\"value\": \"2021-2022\", \"label\": \"2021-2022\"}, {\"value\": \"2020-2021\", \"label\": \"2020-2021\"}]"
+ },
+ {
+  "app": "jxj",
+  "method": "GET",
+  "path": "api/sm-jxj/apply/srly/drop",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"value\": \"工资、奖金、津贴、补贴和其他劳动收入\", \"label\": \"工资、奖金、津贴、补贴和其他劳动收入\"}, {\"value\": \"存款及利息，有价证券及红利、股票、博彩收入\", \"label\": \"存款及利息，有价证券及红利、股票、博彩收入\"}, {\"value\": \"继承、接受赠予、出租或出售家庭财产所获收入\", \"label\": \"继承、接受赠予、出租或出售家庭财产所获收入\"}, {\"value\": \"经商、办厂及从事种植业、养殖业、加工业扣除必要成本后的收入\", \"label\": \"经商、办厂及从事种植业、养殖业、加工业扣除必要成本后的收入\"}, {\"value\": \"离退休金、基本养老金、基本生活费、失业保险金\", \"label\": \"离退休金、基本养老金、基本生活费、失业保险金\"}, {\"value\": \"赡养费、抚（扶）养费\", \"label\": \"赡养费、抚（扶）养费\"}, {\"value\": \"自谋职业收入\", \"label\": \"自谋职业收入\"}, {\"value\": \"其他应当计入家庭的收入\", \"label\": \"其他应当计入家庭的收入\"}]"
+ },
+ {
+  "app": "jxj",
+  "method": "GET",
+  "path": "api/sm-jxj/apply/view/work",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[]"
+ },
+ {
+  "app": "jxj",
+  "method": "GET",
+  "path": "api/sm-jxj/apply/xmjb/drop",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"value\": \"01\", \"label\": \"国家级\"}, {\"value\": \"02\", \"label\": \"省（市）部级\"}, {\"value\": \"03\", \"label\": \"厅局级\"}, {\"value\": \"04\", \"label\": \"校级\"}]"
+ },
+ {
+  "app": "jxj",
+  "method": "GET",
+  "path": "api/sm-jxj/apply/zzmm/drop",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"value\": \"中共党员\", \"label\": \"中共党员\"}, {\"value\": \"中共预备党员\", \"label\": \"中共预备党员\"}, {\"value\": \"共青团员\", \"label\": \"共青团员\"}, {\"value\": \"民革党员\", \"label\": \"民革党员\"}, {\"value\": \"民盟盟员\", \"label\": \"民盟盟员\"}, {\"value\": \"民建会员\", \"label\": \"民建会员\"}, {\"value\": \"民进会员\", \"label\": \"民进会员\"}, {\"value\": \"农工党党员\", \"label\": \"农工党党员\"}, {\"value\": \"致公党党员\", \"label\": \"致公党党员\"}, {\"value\": \"九三学社社员\", \"label\": \"九三学社社员\"}, {\"value\": \"台盟盟员\", \"label\": \"台盟盟员\"}, {\"value\": \"无党派人士\", \"label\": \"无党派人士\"}, {\"value\": \"群众\", \"label\": \"群众\"}]"
+ },
+ {
+  "app": "ssgl",
+  "method": "GET",
+  "path": "api/sm-ssgl/stu-info",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "{\"name\": \"唐贤标\", \"studentNumber\": \"24308152\", \"gender\": \"男\", \"academy\": \"电子与信息工程学院（微电子学院）\", \"major\": \"通信工程\", \"grade\": \"2024\", \"trainingLevel\": \"本科生\", \"staySchoolStatus\": \"是\", \"studentStatus\": \"在读\", \"contactNumber\": \"13342709343\", \"stayChargeRecordList\": [{\"schoolYear\": \"2024\", \"shouldPayStayCharge\": 1600, \"realPayStayCharge\": 1600, \"arrears\": \"否\", \"charge\": 1600}, {\"schoolYear\": \"2025\", \"shouldPayStayCharge\": 1600, \"realPayStayCharge\": 1600, \"arrears\": \"否\", \"charge\": 1600}, {\"schoolYear\": \"2026\", \"shouldPayStayCharge\": 1600, \"realPayStayCharge\": 1600, \"arrears\": \"否\", \"charge\": 1600}], \"stayRecordList\": [{\"schoolYear\": \"2024\", \"campus\": \"广州校区南校园\", \"buildingName\": \"173\", \"floorName\": \"2层\", \"roomNumber\": \"225\", \"bedNumber\": \"225-04\", \"accommodationFee\": 1600, \"startDate\": \"2024-09-12\", \"endDate\": \"2025-07-10\"}, {\"schoolYear\": \"2025\", \"campus\": \"广州校区东校园\", \"buildingName\": \"至善园二号\", \"floorName\": \"6层\", \"roomNumber\": \"602\", \"bedNumber\": \"602-04\", \"accommodationFee\": 1600, \"startDate\": \"2025-08-05\", \"endDate\": \"2026-07-08\"}, {\"schoolYear\": \"2026\", \"campus\": \"广州校区东校园\", \"buildingName\": \"至善园二号\", \"floorName\": \"6层\", \"roomNumber\": \"602\", \"bedNumber\": \"602-04\", \"accommodationFee\": 1600, \"startDate\": \"2026-07-27\", \"endDate\": null}]}"
+ },
+ {
+  "app": "ssgl",
+  "method": "GET",
+  "path": "api/sm-ssgl/student-apply/home-page/button",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "{\"stayIn\": \"0\", \"swapSfbkcfsq\": \"0\", \"stayInStatus\": null, \"stayInMessage\": null, \"stayInNo\": \"提示：已有宿位，不满足办理条件\", \"stayInSjxz\": \"1\", \"stayInSj\": null, \"stayInTips\": null, \"stayInBlxz\": null, \"stayInSfsxxs\": null, \"stayInSxts\": null, \"stayInAuditing\": \"0\", \"zjqrzzt\": \"3\", \"stayInSfyqr\": null, \"stayInSfqy\": \"1\", \"stayOut\": \"1\", \"stayOutNo\": null, \"stayOutTips\": null, \"stayOutBlxz\": null, \"stayOutSjxz\": \"1\", \"stayOutSj\": null, \"stayOutAuditing\": \"0\", \"adjusting\": \"0\", \"stayOutSfqy\": \"1\", \"stayOutStatus\": null, \"stayOutCancel\": null, \"stayOutMessage\": null, \"swap\": \"1\", \"swapStatus\": null, \"swapTips\": null, \"swapBlxz\": null, \"swapNo\": null, \"swapMessage\": null, \"swapAuditing\": \"0\", \"dormitory\": \"1\", \"swapSjxz\": \"1\", \"swapSj\": null, \"swapSfqy\": \"1\", \"swapSfsxxs\": null, \"swapSfyqr\": null, \"swapSxts\": null, \"outSide\": \"0\", \"outSideTips\": null, \"outSideBlxz\": null, \"outSideAuditing\": \"0\", \"outSideStatus\": null, \"outSideNo\": \"提示：已有宿位，不满足办理条件\", \"outSideSjxz\": \"1\", \"outSideSj\": null, \"outSideMessage\": null, \"outSideSfqy\": \"1\", \"sfsjxj\": 0, \"qflx\": \"0\", \"isOpenExtendedGraduationApply\": \"0\", \"isOpenExtendedGraduationApplyMessage\": null}"
+ },
+ {
+  "app": "ssgl",
+  "method": "GET",
+  "path": "api/sm-ssgl/student-apply/information",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "{\"xm\": \"唐贤标\", \"xh\": \"24308152\", \"xbm\": \"男\", \"xslx\": \"01\", \"xqmc\": \"广州校区东校园\", \"bmmc\": \"电子与信息工程学院（微电子学院）\", \"bmid\": \"76120\", \"zymc\": \"通信工程\", \"bmids\": null, \"kslb\": \"01\", \"pycc\": \"本科生\", \"xz\": \"4\", \"nj\": \"2024\", \"lxdh\": \"13342709343\", \"ssxq\": null, \"xjzt\": \"在读\", \"zxzt\": \"在校\"}"
+ },
+ {
+  "app": "ssgl",
+  "method": "GET",
+  "path": "api/sm-ssgl/student-apply/province/drop",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"value\": \"44\", \"label\": \"广东省\", \"fdm\": null, \"children\": null}, {\"value\": \"11\", \"label\": \"北京市\", \"fdm\": null, \"children\": null}, {\"value\": \"15\", \"label\": \"内蒙古自治区\", \"fdm\": null, \"children\": null}, {\"value\": \"21\", \"label\": \"辽宁省\", \"fdm\": null, \"children\": null}, {\"value\": \"65\", \"label\": \"新疆维吾尔自治区\", \"fdm\": null, \"children\": null}, {\"value\": \"33\", \"label\": \"浙江省\", \"fdm\": null, \"children\": null}, {\"value\": \"37\", \"label\": \"山东省\", \"fdm\": null, \"children\": null}, {\"value\": \"42\", \"label\": \"湖北省\", \"fdm\": null, \"children\": null}, {\"value\": \"46\", \"label\": \"海南省\", \"fdm\": null, \"children\": null}, {\"value\": \"71\", \"label\": \"台湾省\", \"fdm\": null, \"children\": null}, {\"value\": \"82\", \"label\": \"澳门特别行政区\", \"fdm\": null, \"children\": null}, {\"value\": \"90\", \"label\": \"其他\", \"fdm\": null, \"children\": null}, {\"value\": \"13\", \"label\": \"河北省\", \"fdm\": null, \"children\": null}, {\"value\": \"14\", \"label\": \"山西省\", \"fdm\": null, \"children\": null}, {\"value\": \"32\", \"label\": \"江苏省\", \"fdm\": null, \"children\": null}, {\"value\": \"50\", \"label\": \"重庆市\", \"fdm\": null, \"children\": null}, {\"value\": \"51\", \"label\": \"四川省\", \"fdm\": null, \"children\": null}, {\"value\": \"22\", \"label\": \"吉林省\", \"fdm\": null, \"children\": null}, {\"value\": \"23\", \"label\": \"黑龙江省\", \"fdm\": null, \"children\": null}, {\"value\": \"53\", \"label\": \"云南省\", \"fdm\": null, \"children\": null}, {\"value\": \"54\", \"label\": \"西藏自治区\", \"fdm\": null, \"children\": null}, {\"value\": \"63\", \"label\": \"青海省\", \"fdm\": null, \"children\": null}, {\"value\": \"43\", \"label\": \"湖南省\", \"fdm\": null, \"children\": null}, {\"value\": \"36"
+ },
+ {
+  "app": "ssgl",
+  "method": "GET",
+  "path": "api/sm-ssgl/student-apply/stay-in/homepage",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[]"
+ },
+ {
+  "app": "ssgl",
+  "method": "GET",
+  "path": "api/sm-ssgl/student-apply/type",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "\"本科生\""
+ },
+ {
+  "app": "ssgl",
+  "method": "POST",
+  "path": "api/sm-xsxx/guide",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "true"
+ },
+ {
+  "app": "ssgl",
+  "method": "GET",
+  "path": "api/sm-xsxx/info/student/view",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"xsxxzdflId\": \"e84764caf64b422b9df4d3010da909b4\", \"zdflmc\": \"学生基本信息\", \"zdfllx\": \"1\", \"pxh\": 1, \"fields\": [{\"xsxxzdId\": \"bf4398051ed44066aed81df096a853d3\", \"xsxxzdflId\": \"e84764caf64b422b9df4d3010da909b4\", \"zdmc\": \"xm\", \"zdzwm\": \"姓名\", \"zdlk\": 80, \"kjlx\": \"TEXT\", \"kjsjly\": null, \"pxh\": 1, \"tsxx\": null, \"sfbt\": \"0\", \"sfkbj\": \"0\", \"zdcd\": 8, \"dataIndex\": \"xm\", \"sjjybds\": null, \"sskjlx\": \"TEXT\", \"dmwbzdmc\": null}, {\"xsxxzdId\": \"08b350f5b07d459486db9339bc459000\", \"xsxxzdflId\": \"e84764caf64b422b9df4d3010da909b4\", \"zdmc\": \"xh\", \"zdzwm\": \"学号\", \"zdlk\": 80, \"kjlx\": \"TEXT\", \"kjsjly\": null, \"pxh\": 2, \"tsxx\": null, \"sfbt\": \"0\", \"sfkbj\": \"0\", \"zdcd\": 8, \"dataIndex\": \"xh\", \"sjjybds\": null, \"sskjlx\": \"TEXT\", \"dmwbzdmc\": null}, {\"xsxxzdId\": \"409c3bba3f304a2786eab3292079bbc8\", \"xsxxzdflId\": \"e84764caf64b422b9df4d3010da909b4\", \"zdmc\": \"ywxm\", \"zdzwm\": \"英文名\", \"zdlk\": 80, \"kjlx\": \"TEXT\", \"kjsjly\": null, \"pxh\": 3, \"tsxx\": null, \"sfbt\": \"0\", \"sfkbj\": \"0\", \"zdcd\": 8, \"dataIndex\": \"ywxm\", \"sjjybds\": null, \"sskjlx\": \"TEXT\", \"dmwbzdmc\": null}, {\"xsxxzdId\": \"a4c54fb4c324463e9c3bf1d82f3531fd\", \"xsxxzdflId\": \"e84764caf64b422b9df4d3010da909b4\", \"zdmc\": \"mz\", \"zdzwm\": \"民族\", \"zdlk\": 80, \"kjlx\": \"SELECT\", \"kjsjly\": null, \"pxh\": 4, \"tsxx\": null, \"sfbt\": \"0\", \"sfkbj\": \"0\", \"zdcd\": 0, \"dataIndex\": \"mz\", \"sjjybds\": null, \"sskjlx\": \"SELECT\", \"dmwbzdmc\": null}, {\"xsxxzdId\": \"edc09d09b77e443ea7e0b78e24c46c3d\", \"xsxxzdflId\": \"e84764caf64b422b9df4d3010da909b4\", \"zdmc\": \"xsrxzp\", \"zdzwm\": \"入学照片\", \"zdlk\": 80, \"kjlx\": \""
+ },
+ {
+  "app": "jjrlfx",
+  "method": "GET",
+  "path": "api/sm-jjrlfx/student/country/drop",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"value\": \"中国\", \"label\": \"中国\", \"fdm\": null}, {\"value\": \"阿富汗\", \"label\": \"阿富汗\", \"fdm\": null}, {\"value\": \"阿尔巴尼亚\", \"label\": \"阿尔巴尼亚\", \"fdm\": null}, {\"value\": \"南极洲\", \"label\": \"南极洲\", \"fdm\": null}, {\"value\": \"阿尔及利亚\", \"label\": \"阿尔及利亚\", \"fdm\": null}, {\"value\": \"美属萨摩亚\", \"label\": \"美属萨摩亚\", \"fdm\": null}, {\"value\": \"安道尔\", \"label\": \"安道尔\", \"fdm\": null}, {\"value\": \"安哥拉\", \"label\": \"安哥拉\", \"fdm\": null}, {\"value\": \"安提瓜和巴布达\", \"label\": \"安提瓜和巴布达\", \"fdm\": null}, {\"value\": \"阿塞拜疆\", \"label\": \"阿塞拜疆\", \"fdm\": null}, {\"value\": \"阿根廷\", \"label\": \"阿根廷\", \"fdm\": null}, {\"value\": \"澳大利亚\", \"label\": \"澳大利亚\", \"fdm\": null}, {\"value\": \"奥地利\", \"label\": \"奥地利\", \"fdm\": null}, {\"value\": \"巴哈马\", \"label\": \"巴哈马\", \"fdm\": null}, {\"value\": \"巴林\", \"label\": \"巴林\", \"fdm\": null}, {\"value\": \"孟加拉国\", \"label\": \"孟加拉国\", \"fdm\": null}, {\"value\": \"亚美尼亚\", \"label\": \"亚美尼亚\", \"fdm\": null}, {\"value\": \"巴巴多斯\", \"label\": \"巴巴多斯\", \"fdm\": null}, {\"value\": \"比利时\", \"label\": \"比利时\", \"fdm\": null}, {\"value\": \"百慕大\", \"label\": \"百慕大\", \"fdm\": null}, {\"value\": \"不丹\", \"label\": \"不丹\", \"fdm\": null}, {\"value\": \"玻利维亚\", \"label\": \"玻利维亚\", \"fdm\": null}, {\"value\": \"波黑\", \"label\": \"波黑\", \"fdm\": null}, {\"value\": \"博茨瓦纳\", \"label\": \"博茨瓦纳\", \"fdm\": null}, {\"value\": \"布维岛\", \"label\": \"布维岛\", \"fdm\": null}, {\"value\": \"巴西\", \"label\": \"巴西\", \"fdm\": null}, {\"value\": \"伯利兹\", \"label\": \"伯利兹\", \"fdm\": null}, {\"value\": \"英属印度洋领土\", \"label\": \"英属印度洋领土\", \"fdm\": null}, {\"value\": \"所罗门群岛\", \"label\": \"所罗门群岛\", \"fdm\": null}, {\"value\": \"英属维尔京群岛\", \"label\": \"英属维尔京群岛\", \"fdm\": null}, {\"value\": \"文莱\", \"label\": \"文莱\", \"fdm\": null}, "
+ },
+ {
+  "app": "jjrlfx",
+  "method": "GET",
+  "path": "api/sm-jjrlfx/student/destination-type",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"value\": \"回家\", \"label\": \"回家\", \"fdm\": null}, {\"value\": \"探亲\", \"label\": \"探亲\", \"fdm\": null}, {\"value\": \"旅游\", \"label\": \"旅游\", \"fdm\": null}, {\"value\": \"实习\", \"label\": \"实习\", \"fdm\": null}, {\"value\": \"其他\", \"label\": \"其他\", \"fdm\": null}]"
+ },
+ {
+  "app": "jjrlfx",
+  "method": "GET",
+  "path": "api/sm-jjrlfx/student/province/drop",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"value\": \"广东省\", \"label\": \"广东省\", \"fdm\": \"44\"}, {\"value\": \"北京市\", \"label\": \"北京市\", \"fdm\": \"11\"}, {\"value\": \"天津市\", \"label\": \"天津市\", \"fdm\": \"12\"}, {\"value\": \"河北省\", \"label\": \"河北省\", \"fdm\": \"13\"}, {\"value\": \"山西省\", \"label\": \"山西省\", \"fdm\": \"14\"}, {\"value\": \"内蒙古自治区\", \"label\": \"内蒙古自治区\", \"fdm\": \"15\"}, {\"value\": \"辽宁省\", \"label\": \"辽宁省\", \"fdm\": \"21\"}, {\"value\": \"吉林省\", \"label\": \"吉林省\", \"fdm\": \"22\"}, {\"value\": \"黑龙江省\", \"label\": \"黑龙江省\", \"fdm\": \"23\"}, {\"value\": \"上海市\", \"label\": \"上海市\", \"fdm\": \"31\"}, {\"value\": \"江苏省\", \"label\": \"江苏省\", \"fdm\": \"32\"}, {\"value\": \"浙江省\", \"label\": \"浙江省\", \"fdm\": \"33\"}, {\"value\": \"安徽省\", \"label\": \"安徽省\", \"fdm\": \"34\"}, {\"value\": \"福建省\", \"label\": \"福建省\", \"fdm\": \"35\"}, {\"value\": \"江西省\", \"label\": \"江西省\", \"fdm\": \"36\"}, {\"value\": \"山东省\", \"label\": \"山东省\", \"fdm\": \"37\"}, {\"value\": \"河南省\", \"label\": \"河南省\", \"fdm\": \"41\"}, {\"value\": \"湖北省\", \"label\": \"湖北省\", \"fdm\": \"42\"}, {\"value\": \"湖南省\", \"label\": \"湖南省\", \"fdm\": \"43\"}, {\"value\": \"广西壮族自治区\", \"label\": \"广西壮族自治区\", \"fdm\": \"45\"}, {\"value\": \"海南省\", \"label\": \"海南省\", \"fdm\": \"46\"}, {\"value\": \"重庆市\", \"label\": \"重庆市\", \"fdm\": \"50\"}, {\"value\": \"四川省\", \"label\": \"四川省\", \"fdm\": \"51\"}, {\"value\": \"贵州省\", \"label\": \"贵州省\", \"fdm\": \"52\"}, {\"value\": \"云南省\", \"label\": \"云南省\", \"fdm\": \"53\"}, {\"value\": \"西藏自治区\", \"label\": \"西藏自治区\", \"fdm\": \"54\"}, {\"value\": \"陕西省\", \"label\": \"陕西省\", \"fdm\": \"61\"}, {\"value\": \"甘肃省\", \"label\": \"甘肃省\", \"fdm\": \"62\"}, {\"value\": \"青海省\", \"label\": \"青海省\", \"fdm\": \"63\"}, {\"value\": \"宁夏回族自治区\", \"label\": \"宁夏回族自治区\", \"fdm\": \"64\"}, {\"value\": \"新疆维吾尔自治区\", \"label\": \"新疆维吾尔自治区\", \"fdm\": \"65\"}, {\"va"
+ },
+ {
+  "app": "jjrlfx",
+  "method": "GET",
+  "path": "api/sm-jjrlfx/student/school-year",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"value\": \"2026-2027\", \"label\": \"2026-2027年\", \"fdm\": null}]"
+ },
+ {
+  "app": "jjrlfx",
+  "method": "GET",
+  "path": "api/sm-jjrlfx/student/transport",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"value\": \"飞机\", \"label\": \"飞机\", \"fdm\": null}, {\"value\": \"火车\", \"label\": \"火车\", \"fdm\": null}, {\"value\": \"大巴\", \"label\": \"大巴\", \"fdm\": null}, {\"value\": \"打车\", \"label\": \"打车\", \"fdm\": null}, {\"value\": \"自驾\", \"label\": \"自驾\", \"fdm\": null}, {\"value\": \"其他\", \"label\": \"其他\", \"fdm\": null}]"
+ },
+ {
+  "app": "jjrlfx",
+  "method": "GET",
+  "path": "api/sm-xtgl/export/task/page/owner",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "{\"pageNum\": 1, \"pageSize\": 10, \"total\": 0, \"pageCount\": 0, \"list\": []}"
+ },
+ {
+  "app": "xshdgl",
+  "method": "GET",
+  "path": "api/sm-xshdgl/annual/stu-work/page",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "{\"pageNum\": 1, \"pageSize\": 10, \"total\": 0, \"pageCount\": 0, \"list\": []}"
+ },
+ {
+  "app": "xshdgl",
+  "method": "GET",
+  "path": "api/sm-xshdgl/annual/work/list",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[]"
+ },
+ {
+  "app": "xshdgl",
+  "method": "GET",
+  "path": "api/sm-xshdgl/annual/work/year",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[]"
+ },
+ {
+  "app": "xshdgl",
+  "method": "GET",
+  "path": "api/sm-xshdgl/gra-man/bmmc/zt",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[]"
+ },
+ {
+  "app": "xshdgl",
+  "method": "GET",
+  "path": "api/sm-xshdgl/gra-man/list",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "{\"pageNum\": 1, \"pageSize\": 10, \"total\": 1202, \"pageCount\": 121, \"list\": [{\"bjId\": \"f5ff8cfb-fd32-47f8-b7a6-41382c4e953b\", \"bjmc\": \"24级经管1班\", \"bzrxgh\": \"230066\", \"bzrxm\": \"杜善重\", \"bzxh\": \"24316167\", \"bzxm\": \"王博\", \"bjjj\": null, \"nj\": \"2024\", \"clsj\": null, \"bjzt\": \"0\"}, {\"bjId\": \"3813faef-2e91-4bcd-9bf6-3628940ac85f\", \"bjmc\": \"23级学硕班\", \"bzrxgh\": \"210554\", \"bzrxm\": \"邓贵川\", \"bzxh\": \"23213319\", \"bzxm\": \"唐晔\", \"bjjj\": null, \"nj\": \"2023\", \"clsj\": null, \"bjzt\": \"0\"}, {\"bjId\": \"bbb19a2d-ec78-4fa2-9be3-3da9089a3187\", \"bjmc\": \"24级金融专硕班\", \"bzrxgh\": \"210554\", \"bzrxm\": \"邓贵川\", \"bzxh\": \"24213312\", \"bzxm\": \"刘奕琳\", \"bjjj\": null, \"nj\": \"2024\", \"clsj\": null, \"bjzt\": \"0\"}, {\"bjId\": \"2cade838-4ee0-45ff-97bc-e9a7deb6535f\", \"bjmc\": \"23级经管4班\", \"bzrxgh\": \"120248\", \"bzrxm\": \"孙亮\", \"bzxh\": \"23317248\", \"bzxm\": \"朱可为\", \"bjjj\": null, \"nj\": \"2023\", \"clsj\": null, \"bjzt\": \"0\"}, {\"bjId\": \"f99884c7-8cd1-4f0c-82f0-cbc298a6c5d4\", \"bjmc\": \"23级经管3班\", \"bzrxgh\": \"130232\", \"bzrxm\": \"刘春\", \"bzxh\": \"23317193\", \"bzxm\": \"辛亦迪\", \"bjjj\": null, \"nj\": \"2023\", \"clsj\": null, \"bjzt\": \"0\"}, {\"bjId\": \"a7d79f6c-b775-4f81-b1bd-3a35ffbe70cf\", \"bjmc\": \"23级经管2班\", \"bzrxgh\": \"226340\", \"bzrxm\": \"陈良源\", \"bzxh\": \"23317070\", \"bzxm\": \"黄佳乐\", \"bjjj\": null, \"nj\": \"2023\", \"clsj\": null, \"bjzt\": \"0\"}, {\"bjId\": \"332dc716-1cd4-4b49-9315-647d51e0fc0c\", \"bjmc\": \"23级经管1班\", \"bzrxgh\": \"180160\", \"bzrxm\": \"王飞\", \"bzxh\": \"23317003\", \"bzxm\": \"曾欣\", \"bjjj\": null, \"nj\": \"2023\", \"clsj\": null, \"bjzt\": \"0\"}, {\"bjId\": \"e0d2a47b-c510-4878-8e33-ac4d5f35bc10\", \"bjmc\": \"24级经管4班\", "
+ },
+ {
+  "app": "xshdgl",
+  "method": "GET",
+  "path": "api/sm-xshdgl/gra-man/list/status",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"value\": \"0\", \"label\": \"待注册\"}, {\"value\": \"1\", \"label\": \"注册中\"}, {\"value\": \"2\", \"label\": \"已注册\"}, {\"value\": \"3\", \"label\": \"已注销\"}]"
+ },
+ {
+  "app": "xshdgl",
+  "method": "GET",
+  "path": "api/sm-xshdgl/gra-man/mem/page",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "{\"pageNum\": 1, \"pageSize\": 10, \"total\": 0, \"pageCount\": 0, \"list\": []}"
+ },
+ {
+  "app": "xshdgl",
+  "method": "GET",
+  "path": "api/sm-xshdgl/gra-man/mem/zt",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[]"
+ },
+ {
+  "app": "xshdgl",
+  "method": "GET",
+  "path": "api/sm-xshdgl/gra-man/zymc/zt",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[]"
+ },
+ {
+  "app": "xshdgl",
+  "method": "GET",
+  "path": "api/sm-xshdgl/grade-stu/list",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[]"
+ },
+ {
+  "app": "xshdgl",
+  "method": "GET",
+  "path": "api/sm-xshdgl/grade-stu/list/status",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[]"
+ },
+ {
+  "app": "xshdgl",
+  "method": "GET",
+  "path": "api/sm-xshdgl/grade-stu/mem/page",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "{\"pageNum\": 1, \"pageSize\": 10, \"total\": 0, \"pageCount\": 0, \"list\": []}"
+ },
+ {
+  "app": "xshdgl",
+  "method": "GET",
+  "path": "api/sm-xshdgl/grade-stu/pre-mem/identuty",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[]"
+ },
+ {
+  "app": "xshdgl",
+  "method": "GET",
+  "path": "api/sm-xshdgl/mana/pre-mem/bmmc",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[]"
+ },
+ {
+  "app": "xshdgl",
+  "method": "GET",
+  "path": "api/sm-xshdgl/mana/pre-mem/identuty",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[]"
+ },
+ {
+  "app": "xshdgl",
+  "method": "GET",
+  "path": "api/sm-xshdgl/mana/pre-mem/page",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "{\"pageNum\": 1, \"pageSize\": 10, \"total\": 0, \"pageCount\": 0, \"list\": []}"
+ },
+ {
+  "app": "xshdgl",
+  "method": "GET",
+  "path": "api/sm-xshdgl/mana/pre-mem/sftcst",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[]"
+ },
+ {
+  "app": "xshdgl",
+  "method": "GET",
+  "path": "api/sm-xshdgl/mana/pre-mem/zymc",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[]"
+ },
+ {
+  "app": "xshdgl",
+  "method": "GET",
+  "path": "api/sm-xshdgl/score/method/award-level/option",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"value\": \"特等奖\", \"label\": \"特等奖\"}, {\"value\": \"一等奖\", \"label\": \"一等奖\"}, {\"value\": \"二等奖\", \"label\": \"二等奖\"}, {\"value\": \"三等奖\", \"label\": \"三等奖\"}, {\"value\": \"冠军\", \"label\": \"冠军\"}, {\"value\": \"亚军\", \"label\": \"亚军\"}, {\"value\": \"季军\", \"label\": \"季军\"}, {\"value\": \"金奖\", \"label\": \"金奖\"}, {\"value\": \"银奖\", \"label\": \"银奖\"}, {\"value\": \"铜奖\", \"label\": \"铜奖\"}, {\"value\": \"第一名\", \"label\": \"第一名\"}, {\"value\": \"第二名\", \"label\": \"第二名\"}, {\"value\": \"第三名\", \"label\": \"第三名\"}, {\"value\": \"第四名\", \"label\": \"第四名\"}, {\"value\": \"第五名\", \"label\": \"第五名\"}, {\"value\": \"第六名\", \"label\": \"第六名\"}, {\"value\": \"第七名\", \"label\": \"第七名\"}, {\"value\": \"第八名\", \"label\": \"第八名\"}, {\"value\": \"入围奖\", \"label\": \"入围奖\"}, {\"value\": \"提名奖\", \"label\": \"提名奖\"}, {\"value\": \"优秀奖\", \"label\": \"优秀奖\"}, {\"value\": \"其他\", \"label\": \"其他\"}]"
+ },
+ {
+  "app": "xshdgl",
+  "method": "GET",
+  "path": "api/sm-xshdgl/score/method/award-rank/option",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"value\": \"国际级\", \"label\": \"国际级\"}, {\"value\": \"国家级\", \"label\": \"国家级\"}, {\"value\": \"省部级\", \"label\": \"省部级\"}, {\"value\": \"市级\", \"label\": \"市级\"}, {\"value\": \"校级\", \"label\": \"校级\"}, {\"value\": \"院级\", \"label\": \"院级\"}]"
+ },
+ {
+  "app": "xshdgl",
+  "method": "GET",
+  "path": "api/sm-xshdgl/score/method/award-type/option",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"value\": \"党建思政\", \"label\": \"党建思政\"}, {\"value\": \"学科竞赛\", \"label\": \"学科竞赛\"}, {\"value\": \"艺术比赛\", \"label\": \"艺术比赛\"}, {\"value\": \"体育比赛\", \"label\": \"体育比赛\"}, {\"value\": \"其他\", \"label\": \"其他\"}]"
+ },
+ {
+  "app": "xshdgl",
+  "method": "GET",
+  "path": "api/sm-xshdgl/score/method/journal-level/option",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"value\": \"T类\", \"label\": \"T类\"}, {\"value\": \"A类\", \"label\": \"A类\"}, {\"value\": \"B类\", \"label\": \"B类\"}, {\"value\": \"C类\", \"label\": \"C类\"}, {\"value\": \"D类\", \"label\": \"D类\"}, {\"value\": \"E类\", \"label\": \"E类\"}]"
+ },
+ {
+  "app": "xshdgl",
+  "method": "GET",
+  "path": "api/sm-xshdgl/score/method/meeting-level/option",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"value\": \"全国一级学术会议\", \"label\": \"全国一级学术会议\"}, {\"value\": \"全国二级学术会议\", \"label\": \"全国二级学术会议\"}, {\"value\": \"省一级学术会议\", \"label\": \"省一级学术会议\"}, {\"value\": \"省二级学术会议\", \"label\": \"省二级学术会议\"}, {\"value\": \"校级学术会议\", \"label\": \"校级学术会议\"}, {\"value\": \"国际学术会议\", \"label\": \"国际学术会议\"}]"
+ },
+ {
+  "app": "xshdgl",
+  "method": "GET",
+  "path": "api/sm-xshdgl/score/method/org-type/option",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"value\": \"国际组织\", \"label\": \"国际组织\"}, {\"value\": \"政府\", \"label\": \"政府\"}, {\"value\": \"学会\", \"label\": \"学会\"}, {\"value\": \"协会\", \"label\": \"协会\"}, {\"value\": \"其他\", \"label\": \"其他\"}]"
+ },
+ {
+  "app": "xshdgl",
+  "method": "GET",
+  "path": "api/sm-xshdgl/score/method/patent-stage/option",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"value\": \"申报阶段\", \"label\": \"申报阶段\"}, {\"value\": \"公开阶段\", \"label\": \"公开阶段\"}, {\"value\": \"授权阶段\", \"label\": \"授权阶段\"}]"
+ },
+ {
+  "app": "xshdgl",
+  "method": "GET",
+  "path": "api/sm-xshdgl/score/method/patent-type/option",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"value\": \"发明专利\", \"label\": \"发明专利\"}, {\"value\": \"实用新型专利\", \"label\": \"实用新型专利\"}, {\"value\": \"外观设计专利\", \"label\": \"外观设计专利\"}]"
+ },
+ {
+  "app": "xshdgl",
+  "method": "GET",
+  "path": "api/sm-xshdgl/score/method/project-level/option",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"value\": \"国家级\", \"label\": \"国家级\"}, {\"value\": \"省部级\", \"label\": \"省部级\"}, {\"value\": \"市级\", \"label\": \"市级\"}, {\"value\": \"校级\", \"label\": \"校级\"}]"
+ },
+ {
+  "app": "xshdgl",
+  "method": "GET",
+  "path": "api/sm-xshdgl/score/method/welfare-duration/option",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"value\": \"0.5\", \"label\": \"0.5小时\"}, {\"value\": \"1\", \"label\": \"1小时\"}, {\"value\": \"1.5\", \"label\": \"1.5小时\"}, {\"value\": \"2\", \"label\": \"2小时\"}, {\"value\": \"2.5\", \"label\": \"2.5小时\"}, {\"value\": \"3\", \"label\": \"3小时\"}, {\"value\": \"3.5\", \"label\": \"3.5小时\"}, {\"value\": \"4\", \"label\": \"4小时\"}, {\"value\": \"4.5\", \"label\": \"4.5小时\"}, {\"value\": \"5\", \"label\": \"5小时\"}, {\"value\": \"5.5\", \"label\": \"5.5小时\"}, {\"value\": \"6\", \"label\": \"6小时\"}, {\"value\": \"6.5\", \"label\": \"6.5小时\"}, {\"value\": \"7\", \"label\": \"7小时\"}, {\"value\": \"7.5\", \"label\": \"7.5小时\"}, {\"value\": \"8\", \"label\": \"8小时\"}, {\"value\": \"8.5\", \"label\": \"8.5小时\"}, {\"value\": \"9\", \"label\": \"9小时\"}, {\"value\": \"9.5\", \"label\": \"9.5小时\"}, {\"value\": \"10\", \"label\": \"10小时\"}]"
+ },
+ {
+  "app": "xshdgl",
+  "method": "GET",
+  "path": "api/sm-xshdgl/stu/in-school/page",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "{\"pageNum\": 1, \"pageSize\": 10, \"total\": 73800, \"pageCount\": 7380, \"list\": [{\"stcyId\": null, \"xlh\": null, \"xm\": \"AARON WIJAYA SANTOSO\", \"cysfbqmc\": null, \"cysfbq\": null, \"xbm\": null, \"csny\": null, \"jg\": null, \"sjhm\": null, \"xh\": \"22952047\", \"bmmc\": \"计算机学院\", \"zymc\": \"信息与计算科学【计算机学院（软件学院）】\", \"nj\": \"2022\", \"zzmm\": null, \"ywgk\": null, \"sfcscf\": null, \"sftcst\": null, \"cjstsj\": null, \"tcstsj\": null, \"tcstyy\": null}, {\"stcyId\": null, \"xlh\": null, \"xm\": \"ABBAS AHMED HASAN MOHSEN ALI\", \"cysfbqmc\": null, \"cysfbq\": null, \"xbm\": null, \"csny\": null, \"jg\": null, \"sjhm\": null, \"xh\": \"26952308\", \"bmmc\": \"中国语言文学系\", \"zymc\": \"汉语言\", \"nj\": \"2026\", \"zzmm\": null, \"ywgk\": null, \"sfcscf\": null, \"sftcst\": null, \"cjstsj\": null, \"tcstsj\": null, \"tcstyy\": null}, {\"stcyId\": null, \"xlh\": null, \"xm\": \"ABBAS ZAHEER\", \"cysfbqmc\": null, \"cysfbq\": null, \"xbm\": null, \"csny\": null, \"jg\": null, \"sjhm\": null, \"xh\": \"23140007\", \"bmmc\": \"地理科学与规划学院\", \"zymc\": \"地理学\", \"nj\": \"2023\", \"zzmm\": null, \"ywgk\": null, \"sfcscf\": null, \"sftcst\": null, \"cjstsj\": null, \"tcstsj\": null, \"tcstyy\": null}, {\"stcyId\": null, \"xlh\": null, \"xm\": \"ABDOALLAH ALHSSEN ESMAIL KEBIER\", \"cysfbqmc\": null, \"cysfbq\": null, \"xbm\": null, \"csny\": null, \"jg\": null, \"sjhm\": null, \"xh\": \"23140001\", \"bmmc\": \"外国语学院\", \"zymc\": \"外国语言文学\", \"nj\": \"2023\", \"zzmm\": null, \"ywgk\": null, \"sfcscf\": null, \"sftcst\": null, \"cjstsj\": null, \"tcstsj\": null, \"tcstyy\": null}, {\"stcyId\": null, \"xlh\": null, \"xm\": \"ABDULLOEVA MANIZHA QAHRAMONOVNA\", \"cysfbqmc\": null, \"cysfbq\": null, \"xb"
+ },
+ {
+  "app": "xshdgl",
+  "method": "GET",
+  "path": "api/sm-xshdgl/stu/list",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[]"
+ },
+ {
+  "app": "xshdgl",
+  "method": "GET",
+  "path": "api/sm-xshdgl/stu/list/status",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[]"
+ },
+ {
+  "app": "xshdgl",
+  "method": "GET",
+  "path": "api/sm-xshdgl/stu/pre-mem/identuty",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[]"
+ },
+ {
+  "app": "xshdgl",
+  "method": "GET",
+  "path": "api/sm-xshdgl/stu/pre-mem/page",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "{\"pageNum\": 1, \"pageSize\": 10, \"total\": 0, \"pageCount\": 0, \"list\": []}"
+ },
+ {
+  "app": "xfjm",
+  "method": "GET",
+  "path": "api/sm-xfjm/report/work",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"xfjmgzId\": \"a45ff8e1-ed39-4994-bc73-15419a7a0f82\", \"xfjmgzmc\": \"2026-2027学年学生减免学费(全日制研究生)\", \"xfjmxn\": \"2026-2027\", \"kfsj\": \"2026-10-22~2026-11-11\", \"kfzt\": \"已结束\", \"fbzt\": \"1\", \"xslbm\": null, \"xslbmc\": null, \"kslbs\": null, \"njs\": null, \"xyhs\": null, \"qrzzt\": \"是\", \"xfjmsqId\": null, \"lcspzt\": null, \"jksrdgzId\": \"7f555f7a-eacb-4b4f-bc80-d5a97dc0fe95\", \"jksrddjId\": \"22526043-c169-4312-b3b5-b184a943534d\", \"jksrddjmc\": \"特别困难\", \"jksrdgzmc\": \"2026-2027学年家庭经济困难学生认定（研究生）\", \"shlcid\": null, \"xfjmgzfjid\": null, \"xfjmgzfjmc\": null, \"xfjmxsxz\": \"<p>亲爱的同学，请认真阅读学校统一门户发布的《党委学生工作部关于做好2026-2027学年学生减免学费工作的通</p><p>1.无经济来源的孤儿、残疾学生、烈士子女或其他符合政策性全额减免学费的家庭经济特别困难的学生，可</p><p>申请全额减免学费。</p><p>2.家庭经济特别困难的脱贫家庭(原建档立卡户)学生，优抚家庭子女，来自边远、少数民族地区生活特别</p><p>困难的学生，父母残疾、无劳动能力且家庭经济主要来源为救济金者，因重大自然灾害等不可抗突发性情况或</p><p>其他符合政策性减免学费的学生，可申请半额减免学费。</p><p>3.学校复核材料并组织评审，获得本学年减免学费资助的学生名单以党委学生工作部最终公布名单为准。</p>\", \"sqrs\": null, \"ywcshrs\": null, \"shwcl\": null, \"pycc\": \"硕士\", \"sfksq\": \"0\", \"message\": \"未在家庭经济困难认定系统的“2026-2027学年家庭经济困难学生认定（研究生）”认定为“特别困难”，不满足办理条件\"}]"
+ },
+ {
+  "app": "xfjm",
+  "method": "GET",
+  "path": "api/sm-xfjm/report/work/xn",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"value\": \"2026-2027\", \"label\": \"2026年-2027年\", \"selected\": null}]"
+ },
+ {
+  "app": "zxj",
+  "method": "GET",
+  "path": "api/sm-zxj/national/apply/gjzxjpdxn/drop",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"value\": \"2026-2027\", \"label\": \"2026年-2027年\"}]"
+ },
+ {
+  "app": "qgzx",
+  "method": "GET",
+  "path": "api/sm-qgzx/gwsq",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "{\"pageNum\": 1, \"pageSize\": 20, \"total\": 0, \"pageCount\": 0, \"list\": []}"
+ },
+ {
+  "app": "qgzx",
+  "method": "GET",
+  "path": "api/sm-qgzx/gwsq/gwlxlist/get",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"value\": \"f856f530-d0f7-4062-bfd1-e0cc01ba8dc7\", \"label\": \"固定岗\", \"sfkx\": null, \"reason\": null}, {\"value\": \"78f4bb93-8146-46c1-a631-5fa125f34da8\", \"label\": \"组织员\", \"sfkx\": null, \"reason\": null}]"
+ },
+ {
+  "app": "qgzx",
+  "method": "GET",
+  "path": "api/sm-qgzx/gwsq/ndlist/get",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"value\": \"2026\", \"label\": \"2026\", \"sfkx\": null, \"reason\": null}, {\"value\": \"2025\", \"label\": \"2025\", \"sfkx\": null, \"reason\": null}, {\"value\": \"2024\", \"label\": \"2024\", \"sfkx\": null, \"reason\": null}, {\"value\": \"2023\", \"label\": \"2023\", \"sfkx\": null, \"reason\": null}, {\"value\": \"2022\", \"label\": \"2022\", \"sfkx\": null, \"reason\": null}, {\"value\": \"2021\", \"label\": \"2021\", \"sfkx\": null, \"reason\": null}, {\"value\": \"2020\", \"label\": \"2020\", \"sfkx\": null, \"reason\": null}, {\"value\": \"2019\", \"label\": \"2019\", \"sfkx\": null, \"reason\": null}]"
+ },
+ {
+  "app": "qgzx",
+  "method": "GET",
+  "path": "api/sm-qgzx/gwsq/sqjl",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "{\"pageNum\": 1, \"pageSize\": 20, \"total\": 1, \"pageCount\": 1, \"list\": [{\"qgzxgwId\": \"5da6e278-a6f7-48f1-9237-02be5bdd66a3\", \"qgzxgwmc\": \"广州校区南校园图书馆公共服务部\", \"qgzxgwlxmc\": \"固定岗\", \"qgzxszxymc\": \"广州校区南校园\", \"qgzxgwzpkssj\": \"2025-11-24 00:00:00\", \"qgzxgwzpjssj\": \"2025-11-30 23:59:59\", \"sgdwmc\": \"图书馆\", \"qgzxxsgwsqId\": \"7ed8140b-1bfb-46e8-9bcf-d5b73ac0d2ad\", \"xsgwsqspzt\": \"3\", \"qgzxdwdz\": \" 南校园公共服务部\", \"qgzxgwzprs\": \"1\", \"gwglymc\": null, \"qgzxgwlxfs\": \"020-84114111\", \"xsgwsqsj\": \"2024-09-04 12:46:59\"}]}"
+ },
+ {
+  "app": "qgzx",
+  "method": "GET",
+  "path": "api/sm-qgzx/gwsq/xylist/get",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"value\": \"1\", \"label\": \"广州校区南校园\", \"sfkx\": null, \"reason\": null}, {\"value\": \"4\", \"label\": \"广州校区东校园\", \"sfkx\": null, \"reason\": null}, {\"value\": \"3\", \"label\": \"珠海校区\", \"sfkx\": null, \"reason\": null}, {\"value\": \"5\", \"label\": \"深圳校区\", \"sfkx\": null, \"reason\": null}]"
+ },
+ {
+  "app": "qgzx",
+  "method": "GET",
+  "path": "api/sm-qgzx/payroll-record/distribution-month/drop",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[]"
+ },
+ {
+  "app": "qgzx",
+  "method": "GET",
+  "path": "api/sm-qgzx/payroll-record/distribution-semester/drop",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[]"
+ },
+ {
+  "app": "qgzx",
+  "method": "GET",
+  "path": "api/sm-qgzx/payroll-record/distribution-status/drop",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[]"
+ },
+ {
+  "app": "qgzx",
+  "method": "GET",
+  "path": "api/sm-qgzx/payroll-record/distribution-type/drop",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[]"
+ },
+ {
+  "app": "qgzx",
+  "method": "GET",
+  "path": "api/sm-qgzx/payroll-record/job-month/drop",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[]"
+ },
+ {
+  "app": "qgzx",
+  "method": "GET",
+  "path": "api/sm-qgzx/payroll-record/job-type/drop",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[]"
+ },
+ {
+  "app": "qgzx",
+  "method": "GET",
+  "path": "api/sm-qgzx/payroll-record/nature",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[]"
+ },
+ {
+  "app": "qgzx",
+  "method": "GET",
+  "path": "api/sm-qgzx/payroll-record/page",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "{\"pageNum\": 1, \"pageSize\": 10, \"total\": 0, \"pageCount\": 0, \"list\": []}"
+ },
+ {
+  "app": "qgzx",
+  "method": "GET",
+  "path": "api/sm-qgzx/payroll-record/positioned-unit/drop",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[]"
+ },
+ {
+  "app": "qgzx",
+  "method": "GET",
+  "path": "api/sm-qgzx/payroll-record/school-year/drop",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[]"
+ },
+ {
+  "app": "qgzx",
+  "method": "GET",
+  "path": "api/sm-qgzx/xsjl/get",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "{\"qgzxxsjlId\": \"b8f0f065-6eac-4eb3-8582-cb9abe90d52d\", \"xh\": \"24308152\", \"xm\": \"唐贤标\", \"csny\": null, \"pydw\": \"电子与信息工程学院（微电子学院）\", \"zymc\": \"通信工程\", \"pycc\": \"本科生\", \"dhhm\": \"13342709343\", \"email\": \"tangxb6@mail2.sysu.edu.cn\", \"zhxgsj\": \"2026-02-08 12:50:05\", \"jtrjysr\": 840.0, \"zxmypjxf\": 750.0, \"ahtc\": \"乒乓球；灯谜\", \"hjqks\": [{\"xsjlhjqkId\": \"2866aeb0-5250-4929-ae35-dc797ebbbc6a\", \"bjdw\": \"中山大学网络空间安全学院\", \"bjrq\": \"2026-02-08 00:00:00\", \"jxmc\": \"W4terCTF\", \"qgzxxsjlId\": null}], \"rzjls\": [{\"xsjlgzqkId\": \"44077839-5b7c-4f13-9e39-a49b743270e8\", \"qgzxxsjlId\": null, \"gzdw\": \"中山大学\", \"gzksny\": \"2026-02-08\", \"gzjsny\": \"2026-02-08\", \"gzzw\": \"成员\", \"zmr\": \"无\", \"zmrdwhzw\": \"中山大学\"}], \"qgzxjls\": null, \"kqgzxsjs\": null, \"gzsjs\": [], \"xb\": \"男\", \"ssdz\": \"广州校区东校园-至善园二号-602-602-04\"}"
+ },
+ {
+  "app": "qgzx",
+  "method": "GET",
+  "path": "api/sm-qgzx/xsjl/getDetail",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "{\"qgzxxsjlId\": null, \"xh\": null, \"xm\": null, \"csny\": null, \"pydw\": null, \"zymc\": null, \"pycc\": null, \"dhhm\": null, \"email\": null, \"zhxgsj\": null, \"jtrjysr\": null, \"zxmypjxf\": null, \"ahtc\": null, \"hjqks\": null, \"rzjls\": null, \"qgzxjls\": null, \"kqgzxsjs\": null, \"gzsjs\": null, \"xb\": null, \"ssdz\": null}"
+ },
+ {
+  "app": "qgzx",
+  "method": "GET",
+  "path": "api/sm-qgzx/xsjl/rzjl/get",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "{\"pageNum\": 1, \"pageSize\": 20, \"total\": 0, \"pageCount\": 0, \"list\": []}"
+ },
+ {
+  "app": "qgzx",
+  "method": "GET",
+  "path": "api/sm-xtgl/export/task/page/owner",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "{\"pageNum\": 1, \"pageSize\": 10, \"total\": 0, \"pageCount\": 0, \"list\": []}"
+ },
+ {
+  "app": "zxdk",
+  "method": "GET",
+  "path": "api/sm-zxdk/sh/fdyfzyx",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "\"\""
+ },
+ {
+  "app": "zxdk",
+  "method": "GET",
+  "path": "api/sm-zxdk/sq/gzkp",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"zxdksqId\": null, \"zxdkgzId\": \"01df3f0f2e37415da99644280fc8c174\", \"zxdkgzmc\": \"2025-2026学年国家助学贷款\", \"lcspzt\": null, \"blkssj\": \"2025-09-08 15:31:32\", \"bljssj\": \"2025-09-18 15:31:37\", \"zxdkxsxz\": \"<p>1．接《教育部等四部门关于调整完善助学贷款有关政策的通知》，国家助学贷款提额，本科生提高至20000元，研究生提高至25000元。</p><p>2．经办机构为非国家开发银行：已在学工系统上传贷款回执的，由当前节点负责单位（党委学生工作部或培养单位）统一退回给学生本人。请已办理生源地信用助学贷款且拟提额的学生联系原经办银行咨询提额的办理流程，准确填写贷款额度并于9月26日前重新上传回执（不计划申请提额的学生无须改变回执相关内容，直接重新提交）。</p><p>3．经办机构为国家开发银行：经与国家开发银行沟通确认学生的提额申请与回执校验码录入无关，请拟提额同学尽快在国家开发银行系统提交申请。</p><p>4．请务必准确填写回执校验码等关键信息。</p><p>5．如有相关问题，请联系中山大学资助管理中心，联系电话：020-84112084。</p>\", \"gzzt\": \"2\", \"message\": null, \"zxdkgzfjid\": null, \"zxdkgzfjmc\": null, \"hzzmsftwjid\": \"1955895183858860033\", \"hzzmsftwjmc\": \"回执示例.jpg\"}, {\"zxdksqId\": null, \"zxdkgzId\": \"2095360646753538049\", \"zxdkgzmc\": \"2026-2027学年国家助学贷款\", \"lcspzt\": null, \"blkssj\": \"2026-09-10 00:00:46\", \"bljssj\": \"2026-09-28 23:59:07\", \"zxdkxsxz\": \"<p>1. 经办机构为国家开发银行：请务必准确填写回执校验码（已在办理“绿色通道”或“缓交学费”时上传过回执校验码的学生无需再次提交），党委学生工作部将根据系统数据在国家开发银行系统中录入回执信息；</p><p>2. 经办机构为非国家开发银行：上传完整的需要盖章的回执照片，党委学生工作部下载打印回执，盖章后交回各培养单位（领取时间另行通知），再由各培养单位发回给申办的学生，学生需自行交回生源地经办银行； </p><p>3. 如有相关问题，请联系中山大学资助管理中心，联系电话：020-84113053<span style=\\\"color:#000000\\\"><span style=\\\"font-size:16px\\\"><span style=\\\"background-color:#ffffff\\\">。</span></span></span></p>\", \"gzzt\": \"2\", \"message\": null, \"zxdkgzfjid\": null, \"zxdkgzfjmc\": null, \"hzzmsftwjid\": \"2095360519462289410\", \"hzzmsftwjmc\": \"回执示例.jpg\"}, {\"zxdksqId\": null, \"zxdkgzId\": \"2c91d96eca754533b1a59c82dfb22fad\", \"zxdkgzmc\": \"2024-2"
+ },
+ {
+  "app": "zxdk",
+  "method": "GET",
+  "path": "api/sm-zxdk/sq/syddkjl",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[]"
+ },
+ {
+  "app": "zxdk",
+  "method": "GET",
+  "path": "api/sm-zxdk/sq/xsjbxx",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "{\"xm\": \"唐贤标\", \"xh\": \"24308152\", \"xbm\": \"男\", \"xslb\": \"本科生\", \"mz\": \"汉族\", \"xjzt\": \"在读\", \"pydw\": \"电子与信息工程学院（微电子学院）\", \"zymc\": \"通信工程\", \"nj\": \"2024\"}"
+ },
+ {
+  "app": "ynjjxj",
+  "method": "GET",
+  "path": "api/sm-ynjjxj/apply/cypx/drop",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"value\": \"01\", \"label\": \"项目主持人\"}, {\"value\": \"02\", \"label\": \"第一参与人\"}, {\"value\": \"03\", \"label\": \"第二参与人\"}, {\"value\": \"04\", \"label\": \"第三参与人\"}, {\"value\": \"05\", \"label\": \"第四参与人\"}, {\"value\": \"06\", \"label\": \"其他\"}]"
+ },
+ {
+  "app": "ynjjxj",
+  "method": "GET",
+  "path": "api/sm-ynjjxj/apply/hjxn/drop",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"value\": \"2021-2022\", \"label\": \"2021-2022\"}]"
+ },
+ {
+  "app": "ynjjxj",
+  "method": "GET",
+  "path": "api/sm-ynjjxj/apply/srly/drop",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"value\": \"工资、奖金、津贴、补贴和其他劳动收入\", \"label\": \"工资、奖金、津贴、补贴和其他劳动收入\"}, {\"value\": \"存款及利息，有价证券及红利、股票、博彩收入\", \"label\": \"存款及利息，有价证券及红利、股票、博彩收入\"}, {\"value\": \"继承、接受赠予、出租或出售家庭财产所获收入\", \"label\": \"继承、接受赠予、出租或出售家庭财产所获收入\"}, {\"value\": \"经商、办厂及从事种植业、养殖业、加工业扣除必要成本后的收入\", \"label\": \"经商、办厂及从事种植业、养殖业、加工业扣除必要成本后的收入\"}, {\"value\": \"离退休金、基本养老金、基本生活费、失业保险金\", \"label\": \"离退休金、基本养老金、基本生活费、失业保险金\"}, {\"value\": \"赡养费、抚（扶）养费\", \"label\": \"赡养费、抚（扶）养费\"}, {\"value\": \"自谋职业收入\", \"label\": \"自谋职业收入\"}, {\"value\": \"其他应当计入家庭的收入\", \"label\": \"其他应当计入家庭的收入\"}]"
+ },
+ {
+  "app": "ynjjxj",
+  "method": "GET",
+  "path": "api/sm-ynjjxj/apply/view/work",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[]"
+ },
+ {
+  "app": "ynjjxj",
+  "method": "GET",
+  "path": "api/sm-ynjjxj/apply/xmjb/drop",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"value\": \"01\", \"label\": \"国家级\"}, {\"value\": \"02\", \"label\": \"省（市）部级\"}, {\"value\": \"03\", \"label\": \"厅局级\"}, {\"value\": \"04\", \"label\": \"校级\"}]"
+ },
+ {
+  "app": "ynjjxj",
+  "method": "GET",
+  "path": "api/sm-ynjjxj/apply/zzmm/drop",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"value\": \"中共党员\", \"label\": \"中共党员\"}, {\"value\": \"中共预备党员\", \"label\": \"中共预备党员\"}, {\"value\": \"共青团员\", \"label\": \"共青团员\"}, {\"value\": \"民革党员\", \"label\": \"民革党员\"}, {\"value\": \"民盟盟员\", \"label\": \"民盟盟员\"}, {\"value\": \"民建会员\", \"label\": \"民建会员\"}, {\"value\": \"民进会员\", \"label\": \"民进会员\"}, {\"value\": \"农工党党员\", \"label\": \"农工党党员\"}, {\"value\": \"致公党党员\", \"label\": \"致公党党员\"}, {\"value\": \"九三学社社员\", \"label\": \"九三学社社员\"}, {\"value\": \"台盟盟员\", \"label\": \"台盟盟员\"}, {\"value\": \"无党派人士\", \"label\": \"无党派人士\"}, {\"value\": \"群众\", \"label\": \"群众\"}]"
+ },
+ {
+  "app": "wdm",
+  "method": "GET",
+  "path": "api/sm-xsxx/info/student/view",
+  "http": 200,
+  "code": 200,
+  "message": "操作成功",
+  "data_sample": "[{\"xsxxzdflId\": \"e84764caf64b422b9df4d3010da909b4\", \"zdflmc\": \"学生基本信息\", \"zdfllx\": \"1\", \"pxh\": 1, \"fields\": [{\"xsxxzdId\": \"bf4398051ed44066aed81df096a853d3\", \"xsxxzdflId\": \"e84764caf64b422b9df4d3010da909b4\", \"zdmc\": \"xm\", \"zdzwm\": \"姓名\", \"zdlk\": 80, \"kjlx\": \"TEXT\", \"kjsjly\": null, \"pxh\": 1, \"tsxx\": null, \"sfbt\": \"0\", \"sfkbj\": \"0\", \"zdcd\": 8, \"dataIndex\": \"xm\", \"sjjybds\": null, \"sskjlx\": \"TEXT\", \"dmwbzdmc\": null}, {\"xsxxzdId\": \"08b350f5b07d459486db9339bc459000\", \"xsxxzdflId\": \"e84764caf64b422b9df4d3010da909b4\", \"zdmc\": \"xh\", \"zdzwm\": \"学号\", \"zdlk\": 80, \"kjlx\": \"TEXT\", \"kjsjly\": null, \"pxh\": 2, \"tsxx\": null, \"sfbt\": \"0\", \"sfkbj\": \"0\", \"zdcd\": 8, \"dataIndex\": \"xh\", \"sjjybds\": null, \"sskjlx\": \"TEXT\", \"dmwbzdmc\": null}, {\"xsxxzdId\": \"409c3bba3f304a2786eab3292079bbc8\", \"xsxxzdflId\": \"e84764caf64b422b9df4d3010da909b4\", \"zdmc\": \"ywxm\", \"zdzwm\": \"英文名\", \"zdlk\": 80, \"kjlx\": \"TEXT\", \"kjsjly\": null, \"pxh\": 3, \"tsxx\": null, \"sfbt\": \"0\", \"sfkbj\": \"0\", \"zdcd\": 8, \"dataIndex\": \"ywxm\", \"sjjybds\": null, \"sskjlx\": \"TEXT\", \"dmwbzdmc\": null}, {\"xsxxzdId\": \"a4c54fb4c324463e9c3bf1d82f3531fd\", \"xsxxzdflId\": \"e84764caf64b422b9df4d3010da909b4\", \"zdmc\": \"mz\", \"zdzwm\": \"民族\", \"zdlk\": 80, \"kjlx\": \"SELECT\", \"kjsjly\": null, \"pxh\": 4, \"tsxx\": null, \"sfbt\": \"0\", \"sfkbj\": \"0\", \"zdcd\": 0, \"dataIndex\": \"mz\", \"sjjybds\": null, \"sskjlx\": \"SELECT\", \"dmwbzdmc\": null}, {\"xsxxzdId\": \"edc09d09b77e443ea7e0b78e24c46c3d\", \"xsxxzdflId\": \"e84764caf64b422b9df4d3010da909b4\", \"zdmc\": \"xsrxzp\", \"zdzwm\": \"入学照片\", \"zdlk\": 80, \"kjlx\": \""
+ }
+]

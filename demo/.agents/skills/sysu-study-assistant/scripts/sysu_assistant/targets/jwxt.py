@@ -20,7 +20,7 @@ JWXT_WEBVPN = (
     "https://jwxt-443.webvpn.sysu.edu.cn/jwxt/api/sso/cas/login?pattern=student-login"
 )
 # 学生账号对 base-info/currentUser 返回 53000012（无接口权限），改用学籍总览探活。
-ROLL_VIEW_PATH = "/jwxt/student-status/countrystu/studentRollView"
+ROLL_VIEW_PATH = "/jwxt/system-manage/characterSet/userNumber"
 
 SPEC = TargetSpec(
     name="jwxt",
@@ -33,7 +33,7 @@ SPEC = TargetSpec(
 
 
 class JwxtAdapter(TargetAdapter):
-    """教务只需要 ``LYSESSIONID``；服务端不校验前端 ``user``。"""
+    """教务只需要 LYSESSIONID"""
 
     def complete_login(self, context: AuthContext) -> None:
         super().complete_login(context)
@@ -57,7 +57,7 @@ class JwxtAdapter(TargetAdapter):
         if not isinstance(payload, dict):
             return False, "unexpected_response"
         code = payload.get("code")
-        if code == 200 and payload.get("data"):
+        if code == 200:
             return True, "studentRollView"
         if code == 53000007:
             return False, "session_expired"
@@ -75,5 +75,5 @@ class JwxtAdapter(TargetAdapter):
         result: dict[str, str] = {}
         for cookie in jar:
             if host_matches(cookie, host) and cookie.name in names:
-                result[cookie.name] = cookie.value
+                result[cookie.name] = cookie.value or ""
         return result

@@ -11,26 +11,35 @@ from collections.abc import Mapping
 
 from ..models import UNKNOWN_TARGET, AppError
 from .base import TargetAdapter, TargetSpec
-from .campus import CAMPUS_ADAPTERS, CAMPUS_SPECS, build_campus_adapter
+from .campus_base import CAMPUS_ADAPTERS, CAMPUS_SPECS, build_campus_adapter
 from .cas_session import build_cas_session_adapter
 from .external import build_ketangpie
 from .gym import SPEC as GYM_SPEC
 from .gym import GymAdapter
 from .jwxt import SPEC as JWXT_SPEC
 from .jwxt import JwxtAdapter
+from .khxt import SPEC as KHXT_SPEC
+from .khxt import KhxtAdapter
 from .portal import SPEC as PORTAL_SPEC
 from .portal import PortalAdapter
+from .tice import SPEC as TICE_SPEC
+from .tice import TiceAdapter
+from .xgxt import SPEC as XGXT_SPEC
+from .xgxt import XgxtAdapter
 
 TARGET_NAMES: tuple[str, ...] = (
     "jwxt",
     "portal",
     "ketangpie",
     *CAMPUS_SPECS.keys(),
+    TICE_SPEC.name,
+    XGXT_SPEC.name,
     GYM_SPEC.name,
+    KHXT_SPEC.name,
 )
 
-# 支持令牌观测的目标名。gym 不挤在 CAMPUS_ADAPTERS 里，单列。
-TOKEN_TARGET_NAMES: tuple[str, ...] = (*CAMPUS_ADAPTERS, GYM_SPEC.name)
+# 仅列出支持独立令牌观测的目标；tice 使用普通 CAS 会话，不是令牌目标。
+TOKEN_TARGET_NAMES: tuple[str, ...] = (*CAMPUS_ADAPTERS, XGXT_SPEC.name, GYM_SPEC.name)
 
 
 def get_target(
@@ -50,6 +59,12 @@ def get_target(
         return build_ketangpie(environ)
     if key == GYM_SPEC.name:
         return GymAdapter(GYM_SPEC, webvpn)
+    if key == TICE_SPEC.name:
+        return TiceAdapter(TICE_SPEC, webvpn)
+    if key == XGXT_SPEC.name:
+        return XgxtAdapter(XGXT_SPEC, webvpn)
+    if key == KHXT_SPEC.name:
+        return KhxtAdapter(KHXT_SPEC, webvpn)
     if key in CAMPUS_SPECS:
         return build_campus_adapter(key, webvpn)
     raise AppError(

@@ -1,17 +1,16 @@
 # sysu-study-assistant Demo
 
-中山大学教务/门户助手 agent 的自包含 demo，结构：
+中山大学校园助手 agent 的自包含 demo，结构：
 
 ```
 demo/
 ├── AGENTS.md                       ← agent 系统提示词（放在 demo 根部）
 └── .agents/skills/sysu-study-assistant/
-    ├── SKILL.md                    ← skill 入口（固定流程 + 请求规范）
+    ├── SKILL.md                    ← skill 入口（工作流程 + 参考查阅规则）
     ├── README.md                   ← 安装与使用指南
-    ├── references/                 ← jwxt-api.md + jwxt-verification.json、
-    │                                 netpay.md + netpay-verification.json、
-    │                                 news.md + news-verification.json
-    ├── docs/                       ← jwxt.md、portal.md
+    ├── references/                 ← 10 份业务参考（jwxt/portal/gym/khxt/netpay/
+    │                                 news/pay/tice/xgxt/zhny）
+    ├── docs/                       ← jwxt.md、portal.md（原始技术资料）
     └── scripts/                    ← 完整 Python 包（sysu_assistant）
 ```
 

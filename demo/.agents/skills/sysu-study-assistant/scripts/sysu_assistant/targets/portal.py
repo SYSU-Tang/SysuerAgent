@@ -14,7 +14,7 @@ PORTAL_AUTH_URL = (
     "https://portal.sysu.edu.cn/newClient/auth?service=https%3A%2F%2F"
     "portal.sysu.edu.cn%2FnewClient%2F%23%2FnewPortal%2Findex"
 )
-# 学生账号可用的只读探活端点；type 必须为真实模板名，数字值会触发 WAF。
+
 TEMPLATE_CURRENT_USER_URL = (
     "https://portal.sysu.edu.cn/newClient/api/global/template/currentUser?type=newIndex"
 )
@@ -30,7 +30,7 @@ SPEC = TargetSpec(
 
 
 class PortalAdapter(TargetAdapter):
-    """门户会话只需要 ``sid``。"""
+    """门户会话只需要 sid"""
 
     def complete_login(self, context: AuthContext) -> None:
         super().complete_login(context)
@@ -79,5 +79,5 @@ class PortalAdapter(TargetAdapter):
         result: dict[str, str] = {}
         for cookie in jar:
             if cookie.name == "sid" and host_matches(cookie, "portal.sysu.edu.cn"):
-                result["sid"] = cookie.value
+                result["sid"] = cookie.value or ""
         return result

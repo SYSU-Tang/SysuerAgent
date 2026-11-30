@@ -9,7 +9,7 @@
 - Cookie 按账号、目标服务、直连/WebVPN 分桶持久化，进程重启后不用重登。
 - 只有目标服务的只读接口确认会话有效，才返回成功并落盘——CAS 中间态不算登录成功。
 
-**目录约定**：以下命令都在 `E:\SysuerSkills\demo\.agents\skills\sysu-study-assistant\scripts` 下执行。本机请用 `py -3.14`（PATH 首位的 `python` 是另一个缺依赖的解释器）。
+**目录约定**：以下命令都在 `.agents/skills/sysu-study-assistant/scripts` 下执行。本机请用 `py -3.14`（PATH 首位的 `python` 是另一个缺依赖的解释器）。
 
 ---
 
@@ -18,7 +18,7 @@
 要求 Python 3.11+：
 
 ```powershell
-cd E:\SysuerSkills\demo\.agents\skills\sysu-study-assistant\scripts
+cd .agents/skills/sysu-study-assistant/scripts
 py -3.14 -m pip install -r requirements.txt
 ```
 
@@ -108,7 +108,7 @@ curl.exe -sS --noproxy '*' -H "Cookie: $cookie" `
 - 用 `curl.exe`，不要用 `Invoke-RestMethod`（校园 WAF 会 401）。
 - 加 `--noproxy '*'`：本机代理转发不了 `*.sysu.edu.cn`。
 - POST 请求追加 `-X POST -H "Content-Type: application/json" -d '<json>'`。
-- 具体接口路径与参数见技能目录下的 `references/jwxt-api.md`（教务 142 接口）、`references/netpay.md`（网费）、`references/news.md`（逸讯）与 `docs/portal.md`（门户）。
+ - 具体接口路径与参数见技能目录下的 `references/`（10 份业务参考，教务为 `references/jwxt.md`，门户为 `references/portal.md`）。
 
 门户同理，只需要 `sid`：
 

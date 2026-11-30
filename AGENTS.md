@@ -1,0 +1,1 @@
+sysu_assistant\skill是面向用户Agent使用的Skill，不要加入多余的调试、开发、测试的信息以及个人隐私信息，避免使用绝对路径

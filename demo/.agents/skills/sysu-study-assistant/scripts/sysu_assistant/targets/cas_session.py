@@ -11,7 +11,7 @@ from requests import Session
 from ..auth.cas import CAS_BASE_URL
 from ..http import request
 from .base import host_matches
-from .campus import CAMPUS_SPECS, CampusAdapter
+from .campus_base import CAMPUS_SPECS, CampusAdapter
 
 CAS_SESSION_COOKIE = "TGC"
 
@@ -25,7 +25,7 @@ class CasSessionAdapter(CampusAdapter):
 
     def extract_cookies(self, jar) -> dict[str, str]:
         return {
-            cookie.name: cookie.value
+            cookie.name: cookie.value or ""
             for cookie in jar
             if host_matches(cookie, "cas.sysu.edu.cn")
             and cookie.name == CAS_SESSION_COOKIE

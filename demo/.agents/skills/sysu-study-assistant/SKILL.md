@@ -1,135 +1,80 @@
 ---
-name: sysu-study-assistant
-description: Use when helping with Sun Yat-sen University academic tasks such as checking grades, schedules, courses, exams, notices, registration, enrollment, training plans, or student status, or when asked to log into SYSU JWXT.
+name: sysu-assistant
+description: 当用户希望通过中山大学校园服务处理学习或校园生活事务时使用，例如查询课表、成绩、考试、选课状态、学籍、培养方案、通知、校园门户与逸讯内容、场馆、课程考核、网费、待缴费用、体测、学工事项或水电费信息。根据当前可用能力完成用户请求，并谨慎处理个人数据及会产生变更的操作。
 ---
 
-# SYSU Study Assistant
+# 中山大学校园助手
 
-中山大学教务系统（`jwxt.sysu.edu.cn`）的查询入口。本 skill 建立并验证会话，
-再按需调用教务接口取回成绩、课表、考试、通知、学籍、培养方案等数据。
+根据用户的目标，协助查询或办理中山大学教务与校园服务事项。使用当前 Agent 可用的校园服务能力完成任务；不假设未提供或未确认的能力可用。
 
-会话由 `sysu_assistant` 包统一管理：密码存 Windows 凭据管理器，Cookie 按账号与
-目标服务隔离持久化。**接口全集与逐个实测结果见 `references/jwxt-api.md`。**
+## 工作流程
 
-## 每次任务的固定流程
+1. **理解目标与范围**：从用户请求中确定要处理的事项、对象、时间范围和所需结果。缺少会影响结果的关键信息时，先简短询问。
+2. **确认数据来源**：使用与事项对应且当前可用的校园服务。查询前确认服务与查询范围；若数据来源不明、不可用或权限不足，说明限制，不把猜测当作结果。
+3. **处理认证问题**：优先使用 Agent 已授权的会话或认证能力。认证失败时，简要说明需要用户在受信任的校园登录页面完成登录，或说明当前会话不可用。不得向用户索取密码，也不得在回复中展示密码、验证码、令牌、Cookie 或其他认证凭据。
+4. **优先查询**：默认只读取完成请求所需的信息。不得因查询请求擅自提交、修改、预约、选课、缴费或取消事项。
+5. **变更前确认**：在缴费、预约或取消预约、选课或退选、修改个人信息、提交申请或材料，以及其他会写入或产生费用、名额、学业或账户影响的操作之前，先说明具体事项、关键内容及可能后果，并取得用户对该操作的明确确认。确认不清楚时不执行。
+6. **汇报结果**：用简洁、清楚的中文说明完成情况和结果。区分已确认的信息、无法取得的信息与仍需用户处理的步骤；只展示回答问题所需的个人信息。
 
-### 1. 取会话（不要自己写登录逻辑）
+## 查阅业务参考
 
-```powershell
-cd E:\SysuerSkills\demo\.agents\skills\sysu-study-assistant\scripts
-$s = py -3.14 -m sysu_assistant login jwxt --show-cookies | ConvertFrom-Json
-```
+处理具体校园事项时，先按下表查阅对应的业务参考文档，再选择其中已记录的接口。参考文档是接口知识索引，不代表当前 Agent 已具备调用能力；只使用参考文档列明、且当前 Agent 确实具备实际调用工具、权限和适用条件的接口；参考资料中未列明的路径或参数不得推测。接口虽有记录但当前没有实际调用工具、权限或适用条件时，明确告诉用户暂时无法完成，并说明可行的下一步。
 
-- 退出码 0：`$s.cookies.LYSESSIONID` 就是服务端鉴权用的会话 Cookie（`$s.cookies.user`
-  是前端页面用的，随登录自然获得，一起带上即可）。`$s.action` 为 `cached` 表示复用了
-  已有会话，没有重新登录。
-- 退出码 2：CAS 要验证码，用 `login jwxt --captcha <验证码>` 重试。
-- 退出码 1：读 `$s.error.code`，按 `references/jwxt-api.md` 的错误码表处理。
+| 用户事项 | 参考文档 | 查阅时机 |
+|---|---|---|
+| 学期、周次、课表与教室/开课 | `references/jwxt.md` | 查询学期、周次、个人课表、全校开课、课程大纲或自习教室时 |
+| 成绩、排名、学分、学籍与培养方案 | `references/jwxt.md` | 查询成绩、排名学分统计、学籍注册、培养方案或毕业要求时 |
+| 考试周、考试安排与教务通知 | `references/jwxt.md` | 查询考试周、个人考试安排或教务通知时 |
+| 选课阶段、课程目录、已选课程与历史结果 | `references/jwxt.md` | 查看选课阶段、选课课程目录、已选课程或选课历史结果时 |
+| 校园门户日程、冲突、校历与假期 | `references/portal.md` | 查询个人日程、日程冲突、校历安排或假期时间时 |
+| 门户新闻、消息、通知与维护公告 | `references/portal.md` | 查询门户新闻、系统未读消息或升级维护通知时 |
+| 门户扩展卡片（班车、天气、图书馆借阅、今日课程、教学周） | `references/portal.md` | 查询校车班次、天气、借阅概况、今日课程卡片或教学周时 |
+| 门户服务大厅可见服务目录 | `references/portal.md` | 查询服务大厅接入系统、服务目录或个人常用服务时 |
+| 门户待办审批、本人申请列表与统计数量 | `references/portal.md` | 查询门户待审批事项、本人申请记录或待办统计数量时 |
+| 场馆、场地、运动项目、费用规则与可用时段 | `references/gym.md` | 查询体育场馆类型、场地列表、运动项目、收费规则或可预约时段时 |
+| 本人场馆预约记录、占用状态与待确认邀请 | `references/gym.md` | 查询本人预约记录、指定类型占用或受邀预约时 |
+| 场馆预约创建与参与者邀请 | `references/gym.md` | 评估是否支持代为预约或邀请同伴时；按写入与未验证限制处理 |
+| 课程考核应用目录、权限入口、通知与指南 | `references/khxt.md` | 查询课程考核平台应用分类、首页权限、通知公告或操作指南时 |
+| 课程考核查分中心成绩与筛选条件 | `references/khxt.md` | 查询查分学期筛选或考核平台考试成绩时 |
+| 网费个人服务、停复状态、资源与可选服务 | `references/netpay.md` | 查询当前网费服务、停复状态、服务资源或可选服务列表时 |
+| 本人网费订单列表与订单明细 | `references/netpay.md` | 查询网费订单历史或指定订单明细时 |
+| 网费信息修改、停复服务、订单与支付流程 | `references/netpay.md` | 评估修改资料、停复网费或订单支付/取消时；按财务与写入限制处理 |
+| 逸讯栏目、内容分页、首页摘要与热门词 | `references/news.md` | 浏览校园/OA栏目、查询内容分页、首页摘要或热门词时 |
+| 逸讯全站关键词搜索、建议与 AI 问答 | `references/news.md` | 使用逸讯进行关键词检索、获取搜索建议或智能问答时 |
+| 逸讯本人订阅、可订阅栏目树、收藏夹与点赞状态 | `references/news.md` | 查询本人订阅、可订阅栏目树、收藏夹列表、收藏夹内容或点赞状态时 |
+| 逸讯订阅、收藏与点赞变更 | `references/news.md` | 用户要求订阅、管理收藏夹、收藏内容或点赞/取消点赞时 |
+| 缴费大厅待缴项目与票据抬头 | `references/pay.md` | 查询当前待缴费用或默认票据抬头时 |
+| 体测成绩概览、指定学年成绩、游泳达标与免测入口 | `references/tice.md` | 查询体测结果、指定学年成绩、游泳信息或免测页面时 |
+| 体测课外积分列表与学期积分明细 | `references/tice.md` | 查询课外积分列表或指定学年学期积分详情时 |
+| 游泳免测申请提交与附件操作 | `references/tice.md` | 用户询问提交申请、上传或删除附件时先查阅；仅在文档和当前工具确认可执行后继续 |
+| 学工门户申请记录、审核记录、待办列表与消息 | `references/xgxt.md` | 查询学工门户申请列表、待办列表、审核事项或学工消息时 |
+| 学工本人奖学金申请进度与详情 | `references/xgxt.md` | 查询本人奖学金申请进度或详情时 |
+| 综合能源水费/电费账单列表、详情与每日用电明细 | `references/zhny.md` | 查询房间水费账单、电费账单或每日用电明细时 |
+| 综合能源月度用水、用电概况与用户用量统计 | `references/zhny.md` | 查询月度用水、用电概况或用户用量变化时 |
+| 综合能源房间钱包余额、余额预警、余额账单与系统通知 | `references/zhny.md` | 查询房间钱包余额、水电余额预警、余额账单或系统通知时 |
+| 综合能源水电账单支付与钱包充值 | `references/zhny.md` | 评估水费/电费支付或钱包充值时；按财务与未验证限制处理 |
 
-不要读取任何明文密码文件（如 account.json）：本 skill 只用
-Windows 凭据管理器，密码不落盘。
+## 可协助的事项
 
-### 2. 请求接口
+以下为可协助事项示例。仅当对应的校园服务能力当前可用且用户有权限时，才处理：
 
-**GET 的参数必须放 URL 查询串；JSON body 对 GET 无效。** 这是实测确认的硬规则，
-放错位置服务端会返回 `51004000 Required String parameter '...' is not present`。
+- **教务**：课表、成绩与学分、考试安排、课程与教室、选课状态、学籍与注册、培养方案、毕业要求和教务通知。
+- **校园门户与资讯**：校园日程与冲突、校历与假期、新闻、消息、待办与服务入口；逸讯栏目、搜索、智能问答、订阅或收藏信息。
+- **校园生活服务**：体育场馆与可预约时段、本人预约记录；体测、游泳与课外积分信息；课程考核平台应用与成绩；网费服务与订单；缴费大厅待缴信息；学工门户申请、审核与待办及本人奖学金进度；综合能源水电账单与用量信息。以对应参考文档明确记录的范围为准。
 
-```powershell
-$cookie = "LYSESSIONID=$($s.cookies.LYSESSIONID); user=$($s.cookies.user)"
-$ua = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+具体服务可能受登录状态、账号权限、服务开放时间和数据可用性限制。仅在当前能力确实支持时查询或办理；若不能完成，应说明原因和可行的下一步。
 
-curl.exe -sS --noproxy '*' -H "Cookie: $cookie" -H "Referer: https://jwxt.sysu.edu.cn/" -H "User-Agent: $ua" `
-  "https://jwxt.sysu.edu.cn/jwxt/base-info/acadyearterm/showNewAcadlist"
-```
+## 隐私与操作边界
 
-示例里把 `user` 一起带上是沿用浏览器行为，非必需：服务端鉴权只校验 `LYSESSIONID`。
+- 仅获取完成用户请求所需的数据，并仅返回用户所问的字段或必要摘要。
+- 不要求用户在对话中提供密码或认证凭据，不复制或披露认证信息。
+- 对成绩、学籍、联系方式、账单等个人信息，避免无关复述、扩展或输出他人信息。
+- 对任何会改变校园系统记录或产生实际后果的操作，执行前必须取得针对该操作的明确确认。
+- 不确定操作是否会产生变更时，先按可能产生变更处理：说明影响并确认后再继续。
 
-POST 接口把参数放 JSON body。**注意：PowerShell 下 `curl.exe -d '{"a":1}'` 会把引号吃掉，
-必须写成 JSON 文件再用 `--data-binary "@文件"` 传。**
+## 回复要求
 
-```powershell
-'{"pageNo":1,"pageSize":10,"total":true,"param":{}}' | Out-File -Encoding utf8 -NoNewline _body.json
-
-curl.exe -sS --noproxy '*' -X POST -H "Cookie: $cookie" `
-  -H "Referer: https://jwxt.sysu.edu.cn/" -H "User-Agent: $ua" `
-  -H "Content-Type: application/json" --data-binary "@_body.json" `
-  "https://jwxt.sysu.edu.cn/jwxt/student-status/stuFamily/showStudentFamily"
-```
-
-直接写 `-d '{...}'` 会得到 `51005000 Could not read document: Unexpected character`，
-那是 shell 转义问题，不是接口问题。
-
-必须用 `curl.exe`，不要用 `Invoke-RestMethod`：校园 WAF 会以 HTTP 401 拒绝它，
-即使 Cookie 有效。加 `--noproxy '*'`：本机代理转发不了 `*.sysu.edu.cn`。
-
-UA 是黑名单制：不带 UA 或用 `python-requests/*` 会被 WAF 拦（HTTP 403）；
-任何其它 UA 都能过，但沿用上面的浏览器 UA 最稳。
-
-### 3. 判读响应
-
-成功响应形如 `{"code":200,"message":null,"data":{...}}`。
-
-| code | 含义 | 处理 |
-| --- | --- | --- |
-| 200 | 成功 | 读 `data` |
-| 53000007 | 会话失效 | 重新 `login jwxt` |
-| 53000012 | 学生账号无该接口权限 | 换同功能的其它接口 |
-| 51004000 / 51005000 / 51018000 | 必填参数缺失 | 检查参数位置与名称 |
-| 51014000 / 51014001 / 51024000 | 参数不完整 | 补齐必填字段 |
-| 52021100 | 该阶段选课已结束 | 业务状态，不是错误 |
-| 52011421 | 欠费限制 | 成绩等查询会被拦截 |
-| 50021000 / 50025000 等 | 服务端异常 | 接口存在但当前条件下不可用 |
-
-分页响应通常是 `data.total` + `data.rows`；通知列表例外，用 `data.list`。
-
-### 「系统异常」的真实含义
-
-`50011000` / `50043000` 这类 `系统异常` 往往是**筛选参数缺失**，不是服务端故障。
-实测：成绩列表不给 `scoSchoolYear`/`scoSemester`/`trainTypeCode`、今日课程不给
-`academicYear`，都会返回 `系统异常` 而不是明确的参数错误。看到这个码，先补齐
-筛选条件再判断接口不可用。
-
-## 常用任务入口
-
-| 用户想要 | 接口 | 备注 |
-| --- | --- | --- |
-| 当前学期 | `GET jwxt/base-info/acadyearterm/showNewAcadlist` | 多数查询都要先拿学期编码 |
-| 学期列表 | `GET jwxt/base-info/acadyearterm/findAcadyeartermNamesBox` | |
-| 今日课程 | `GET jwxt/timetable-search/classTableInfo/queryTodayStudentClassTable?academicYear=2026-1` | `academicYear` 必填，否则系统异常 |
-| 某周课表 | `GET jwxt/timetable-search/classTableInfo/queryStudentClassTable` | `academicYear` + `weekly` 必填 |
-| 课表表格视图 | `GET jwxt/timetable-search/classTableInfo/selectStudentClassTable` | 按单元格编号组织的结构 |
-| 成绩列表 | `GET jwxt/achievement-manage/score-check/list?scoSchoolYear=2025-2026&scoSemester=1&trainTypeCode=01&addScoreFlag=true` | 四项筛选都必填，缺一即系统异常 |
-| 成绩筛选项 | `GET jwxt/achievement-manage/score-check/getPull` | 先取这里的编码再查成绩 |
-| 排名与学分 | `GET jwxt/achievement-manage/score-check/getSortByYear` | 参数同成绩列表 |
-| 四六级 | `POST jwxt/achievement-manage/englishGradeAchievement/stuPageList` | |
-| 考试周 | `GET jwxt/schedule/agg/commonScheduleExamTime/queryExamWeekName` | `yearTerm` |
-| 考试安排 | `POST jwxt/examination-manage/classroomResource/queryStuEaxmInfo` | 需 `examWeekId`，取自考试周列表 |
-| 学籍总览 | `GET jwxt/student-status/countrystu/studentRollView` | `data.id` 是新课表接口的 `stuId` |
-| 家庭成员 | `POST jwxt/student-status/stuFamily/showStudentFamily` | |
-| 学生经历 | `POST jwxt/student-status/stuExperience/showStudentExperience` | |
-| 培养方案 | `GET jwxt/training-programe/training-programe/undergradute/student/personalMainProgram` | `TEACHPLANNUMBER` 是方案 ID |
-| 方案课程表 | `GET jwxt/training-programe/schemeSubmitAgg/getTableByProgramId` | 传 `programId` |
-| 毕业学分要求 | `GET jwxt/training-programe/trainingReqGraduate/showReqGraduateCreits` | |
-| 通知列表 | `GET jwxt/system-manage/info-delivery?column=01&deliveryObject=02&status=1&resourceCode=jwgld&title=` | `column=02` 为学院通知 |
-| 首页通知 | `GET jwxt/system-manage/info-delivery?status=1&number=4&deliveryObject=02` | 返回 `data.education` 与 `data.college` |
-| 全校开课查询 | `POST jwxt/schedule/agg/schoolOpeningCoursesSchedule/querySchoolOpeningCourses` | |
-| 自习教室 | `POST jwxt/schedule/agg/selfStudyClassRoom/pageListStudyClassroom` | 需 `dateStr` 等 |
-| 教室占用 | `POST jwxt/schedule/agg/classroomOccupy/pageCheckList` | `teachingBuildID`+`classroomID` 至少给一个 |
-
-## 约束
-
-- **只读任务优先。** 选课、退课、收藏、修改专业等写接口会真实改动数据，未经用户
-  明确要求不要调用；参考文档里标了「写操作·未执行」。
-- 不要把 Cookie、姓名、学号、身份证、电话写入任何持久化文件或日志。
-- 不要把 Cookie 拼进命令行参数（会进进程列表）；用 `--show-cookies` 让程序输出。
-- 会话有效期约 2 小时；遇到 `53000007` 就重新登录，不要反复重试旧 Cookie。
-- 接口路径、参数与实测状态以 `references/jwxt-api.md` 为准。
-
-## 参考文件
-
-- `references/jwxt-api.md` — 142 个教务接口的方法、路径、参数与实测结果，按功能分组。
-- `references/jwxt-verification.json` — 教务接口的机器可读验证矩阵。
-- `references/netpay.md` — 网费在线系统 23 个接口（全 POST + 表单编码，鉴权 JSESSIONID）。
-- `references/netpay-verification.json` — 网费接口验证矩阵。
-- `references/news.md` — iportal 逸讯搜索 50 组接口（需 Owner/AISERVICE 等固定头）。
-- `references/news-verification.json` — 逸讯接口验证矩阵。
+- 先给用户所需的结论或结果，再补充必要说明。
+- 使用简短段落或少量条目；保留准确的名称、时间、金额和状态。
+- 明确标示结果的范围与时效；没有查到数据时如实说明，不推测或编造。
+- 如需用户继续操作，只提出具体且必要的下一步。

@@ -78,8 +78,8 @@ class AuthContext:
     extras: dict[str, str] = field(default_factory=dict)
 
 
-def copy_cookie(session: Session, name: str, value: str, host: str) -> None:
-    session.cookies.set(name, value, domain=host, path="/")
+def copy_cookie(session: Session, name: str, value: str | None, host: str) -> None:
+    session.cookies.set(name, value or "", domain=host, path="/")
 
 
 class CasAuthenticator:

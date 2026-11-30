@@ -10,6 +10,8 @@ import os
 import sys
 from collections.abc import Callable, Sequence
 
+from requests import Session
+
 from .auth.tokens import get_ticket
 from .cookie_store import SessionKey
 from .credentials import NETID_ENV, PASSWORD_ENV, CredentialStore
@@ -233,7 +235,7 @@ def _handle_account(
 
 def _target_session_payload(
     manager: SessionManager, args, action: str, out, target_name: str | None = None
-) -> tuple[object | None, int]:
+) -> tuple[Session | None, int]:
     """为 ticket/token 命令准备带「目标域 + CAS 域」Cookie 的会话。
 
     返回 (session, 0) 或 (None, 退出码)。用缓存 jar 而非公开 payload——
@@ -321,7 +323,9 @@ def _handle_token(args, manager: SessionManager, out) -> int:
         )
         return 0
 
-    session, code = _target_session_payload(manager, args, "token_get", out, args.target)
+    session, code = _target_session_payload(
+        manager, args, "token_get", out, args.target
+    )
     if session is None:
         return code
     adapter = get_token_target(args.target)

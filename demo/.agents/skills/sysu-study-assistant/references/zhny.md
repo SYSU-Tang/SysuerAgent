@@ -1,150 +1,57 @@
-# 综合能源 H5 接口参考
+# 综合能源业务参考
 
-中山大学综合能源系统 `zhny.sysu.edu.cn` 的接口索引。
+## 适用范围
 
-## 调用规则
+查询普通用户可见的水电账单、用量、房间余额及用户通知。仅在当前 Agent 确有相应调用工具和授权时使用；不要将管理员、设备控制或不可用服务端点作为用户能力。
 
-1. **所有接口都在 `/kbp` 前缀下**，完整地址形如 `https://zhny.sysu.edu.cn/kbp/<path>`。
-2. **鉴权靠 `Authorization` 请求头**，值是一枚 JWT（HS512），**不要加 `Bearer` 前缀**——直接放裸令牌。缺该头返回 `{"code":1000,"msg":"验证失败：token格式错误"}`。
-3. **令牌通过Python脚本获取**。
-4. **同一用户只认最新签发的令牌**。同时用两个会话登录会让先前的令牌立即失效，表现为 `code=1002 验证失败：过期的token`。
-5. **GET 的参数放查询串，POST 的参数放 JSON body**（`Content-Type: application/json`）。把 POST 参数放进查询串会返回 `code=406 数据格式有误`；把 GET 参数放进 body 会返回 `code=204` + `Required request parameter 'xxx' ... is not present`。
-6. 统一响应体是 `{"code":200,"msg":"操作成功","data":...}`；分页返回 `data.records`/`data.rows` + `data.total` + `data.size` + `data.current`。参数缺失类错误统一是 `code=204`，`msg` 里用 `|` 分隔缺哪几个字段（如 `username must not be null.|楼层编号不能为空`）。
-7. `404` 与 `503` 表示后端路由已下线或对应微服务不在线，不是参数问题。
-8. 带路径参数的接口（如 `/cwbs/mobile/room/bill/get/{billId}`）把 `{billId}` 换成真实账单 ID。
+## 查询接口
 
-## 错误码
+第 4 列按请求格式给出参数：GET 为查询串，JSON 请求体为单行 JSON 骨架；括号内标注含义与必填性。用户与房间标识只能从授权上下文取得，不写具体值。以下路径均相对于综合能源 H5 的 `/kbp` 服务前缀；页面实际请求需保留该前缀。
 
-| code | 含义 | 处理 |
-| --- | --- | --- |
-| 200 | 成功 | 读 `data` |
-| 204 | 必填参数缺失 | `msg` 用 `\|` 分隔缺哪几个字段 |
-| 406 | 数据格式有误 | POST 参数放错位置（应在 body 而非查询串） |
-| 500 | 业务异常 | 读 `msg`；可能是权限、房间未绑定设备、二维码过期等 |
-| 1000 | 令牌格式错误 | 请求头缺少 `Authorization` 或令牌不可解析 |
-| 1002 | 令牌过期 | 令牌被新登录顶掉了，重新用 ticket 换一枚 |
-| 6011 | 退出登录 | `POST /kbp/auth/userLogout` 的正常返回 |
-| 405 | 方法不支持 | 该路径实际用的是另一种 HTTP 方法 |
-| HTTP 404 | 路由不存在 | 后端路由已下线 |
-| HTTP 503 | 服务不可用 | 对应微服务未在线 |
+| 用户事项 | 方法 | 路径 | 请求参数（含义·必填性） | 操作性质 |
+|---|---|---|---|---|
+| 查询水费账单列表 | POST | `/cwbs/mobile/room/bill/list` | `{"roomCode":"授权房间标识（必填，缺失报错）","billStatus":"账单状态筛选（可选，取值来自页面配置）","startDate":"起始日期（可选）","endDate":"结束日期（可选）"}` | 只读 |
+| 查询水费账单详情 | GET | `/cwbs/mobile/room/bill/get/{billId}` | 路径参数 `{billId}=账单标识（必填，来自本人账单列表）`；无查询参数 | 只读；页面实测返回成功 |
+| 查询每日用水明细 | POST | `/cwbs/day/usage/stats` | `{"roomCode":"授权房间标识（必填，来自授权上下文）","startDate":"起始日期（必填，yyyy-MM-dd）","endDate":"结束日期（必填，yyyy-MM-dd）","useWaterType":"用水类型（可选；页面“全部”不传，具体类型取值来自字典）"}` | 只读；页面实测返回成功 |
+| 查询月度用水统计 | POST | `/cwbs/month/usage/stats` | `{"roomCode":"授权房间标识（必填，缺失报错）","staticsMonth":"统计月份（必填，yyyy-MM）"}` | 只读 |
+| 查询用户用水量统计 | POST | `/cwbs/user/usage/stats` | `{}`（无参数） | 只读 |
+| 查询用水余额预警状态 | GET | `/cwbs/balanceWarningConfig/isNeedWarn` | 无参数 | 只读 |
+| 查询用电账单列表或详情 | POST | `/ele/mobile/billRecord` | `{"roomCode":"授权房间标识（必填，缺失报错）","id":"记录主键（可选；传入时查询本人单条账单详情）","useEleType":"用电类型（可选，取值来自页面配置）","billStatus":"账单状态（可选，取值来自页面配置）","startDate":"起始日期（可选）","endDate":"结束日期（可选）","billType":"账单类型（可选，取值来自页面配置）"}` | 只读；列表与详情均经页面实测返回成功 |
+| 查询每日用电明细 | POST | `/ele/wechat/eleConsume` | `{"roomCode":"授权房间标识（必填，来自授权上下文）","startDate":"起始日期（必填，yyyy-MM-dd）","endDate":"结束日期（必填，yyyy-MM-dd）","useEleType":"用电类型（可选；页面“全部”不传，具体类型取值来自字典）"}` | 只读；页面实测返回成功 |
+| 查询用电量概况 | GET | `/ele/wechat/eleSituation` | `username=用户标识（必填，仅从授权上下文取得，不写具体值）` | 只读 |
+| 查询用电余额预警状态 | GET | `/ele/wechat/ele/isWarningBalance` | 无参数 | 只读 |
+| 查询房间钱包余额 | GET | `/pay/roomBalance` | `roomCode=授权房间标识（必填，来自授权上下文）` | 只读 |
+| 查询余额账单 | POST | `/record/balance/bill` | `{"billType":"账单类型筛选（必填，取值来自页面配置）"}` | 只读 |
+| 查询房间余额交易明细 | POST | `/record/roomBalance/detail` | `{"roomCode":"授权房间标识（必填，来自授权上下文）","dateType":"账期类型（必填，页面按月份查询时使用 MONTH）","dateRange":"账期范围（必填，yyyy-MM）","id":"记录标识（可选，取值来自页面配置）","tradeTime":"交易时间（可选，取值来自页面配置）"}` | 只读；页面实测返回成功 |
+| 查询本人综合能源通知分页 | POST | `/kbmp/base/system/notice/user/page` | `{"page":"页码（必填）","size":"每页条数（必填）"}` | 只读 |
+| 查询通知详情 | GET | `/kbmp/base/system/notice/details/query` | `id=通知标识（必填，来自通知列表）` | 只读 |
+| 查询校园卡订单 | GET | `/pay/order/weCard/query` | `outTradeNo=外部订单流水标识（必填，来自订单记录）` | 只读；接口路径有记录，当前响应受会话/订单状态限制 |
+| 查询微信订单 | GET | `/pay/order/wx/query` | `outTradeNo=外部订单流水标识（必填，来自订单记录）` | 只读；接口路径有记录，响应可用性未确认 |
+| 查询本人授权房间列表 | POST | `/admin/sys/personRoom/list` | `{"username":"用户标识（必填，仅从授权上下文取得）"}` | 只读；用于取得后续水电、账单和余额查询所需的授权房间标识 |
+| 查询房间信息 | POST | `/ele/wechat/area/getRoom` | `{"roomCode":"授权房间标识（必填，来自本人授权房间列表）"}` | 只读；页面实测返回成功 |
+| 查询当前登录用户信息 | GET | `/auth/userInfo` | 无参数 | 只读；仅使用当前授权会话 |
+| 查询移动端用户信息 | GET | `/admin/applet/sys/user/getUserInfo` | 无参数 | 只读；仅使用当前授权会话 |
+| 查询用户角色 | GET | `/auth/app/getRole` | `username=用户标识（必填，仅从授权上下文取得）` | 只读；用于普通用户页面初始化，不扩展管理员能力 |
+| 校验用户区域登录状态 | GET | `/auth/verifyUserLoginByArea` | `username=用户标识（必填，仅从授权上下文取得）` | 只读；页面实测返回成功 |
+| 查询普通用户应用菜单 | POST | `/auth/app/menu2` | `{"appChannel":"应用渠道（必填，H5 页面使用数值 2）","memberType":"成员类型（必填，普通用户页面使用数值 1）","roleType":"角色类型（必填，普通用户页面传空字符串）"}` | 只读；仅返回当前用户可见菜单 |
+| 查询能源类型字典 | GET | `/admin/sys/dateDictionary/group` | `group=energy_type（必填，固定分组）` | 只读；用于水费、电费账单分类展示 |
+| 查询用水类型字典 | GET | `/cwbs/pbs/sys/dataDictionary/group` | `groups=useWaterType（必填，固定分组）` | 只读；用于水费详情和每日用水筛选 |
+| 查询用电类型字典 | GET | `/ele/pbs/sys/dataDictionary/group` | `groups=USE_ELE_TYPE（必填，固定分组）` | 只读；用于电费详情和每日用电筛选 |
+| 查询充值方式配置 | GET | `/ele/mobile/h5/rechargeMethod` | 无参数 | 只读；仅查询配置，不发起充值 |
 
-## 1. 登录、鉴权与用户信息
+## 操作接口
 
-| 方法 | 路径 | 说明 | 响应 |
-| --- | --- | --- | --- |
-| `GET` | `/auth/app/getRole` | 用户角色；参数：`username`=<学号>（学号/工号） | `{"code": 200, "msg": "操作成功", "data": {}}` |
-| `POST` | `/auth/app/menu2` | 用户菜单；请求体：`appChannel`=<appChannel>、`memberType`=<memberType>、`roleType`=<roleType> | `{"code": 500, "msg": "系统繁忙请稍后再试!", "data": {}}` |
-| `GET` | `/auth/cas/auth/getJsApiSign` | JS-API 签名；参数：`url`=<url>（跳转地址）；请求体：`url`=<url>（跳转地址） | `{"code": 500, "msg": "系统验证异常，请与管理员联系！", "data": {}}` |
-| `GET` | `/auth/h5/getLoginUrl` | 登录跳转地址；参数：无 | `{"code": 200, "msg": "获取成功", "data": "https://cas.sysu.edu.cn/esc-sso/login?service=https://zhny.sysu.edu.cn/h5"}` |
-| `GET` | `/auth/third/h5/casLogin/{ticket}` | CAS ticket 换令牌；路径参数：`{ticket}` 为 CAS 一次性票据，响应 `data` 即 JWT | `{"code": 200, "msg": "登录成功", "data": "<JWT>"}` |
-| `GET` | `/auth/userInfo` | 当前用户信息；参数：无。响应 `data` 字段：`userId`、`username`、`name`、`status`、`password`、`remark`、`roleCodes`、`isVisitor` | `{"code": 200, "msg": "操作成功", "data": {"userId": 86630, "username": "24308152", "name": "唐贤标", "status": 1, "password": null, "remark": null, "roleCodes": [], "isVisitor": false, "personType": 0, "isMortal": 0, "serviceList": [], "startDate": null, "endDate": null, "loginApp": null, "promptChangeP...` |
-| `GET` | `/auth/verifyUserLoginByArea` | 校验用户登录区域；参数：`username`=<学号>（学号/工号） | `{"code": 200, "msg": "操作成功", "data": {}}` |
+| 用户事项 | 方法 | 路径 | 请求参数（含义·必填性） | 操作性质 |
+|---|---|---|---|---|
+| 支付水费账单 | POST | `/cwbs/mobile/room/bill/pay` | `{"roomCode":"授权房间标识（必填，来自授权上下文）","billAmount":"账单金额（必填，元，按待付账单汇总）","idList":["待支付账单标识（必填，来自本人账单列表）"],"isMobile":"是否移动端（必填，固定语义，取值来自页面配置）","rechargeChannel":"充值渠道（必填，固定语义，取值来自页面配置）","rechargeMethod":"充值方式（必填，固定语义，取值来自页面配置）"}` | 财务写入；未执行验证，不可据此视为可用 |
+| 支付电费账单 | POST | `/ele/mobile/pay/bill/recharge` | `{"roomCode":"授权房间标识（必填，来自授权上下文）","actualBillAmount":"实缴金额（必填，元）","useTypeEleAndMoneyList":["用电类型与金额明细（必填，来自账单选择；内部字段名未确认）"],"rechargeType":"充值类型（必填，固定语义，取值来自页面配置）"}` | 财务写入；未执行验证 |
+| 充值房间钱包 | POST | `/pay/recharge/zdPay` | `{"payAmount":"支付金额（必填，分）","body":"充值描述（必填，文本）","rechargeChannel":"充值渠道（必填，固定语义，取值来自页面配置）","accountType":"账户类型（必填，固定语义，取值来自页面配置）","rechargeType":"充值类型（必填，固定语义，取值来自页面配置）","params":{"roomCode":"授权房间标识（必填）"},"remark":"备注（可选，文本）"}` | 财务写入；未执行验证 |
+| 扣费模式余额操作 | POST | `/pay/balance` | `{"deductionMode":"扣费模式（必填，取值来自页面配置）"}` | 可能影响账户；未执行验证 |
 
-## 2. 系统配置与房间
+## 结果解释
 
-| 方法 | 路径 | 说明 | 响应 |
-| --- | --- | --- | --- |
-| `GET` | `/admin/sys/macro/getSysLogo` | 系统 Logo（base64）；参数：无 | `{"code": 200, "msg": "操作成功", "data": "BO9Y67/4al6vwZixX/d/iD1ri5xwAfvrU/6RrceQ9wpD+AP2j2IBYpOoad1iXFDiG1PXGGuwKaUWuKtuEcQ9x5hWoktFKeOwZvqxkpSuYJsuynVVpBBW7et/cSz/e6gvQbOGVutaI70nHVXfXasvV2VNID9P9lna5crKve1QwOE822uooe0WEt+BJcZHWMJN7gq2W4qdBY37fQCNFPCtJQ9yt5bczji6lb2OpUSqlBh5p/80VzMQdaXXxPQAakKpO1E...` |
-| `POST` | `/admin/sys/personRoom/list` | 用户房间列表；请求体：`username`=<学号>（学号/工号）。响应 `data` 字段：`id`、`roomCode`、`roomName`、`areaInfo` | `{"code": 200, "msg": "操作成功", "data": [{"id": null, "roomCode": "4af4c0f962f769680162fbd6956433ea", "roomName": "602", "areaInfo": "广州校区东校园->至善园二号->602"}]}` |
+水电账单接口返回账单记录及状态；每日明细接口按日期范围返回用量，类型筛选取值为空时页面省略对应字段；统计接口返回用量或月度变化；余额接口返回账户可用余额，钱包明细按 `MONTH` 与 `yyyy-MM` 查询；通知接口返回本人可见公告及详情。房间列表先提供授权房间标识，字典接口提供水电类型展示值。只呈现与用户查询相关的金额、日期、状态和汇总。
 
-## 3. 区域字典
+## 限制
 
-| 方法 | 路径 | 说明 | 响应 |
-| --- | --- | --- | --- |
-| `GET` | `/admin/bus/area/listCampus` | 校区列表；参数：无。响应 `data` 字段：`id`、`code`、`name`、`sort`、`schoolCode` | `{"code": 200, "msg": "操作成功", "data": [{"id": 1, "creator": "huangjianfei", "createTime": "2025-02-26 10:09:37", "editor": null, "updateTime": "2025-12-05 18:12:44", "code": "XQ1", "name": "广州校区南校园", "sort": 1, "schoolCode": "SC0", "isDeleted": 0}, {"id": 2, "creator": null, "createTime": "2025-02...` |
-| `GET` | `/admin/bus/area/listBuildingType` | 楼栋类型列表；参数：`campusCode`=<campusCode>（校区编码） | `{"code": 200, "msg": "操作成功", "data": [{"id": 1, "code": "BT101", "name": "学生宿舍", "parentCode": null, "parentName": null, "areaType": null, "flag": null, "tag": null, "creator": null, "createTime": null, "areaInfoName": null, "sort": 1}, {"id": 22, "code": "BT109", "name": "教师宿舍", "parentCode": nu...` |
-| `GET` | `/admin/bus/area/listBuilding` | 楼栋列表；参数：`buildingTypeCode`=<buildingTypeCode>（楼栋类型编码） | `{"code": 200, "msg": "操作成功", "data": [{"id": 1, "code": "5D89833A7B156242E0537F2B16AC56F0", "name": "103", "parentCode": null, "parentName": null, "areaType": null, "flag": null, "tag": null, "creator": null, "createTime": null, "areaInfoName": null, "sort": 1}, {"id": 11, "code": "5D89833A7B1662...` |
-| `GET` | `/admin/bus/area/listFloor` | 楼层列表；参数：`buildingCode`=<buildingCode>（楼栋编码） | `{"code": 200, "msg": "操作成功", "data": [{"id": 1, "code": "LC10110302", "name": "02层", "parentCode": null, "parentName": null, "areaType": null, "flag": null, "tag": null, "creator": null, "createTime": null, "areaInfoName": null, "sort": 0}, {"id": 11, "code": "LC10110303", "name": "03层", "parentC...` |
-| `POST` | `/admin/bus/area/listRoom` | 房间列表；请求体：`floorCode`=<floorCode>（楼层编码）、`roomName`=<roomName>、`username`=<学号>（学号/工号） | `{"code": 200, "msg": "操作成功", "data": [{"id": null, "code": "2c96ab125fdd7f6c015fde39e49d01c5", "name": "201", "parentCode": null, "parentName": null, "areaType": null, "flag": null, "tag": null, "creator": null, "createTime": null, "areaInfoName": "广州校区南校园-103-201", "sort": 1}, {"id": null, "code...` |
-| `GET` | `/admin/bus/area/getAreaInfo` | 房间区域信息；参数：`roomCode`=<roomCode>（房间编码）。响应 `data` 字段：`areaInfo` | `{"code": 200, "msg": "操作成功", "data": {"areaInfo": null}}` |
-| `GET` | `/admin/bus/room/getAreaInfo` | 房间区域信息（另一形态）；参数：`roomCode`=<roomCode>（房间编码） | `{"code": 200, "msg": null, "data": {}}` |
-
-## 4. 管理端：审批与反馈
-
-| 方法 | 路径 | 说明 | 响应 |
-| --- | --- | --- | --- |
-| `POST` | `/admin/bus/approvedMemo/checkInfo` | 审批单核对信息；请求体：`applicant`=<applicant>。响应 `data` 为数组 | `{"code": 200, "msg": "操作成功", "data": []}` |
-| `POST` | `/admin/bus/approvedMemo/userApplyInfo` | 用户申请列表；请求体：`applicant`=<applicant>、`approvedType`=<approvedType> | 写操作未执行 |
-| `GET` | `/admin/bus/approvedMemo/userInfoDetail` | 申请详情；参数：`id`=<id>（记录主键） | `{"code": 204, "msg": "Required request parameter 'id' for method parameter type Long is present but converted to null", "data": {}}` |
-| `GET` | `/admin/applet/sys/user/getUserInfo` | 用户详细信息；参数：无。响应 `data` 字段：`username`、`sex`、`name`、`cardCode`、`cardStatus`、`nationCode`、`identityId`、`mobile`、`birthday`、`roomName`、`roomNames`、`classOrOrgInfo` | `{"code": 200, "msg": "操作成功", "data": {"id": 86630, "image": "", "personType": 0, "xghType": null, "isMortal": 0, "username": "24308152", "sex": 1, "name": "唐贤标", "cardCode": null, "cardStatus": null, "nationCode": null, "identityId": null, "mobile": null, "birthday": null, "roomName": "广州校区东校园-学生...` |
-
-## 5. 空调与设备控制
-
-| 方法 | 路径 | 说明 | 响应 |
-| --- | --- | --- | --- |
-| `GET` | `/acbs/wechat/area/listCampus` | 空调区域校区列表；参数：`isAll`=false（是否查全部） | HTTP 503（Spring 默认错误体，含 timestamp/path/error/requestId） |
-| `GET` | `/acbs/wechat/control/detail/` | 空调控制详情；路径参数：`{deviceCode}` 设备编码 | HTTP 503（Spring 默认错误体，含 timestamp/path/error/requestId） |
-| `POST` | `/cmbs/user/consume/getCode` | 获取消费验证码；请求体：`type`=<type>（业务类型） | HTTP 503（Spring 默认错误体，含 timestamp/path/error/requestId） |
-
-## 6. 冷水与饮用水
-
-| 方法 | 路径 | 说明 | 响应 |
-| --- | --- | --- | --- |
-| `GET` | `/cwbs/balanceWarningConfig/isNeedWarn` | 是否需要余额预警；参数：无 | 响应体为空（HTTP 200，无 Content-Type） |
-| `GET` | `/cwbs/mobile/room/bill/get/{billId}` | 水费账单详情；路径参数：`{billId}` 账单 ID | `{"code": 500, "msg": "该账单不存在", "data": {}}` |
-| `POST` | `/cwbs/mobile/room/bill/list` | 水费账单列表；请求体：`roomCode`=<roomCode>（房间编码）、`billStatus`=<billStatus>、`startDate`=<startDate>（开始日期）、`endDate`=<endDate>（结束日期）。响应 `data` 字段：`billList`、`areaInfo` | `{"msg": "roomCode: 房间编号不能为空; ", "code": 500, "errorMessage": "roomCode: 房间编号不能为空; ", "errorCode": 500}` |
-| `POST` | `/cwbs/mobile/room/bill/pay` | 水费账单缴费；请求体：`roomCode`=<roomCode>（房间编码）、`billAmount`=<billAmount>（账单金额，元）、`idList`=[账单 ID 数组]、`isMobile`=true、`rechargeChannel`=6、`rechargeMethod`=16 | 写操作未执行 |
-| `POST` | `/cwbs/month/usage/stats` | 月度用水统计；请求体：`roomCode`=<roomCode>（房间编码）、`staticsMonth`=<staticsMonth>（统计月份 yyyy-MM） | `{"msg": "roomCode: 房间编号不能为空; ", "code": 500, "errorMessage": "roomCode: 房间编号不能为空; ", "errorCode": 500}` |
-| `POST` | `/cwbs/user/usage/stats` | 用水用量统计；参数：无。响应 `data` 字段：`lastMonthUsage`（上月用量）、`thisMonthUsage`（本月用量）、`growthUsage`（增长用量） | `{"code": 200, "msg": "操作成功", "data": {"lastMonthUsage": 13.0, "thisMonthUsage": 15.0, "growthUsage": 2.0}}` |
-
-## 7. 热水与浴室
-
-| 方法 | 路径 | 说明 | 响应 |
-| --- | --- | --- | --- |
-| `POST` | `/wbs/rest/hotWater/isBeingUsed` | 是否正在用水；参数：无 | HTTP 503（Spring 默认错误体，含 timestamp/path/error/requestId） |
-| `POST` | `/wbs/rest/hotWater/issueAuthorizationMoney` | 热水授权金额；参数：无 | HTTP 503（Spring 默认错误体，含 timestamp/path/error/requestId） |
-| `POST` | `/wbs/rest/hotWater/useHistory` | 用水历史；参数：无 | HTTP 503（Spring 默认错误体，含 timestamp/path/error/requestId） |
-
-## 8. 用电
-
-| 方法 | 路径 | 说明 | 响应 |
-| --- | --- | --- | --- |
-| `POST` | `/ele/mobile/billRecord` | 电费账单列表；请求体：`id`=<id>（记录主键）、`roomCode`=<roomCode>（房间编码）、`useEleType`=<useEleType>（用电类型）、`billStatus`=<billStatus>（账单状态）、`startDate`=<startDate>（开始日期）、`endDate`=<endDate>（结束日期）、`billType`=<billType>（账单类型）。响应 `data` 字段：`list`、`repaymentTime`、`isFeedback` | `{"msg": "房间编号不能为空", "code": 500, "errorMessage": "房间编号不能为空", "errorCode": 500}` |
-| `POST` | `/ele/mobile/pay/bill/recharge` | 电费账单缴费；请求体：`roomCode`=<roomCode>（房间编码）、`actualBillAmount`=<actualBillAmount>（实缴金额，元）、`useTypeEleAndMoneyList`=[用电类型与金额明细]、`rechargeType`=16 | 写操作未执行 |
-| `GET` | `/ele/wechat/ele/isWarningBalance` | 是否余额预警；参数：无 | 响应体为空（HTTP 200，无 Content-Type） |
-| `POST` | `/ele/wechat/eleConsume` | 用电明细；请求体：`roomCode`=<roomCode>（房间编码）、`startDate`=<startDate>（开始日期）、`endDate`=<endDate>（结束日期） | `{"code": 200, "msg": "操作成功", "data": {"useEleByDayList": [], "totalUseElectric": 0}}` |
-| `GET` | `/ele/wechat/eleSituation` | 用电概况；参数：`username`=<学号>（学号/工号）。响应 `data` 字段：`currentMonthUsage`（本月用量）、`lastMonthUsage`（上月用量）、`usageChange`（用量变化） | `{"code": 200, "msg": "操作成功", "data": {"currentMonthUsage": 64.3, "lastMonthUsage": 64.0, "usageChange": 0.3}}` |
-
-## 9. 考勤与会议
-
-| 方法 | 路径 | 说明 | 响应 |
-| --- | --- | --- | --- |
-| `GET` | `/attence/approval/all` | 全部审批；参数：`selectType`=<selectType>、`approvalTypes`=<approvalTypes>、`take`=<take>（取条数）、`skip`=<skip>（跳过条数） | HTTP 404（Spring 默认错误体，含 timestamp/path/error/requestId） |
-| `GET` | `/attence/approval/notReview` | 待审批列表；参数：`teacherId`=<teacherId>、`take`=<take>、`skip`=<skip> | HTTP 404（Spring 默认错误体，含 timestamp/path/error/requestId） |
-| `GET` | `/attence/approval/review` | 已审批列表；参数：`teacherId`=<teacherId>、`take`=<take>、`skip`=<skip> | HTTP 404（Spring 默认错误体，含 timestamp/path/error/requestId） |
-| `GET` | `/attence/plan/manageList` | 考勤计划列表；参数：`type`=<type>、`teacherId`=<teacherId>、`id`=<id> | HTTP 404（Spring 默认错误体，含 timestamp/path/error/requestId） |
-| `POST` | `/attence/plan/page` | 考勤计划分页；请求体：分页与筛选字段 | HTTP 404（Spring 默认错误体，含 timestamp/path/error/requestId） |
-| `POST` | `/attence/record/person/checkInStatus` | 个人签到状态；请求体：考勤计划与日期字段 | HTTP 404（Spring 默认错误体，含 timestamp/path/error/requestId） |
-
-## 10. 预约区域配置
-
-| 方法 | 路径 | 说明 | 响应 |
-| --- | --- | --- | --- |
-| `GET` | `/area/appointment/getAppointmentDetail` | 预约详情；参数：`id`=<id>（预约记录主键） | HTTP 404（Spring 默认错误体，含 timestamp/path/error/requestId） |
-
-## 11. 支付与充值
-
-| 方法 | 路径 | 说明 | 响应 |
-| --- | --- | --- | --- |
-| `GET` | `/pay/applets/openId` | 换取 openid；参数：`code`=<code>（业务编码） | `{"code": 500, "msg": "用户授权失败!", "data": {}}` |
-| `GET` | `/pay/applet/getWxPublicAppid` | 微信公众号 appid；参数：无 | `{"code": 200, "msg": "wx2bbc73112411b50f", "data": {}}` |
-| `POST` | `/pay/balance` | 扣费模式余额；请求体：`deductionMode`=<deductionMode>（扣费模式） | 写操作未执行 |
-| `GET` | `/pay/order/weCard/query` | 校园卡订单查询；参数：`outTradeNo`=<outTradeNo>（外部流水号） | `{"code": 1002, "msg": "验证失败：过期的token", "data": {}}` |
-| `GET` | `/pay/order/wx/query` | 微信订单查询；参数：`outTradeNo`=<outTradeNo>（外部流水号） | `{"code": 500, "msg": "系统繁忙请稍后再试!", "data": {}}` |
-| `POST` | `/pay/recharge/zdPay` | 房间钱包充值；请求体：`payAmount`=<payAmount>（支付金额，分）、`body`=<body>（充值描述）、`rechargeChannel`=6（充值渠道）、`accountType`=7（账户类型）、`rechargeType`=7（充值类型）、`params`={"roomCode": <roomCode>}（业务参数）、`remark`=<remark>（备注） | 写操作未执行 |
-| `GET` | `/pay/roomBalance` | 房间钱包余额；参数：`roomCode`=<roomCode>（房间编码）。响应 `data` 字段：`balance` | `{"code": 200, "msg": "操作成功", "data": {"balance": 0.0}}` |
-
-## 12. 账单与记录
-
-| 方法 | 路径 | 说明 | 响应 |
-| --- | --- | --- | --- |
-| `POST` | `/record/balance/bill` | 余额账单列表；请求体：`billType`=<billType>（账单类型）。响应 `data` 字段：`recordId`、`billType`、`alipayAccount`、`amount`、`status`、`operateTime` | `{"code": 200, "msg": "操作成功", "data": [{"recordId": 10061584, "billType": 1, "alipayAccount": null, "amount": 38.81, "status": "已充值", "operateTime": "2026-11-04 21:50:25"}]}` |
-| `POST` | `/record/roomBalance/detail` | 房间余额明细；请求体：`dateType`=<dateType>（账期类型，如 month）、`roomCode`=<roomCode>（房间编码）、`dateRange`=<dateRange>（账期范围）、`id`=null、`tradeTime`=""（交易时间）。响应 `data` 字段：`detailRecords` | `{"code": 500, "msg": "系统繁忙请稍后再试!", "data": {}}` |
-
-## 13. 看板与通知
-
-| 方法 | 路径 | 说明 | 响应 |
-| --- | --- | --- | --- |
-| `GET` | `/kbmp/base/system/notice/details/query` | 通知详情；参数：`id`=<id>（通知 ID） | `{"code": "400", "msg": "参数 'id' 缺失", "success": false, "timestamp": 1795879370486, "data": null}` |
-| `POST` | `/kbmp/base/system/notice/user/page` | 用户通知分页；请求体：`page`=<page>（页码）、`size`=<size>（每页条数） | `{"code": "200", "msg": "ok", "success": true, "timestamp": 1795879370525, "data": {"list": [{"id": "10", "createUserString": null, "createTime": "2025-12-18 15:07:07", "updateUserString": null, "updateTime": null, "title": "综合能源管理系统全面上线，使用方法请收藏", "content": "<p><span style=\"font-size: 16px\">综合能...` |
-
+账单、房间及用量结果属于个人/居住信息。本次已通过授权页面验证水费账单列表与详情、用电账单列表与详情、每日水电明细、月度用水统计、用户用水量统计、房间余额、钱包明细、通知分页与详情，以及上表所列初始化和字典查询；其他仅有源记录的统计或订单路径仍需以服务端实际响应为准。水电缴费和充值接口均未执行验证，不能当作可用能力。管理员审批、房间维护、设备控制及不可用服务不纳入。

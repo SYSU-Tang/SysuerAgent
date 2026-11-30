@@ -33,7 +33,7 @@ from ..auth.tokens import TokenInfo
 from ..http import request
 from ..models import AUTH_FAILED, AppError
 from .base import TargetSpec
-from .campus import TicketCampusAdapter
+from .campus_base import TicketCampusAdapter
 
 SPEC = TargetSpec(
     name="gym",
@@ -169,8 +169,8 @@ class GymAdapter(TicketCampusAdapter):
 __all__ = [
     "ANSWER_COOKIE",
     "CHALLENGE_COOKIE",
-    "GymAdapter",
     "SAFELINE_PREFIX",
     "SPEC",
+    "GymAdapter",
     "SafelineAnswer",
 ]

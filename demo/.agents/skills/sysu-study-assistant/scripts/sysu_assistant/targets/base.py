@@ -140,7 +140,7 @@ class TargetAdapter:
                     continue
             elif not in_scope:
                 continue
-            result[cookie.name] = cookie.value
+            result[cookie.name] = cookie.value or ""
         return result
 
     def apply_cookies(

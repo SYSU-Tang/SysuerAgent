@@ -29,7 +29,7 @@ news 与 service 模块例外，外层是 `{"code":200,"message":"...","data":..
 | 403 | WAF 拦截，返回 HTML | `template/currentUser?type=1`；真实取值是 `newIndex` |
 | 500 | 缺少必填参数 | `Required String parameter 'type' is not present` |
 
-TLS 说明：本机 `HTTPS_PROXY=http://127.0.0.1:10808` 代理无法转发 `*.sysu.edu.cn`，会在握手阶段中断连接（表现为 `UNEXPECTED_EOF_WHILE_READING` / `SSL_ERROR_SYSCALL`）。这不是证书问题：证书链完整，`verify=True` 可通过，`--insecure` 不需要。解决方式：Python `requests` 设 `session.trust_env = False`（`login_manager.py` 已修改）；curl 加 `--noproxy '*'`；Hoppscotch 桌面端关闭系统代理。服务端只支持 TLSv1.2。
+TLS 说明：服务端只支持 TLSv1.2，证书链完整，正常校验即可通过，不需要关闭证书校验。若环境代理无法转发 `*.sysu.edu.cn`，握手阶段会中断（表现为 `UNEXPECTED_EOF_WHILE_READING` / `SSL_ERROR_SYSCALL`），这不是证书问题；改为直连即可（curl 加 `--noproxy '*'`，Python `requests` 设 `session.trust_env = False`）。
 
 门户前端按模块拆分接口前缀：
 

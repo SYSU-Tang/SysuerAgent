@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "sysu-assistant"
+name = "sysuer-assistant"
 version = "0.1.0"
 description = "Unified session and credential management for SYSU services"
 requires-python = ">=3.11"
@@ -15,4 +15,4 @@ dependencies = [
 ]
 
 [tool.setuptools]
-packages = ["sysu_assistant", "sysu_assistant.auth", "sysu_assistant.targets"]
+packages = ["sysuer_assistant", "sysuer_assistant.auth", "sysuer_assistant.targets"]

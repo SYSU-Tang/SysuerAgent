@@ -1,4 +1,4 @@
-# sysu_assistant 使用指南
+# sysuer_assistant 使用指南
 
 中山大学学习与生活助手的统一会话层：一次登录，教务、门户和其他校园系统共用一套凭据与 Cookie 管理。
 
@@ -9,7 +9,7 @@
 - Cookie 按账号、目标服务、直连/WebVPN 分桶持久化，进程重启后不用重登。
 - 只有目标服务的只读接口确认会话有效，才返回成功并落盘——CAS 中间态不算登录成功。
 
-**目录约定**：以下命令都在 `E:\SysuerSkills\sysu_assistant` 下执行。本机请用 `py -3.14`（PATH 首位的 `python` 是另一个缺依赖的解释器）。
+**目录约定**：以下命令都在 `script` 下执行。使用 `python`（需 3.11+）；首次先执行 `python -m pip install -r requirements.txt` 装齐依赖。
 
 ---
 
@@ -18,17 +18,17 @@
 要求 Python 3.11+：
 
 ```powershell
-cd E:\SysuerSkills\sysu_assistant
-py -3.14 -m pip install -r requirements.txt
+cd script
+python -m pip install -r requirements.txt
 ```
 
-依赖：`requests`、`cryptography`、`truststore`、`keyring`。本机已验证版本：requests 2.34.2、cryptography 50.0.2、truststore 0.10.5、keyring 25.7.0。
+依赖：`requests`、`cryptography`、`truststore`、`keyring`。
 
 自检（不需要账号）：
 
 ```powershell
-py -3.14 -m sysu_assistant --help
-py -3.14 -m sysu_assistant account list
+python -m sysuer_assistant --help
+python -m sysuer_assistant account list
 ```
 
 `account list` 的 `backend` 字段应为 `keyring.backends.Windows.WinVaultKeyring`。
@@ -36,7 +36,7 @@ py -3.14 -m sysu_assistant account list
 ## 2. 设置账号
 
 ```powershell
-py -3.14 -m sysu_assistant account set --netid <学号>
+python -m sysuer_assistant account set --netid <学号>
 ```
 
 回车后按提示输入密码（不回显）。成功后返回：
@@ -57,8 +57,8 @@ py -3.14 -m sysu_assistant account set --netid <学号>
 多账号：`--profile` 是全局参数，放在子命令**前面**：
 
 ```powershell
-py -3.14 -m sysu_assistant --profile second account set --netid <另一个学号>
-py -3.14 -m sysu_assistant --profile second login jwxt
+python -m sysuer_assistant --profile second account set --netid <另一个学号>
+python -m sysuer_assistant --profile second login jwxt
 ```
 
 第一个创建的 profile 自动成为默认；之后 `login/status` 不带 `--profile` 就用默认账号。
@@ -68,9 +68,9 @@ py -3.14 -m sysu_assistant --profile second login jwxt
 ### 3.1 登录
 
 ```powershell
-py -3.14 -m sysu_assistant login jwxt            # 校内直连
-py -3.14 -m sysu_assistant login jwxt --webvpn   # 校外 WebVPN
-py -3.14 -m sysu_assistant login portal
+python -m sysuer_assistant login jwxt            # 校内直连
+python -m sysuer_assistant login jwxt --webvpn   # 校外 WebVPN
+python -m sysuer_assistant login portal
 ```
 
 行为规则：
@@ -83,8 +83,8 @@ py -3.14 -m sysu_assistant login portal
 ### 3.2 检查会话
 
 ```powershell
-py -3.14 -m sysu_assistant status jwxt             # 验证远端有效性
-py -3.14 -m sysu_assistant status jwxt --no-remote # 只看本地缓存
+python -m sysuer_assistant status jwxt             # 验证远端有效性
+python -m sysuer_assistant status jwxt --no-remote # 只看本地缓存
 ```
 
 `status` **永远不会触发登录**。无缓存返回 `SESSION_MISSING`，远端失效返回 `SESSION_EXPIRED` 并清掉该缓存。
@@ -94,7 +94,7 @@ py -3.14 -m sysu_assistant status jwxt --no-remote # 只看本地缓存
 统一 CLI 默认不打印 Cookie。需要时加 `--show-cookies`：
 
 ```powershell
-$s = py -3.14 -m sysu_assistant login jwxt --show-cookies | ConvertFrom-Json
+$s = python -m sysuer_assistant login jwxt --show-cookies | ConvertFrom-Json
 $cookie = "LYSESSIONID=$($s.cookies.LYSESSIONID)"
 curl.exe -sS --noproxy '*' -H "Cookie: $cookie" `
   -H "Referer: https://jwxt.sysu.edu.cn/" `
@@ -106,14 +106,14 @@ curl.exe -sS --noproxy '*' -H "Cookie: $cookie" `
 
 - 教务只需要 `LYSESSIONID`：服务端鉴权只校验它；前端 `user` Cookie 对接口无意义。
 - 用 `curl.exe`，不要用 `Invoke-RestMethod`（校园 WAF 会 401）。
-- 加 `--noproxy '*'`：本机代理转发不了 `*.sysu.edu.cn`。
+- 若环境代理无法转发 `*.sysu.edu.cn`，加 `--noproxy '*'` 直连。
 - POST 请求把 JSON 写进文件后用 `--data-binary "@文件"`（`-d` 会被 PowerShell 吃引号）。
-- 具体接口路径与参数见 `skill/references/jwxt-api.md`。
+- 具体接口路径与参数见业务参考文档 `references/jwxt.md`。
 
 门户同理，只需要 `sid`：
 
 ```powershell
-$p = py -3.14 -m sysu_assistant login portal --show-cookies | ConvertFrom-Json
+$p = python -m sysuer_assistant login portal --show-cookies | ConvertFrom-Json
 curl.exe -sS --noproxy '*' -H "Cookie: sid=$($p.cookies.sid)" `
   -H "Referer: https://portal.sysu.edu.cn/newClient/" `
   "https://portal.sysu.edu.cn/newClient/api/global/template/currentUser?type=newIndex"
@@ -122,8 +122,8 @@ curl.exe -sS --noproxy '*' -H "Cookie: sid=$($p.cookies.sid)" `
 ### 3.4 退出登录
 
 ```powershell
-py -3.14 -m sysu_assistant logout jwxt    # 只清教务缓存
-py -3.14 -m sysu_assistant logout all     # 清当前 profile 全部缓存
+python -m sysuer_assistant logout jwxt    # 只清教务缓存
+python -m sysuer_assistant logout all     # 清当前 profile 全部缓存
 ```
 
 只删本地 Cookie 缓存，不动凭据库里的密码。
@@ -136,18 +136,18 @@ CAS 一次性 ticket 与各系统的 Authorization/Token 由独立命令管理�
 
 ```powershell
 # 用当前 CAS 会话换一个一次性 ticket（只提取、不消费）
-py -3.14 -m sysu_assistant ticket new --service "https://jwxt.sysu.edu.cn/jwxt/api/sso/cas/login?pattern=student-login"
+python -m sysuer_assistant ticket new --service "https://jwxt.sysu.edu.cn/jwxt/api/sso/cas/login?pattern=student-login"
 
 # 列出支持令牌观测的目标
-py -3.14 -m sysu_assistant token list        # pay / zhny / news / gym / lms / xgxt
+python -m sysuer_assistant token list        # pay / zhny / news / gym / lms / xgxt
 
 # 登录目标系统并返回它签发的令牌（默认脱敏）
-py -3.14 -m sysu_assistant token get pay     # 缴费平台 Token（经 ticket）
-py -3.14 -m sysu_assistant token get news    # 资讯门户 Authorization
-py -3.14 -m sysu_assistant token get lms     # LMS sesskey
+python -m sysuer_assistant token get pay     # 缴费平台 Token（经 ticket）
+python -m sysuer_assistant token get news    # 资讯门户 Authorization
+python -m sysuer_assistant token get lms     # LMS sesskey
 
 # 需要完整值时（输出到 stdout，自行重定向保存）
-py -3.14 -m sysu_assistant token get pay --show
+python -m sysuer_assistant token get pay --show
 ```
 
 规则：
@@ -192,7 +192,7 @@ py -3.14 -m sysu_assistant token get pay --show
 ```powershell
 $env:SYSU_KTP_AES_KEY = "<16字节密钥>"
 $env:SYSU_KTP_AES_IV  = "<16字节向量>"
-py -3.14 -m sysu_assistant login ketangpie
+python -m sysuer_assistant login ketangpie
 ```
 
 ## 5. 输出与退出码

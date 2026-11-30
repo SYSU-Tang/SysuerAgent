@@ -2,7 +2,7 @@
 
 ## 适用范围
 
-查询学生教务信息：学期与校历、课表、选课目录与历史、考试、成绩与排名、课程库与课程大纲、教室与空闲教室、学籍注册与学籍表、培养方案、学业预警、四六级成绩、通知公告。接口目录于 2026-11-30 通过 Ego 浏览器对学生端 `https://jwxt.sysu.edu.cn/jwxt/#/student` 的 35 个授权服务模块逐一打开页面抓取实际请求，并对只读 GET 接口做页内直连探测复核；标注"实测"的行均返回 200。接口知识目录不代表当前 Agent 能调用；使用前需确认存在实际执行工具和适用权限。
+查询学生教务信息：学期与校历、课表、选课目录与历史、考试、成绩与排名、课程库与课程大纲、教室与空闲教室、学籍注册与学籍表、培养方案、学业预警、四六级成绩、通知公告。接口目录来自学生端各授权服务模块的实际请求记录，只读查询接口均经调用复核；标注"实测"的行表示调用成功。接口知识目录不代表当前 Agent 能调用；使用前需确认存在实际执行工具和适用权限。
 
 ## 查询接口
 
@@ -118,4 +118,4 @@
 
 ## 限制
 
-接口目录来自 2026-11-30 在 Ego 浏览器中对学生端 35 个授权模块的页面请求抓取与页内直连探测：查询表中的分页、选课、考试、成绩、培养方案、课程库、学籍、请假、异动与预警接口均在页面操作或直连探测中返回 200；未能在当前会话执行的路径不收录或如实标注。实测发现 `getDateWeekly`、`queryTodayStudentClassTable` 省略 `academicYear` 返回系统异常，已按必填标注；`score-check/list` 以 `semester` 传参返回系统异常，参数名以 `getPull` 响应字段为准。辅修选课接口在无辅修学籍会话返回 52021165。教师课表、考试管理部分接口及 `scorePointSetting/query`、`englishGradeAchievement/selectHighestAchievement` 返回 403 没有该接口的执行权限，未收录。选课、请假、异动等写接口未执行验证，不可据此视为当前可用。请假与异动模块的服务前缀为 `reports-register` 与 `student-status-move`（不是 `register`/`student-status`），易拼错。涉及个人成绩、学籍、请假与异动记录时只返回用户请求所需字段。
+查询表中的分页、选课、考试、成绩、培养方案、课程库、学籍、请假、异动与预警接口均经实际调用确认成功；未能确认的路径不收录或如实标注。实测发现 `getDateWeekly`、`queryTodayStudentClassTable` 省略 `academicYear` 返回系统异常，已按必填标注；`score-check/list` 以 `semester` 传参返回系统异常，参数名以 `getPull` 响应字段为准。辅修选课接口在无辅修学籍会话返回 52021165。教师课表、考试管理部分接口及 `scorePointSetting/query`、`englishGradeAchievement/selectHighestAchievement` 返回 403 没有该接口的执行权限，未收录。选课、请假、异动等写接口未执行验证，不可据此视为当前可用。请假与异动模块的服务前缀为 `reports-register` 与 `student-status-move`（不是 `register`/`student-status`），易拼错。涉及个人成绩、学籍、请假与异动记录时只返回用户请求所需字段。

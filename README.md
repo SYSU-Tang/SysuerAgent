@@ -1,4 +1,4 @@
-# SYSU Skills
+# SysuerAgent
 
 中山大学校园助手的 **Agent Skill** 与配套工具：把 11 个校园系统的接口知识整理成 Agent 可直接查阅的业务参考，并提供统一的会话与凭据管理模块，附带一个可直接运行的 demo。
 
@@ -23,19 +23,19 @@
 │   ├── pyproject.toml
 │   ├── requirements.txt
 │   └── README.md                   ← 模块使用指南（命令、存储、安全边界）
-└── demo/                           ← 自包含样例
+└── demo/                           ← Agent 样例
     ├── AGENTS.md                   ← Agent 系统提示词
     └── .agents/skills/sysuer-assistant/
         ├── SKILL.md
-        ├── references/             ← 与 skill/references 同步的副本
-        └── scripts/                ← Python 包副本
+        ├── references/             ← skill
+        └── scripts/                ← Python 模块
 ```
 
 `skill/` 是维护源，`demo/` 内的 Skill 与包是其副本；改动源之后需要同步到 demo。
 
 ## 快速开始
 
-要求 Python 3.11+，Windows（凭据后端限定 Windows 凭据管理器）。
+要求 Python 3.11+，Windows（凭据后端限定 Windows 凭据管理器），未来尝试推广到 macOS、Linux、Android、iOS 等平台。
 
 ```powershell
 cd script

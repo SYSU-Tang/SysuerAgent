@@ -2,7 +2,7 @@
 
 ## 适用范围
 
-查询普通用户可见的校区、运动项目、场馆类型、费用规则、场地、开放时段、本人预约与候补信息；创建与取消本人预约。目录仅供 Agent 查阅；实际调用还须具备对应工具与权限。
+查询普通用户可见的校区、运动项目、场馆类型、费用规则、场地、开放时段、本人预约与候补信息；创建与取消本人预约。
 
 ## 请求头与 Cookie（最简要求）
 
@@ -53,13 +53,13 @@
 
 | 用户事项 | 方法 | 路径 | 请求参数（含义·必填性） | 操作性质 |
 |---|---|---|---|---|
-| 创建场馆预约 | POST | `/api/BookingRequestVenue` | `{"Identity":"客户端生成的预约标识（必填，算法见「预约构造算法」）","BookingId":"对外单号（必填，算法见「预约构造算法」）","VenueTypeId":"场馆类型标识（必填，来自类型列表）","VenueBookings":[{"VenueId":"场地标识（必填，候补时置 null）","VenueName":"场地名称（必填，候补时置 null）","TimeSlots":[{"Date":"预约日期（必填，取当日零点的 UTC ISO 串）","Start":"起始时刻（必填，HH:mm）","End":"结束时刻（必填，HH:mm）"}]}],"Participants":"参与者数组（正式预约为空数组；邀请时填对方 NetID）","Status":"预约状态（必填，正式预约 Accepted / 候补 WaitingList）","Description":"场馆类型名称（必填，正式预约取类型名；候补为 候补排队: <类型名>）","CreatedAt":"创建时间（必填，ISO 串）","UpdatedAt":"更新时间（必填，ISO 串）","ActionedBy":"操作人 NetID（必填，取自授权上下文，与预约人一致）","IsCash":"是否现金支付（必填，预算运动时总额 > 余额时为 true）","Charge":"费用（必填，按费用模板预算，见下）"}` | 写入；实测成功 |
-| 取消场馆预约 | DELETE | `/api/BookingRequestVenue/{Identity}` | 路径参数 `{Identity}=预约标识（必填，取自本人预约记录的 `Identity` 字段，**不是** `BookingId`）`；**无请求体** | 写入；实测成功，成功返回 `204` |
-| 邀请预约参与者 | POST | `/api/BookingRequestVenue/{Identity}/Participants` | 路径参数 `{Identity}=预约标识（必填，来自本人预约记录）`；请求体 `{"Participants":["被邀请人标识（必填，数组）"]}` | 写入；未执行验证 |
+| 创建场馆预约 | POST | `/api/BookingRequestVenue` | `{"Identity":"客户端生成的预约标识（必填，算法见「预约构造算法」）","BookingId":"对外单号（必填，算法见「预约构造算法」）","VenueTypeId":"场馆类型标识（必填，来自类型列表）","VenueBookings":[{"VenueId":"场地标识（必填，候补时置 null）","VenueName":"场地名称（必填，候补时置 null）","TimeSlots":[{"Date":"预约日期（必填，取当日零点的 UTC ISO 串）","Start":"起始时刻（必填，HH:mm）","End":"结束时刻（必填，HH:mm）"}]}],"Participants":"参与者数组（正式预约为空数组；邀请时填对方 NetID）","Status":"预约状态（必填，正式预约 Accepted / 候补 WaitingList）","Description":"场馆类型名称（必填，正式预约取类型名；候补为 候补排队: <类型名>）","CreatedAt":"创建时间（必填，ISO 串）","UpdatedAt":"更新时间（必填，ISO 串）","ActionedBy":"操作人 NetID（必填，取自授权上下文，与预约人一致）","IsCash":"是否现金支付（必填，预算运动时总额 > 余额时为 true）","Charge":"费用（必填，按费用模板预算，见下）"}` | 写入 |
+| 取消场馆预约 | DELETE | `/api/BookingRequestVenue/{Identity}` | 路径参数 `{Identity}=预约标识（必填，取自本人预约记录的 `Identity` 字段，**不是** `BookingId`）`；**无请求体** | 写入；成功返回 `204` |
+| 邀请预约参与者 | POST | `/api/BookingRequestVenue/{Identity}/Participants` | 路径参数 `{Identity}=预约标识（必填，来自本人预约记录）`；请求体 `{"Participants":["被邀请人标识（必填，数组）"]}` | 写入 |
 
-候补变更与支付操作路径未在此确认。管理员维护接口不纳入普通用户能力。
+候补变更与支付操作路径未在此确认。
 
-> 创建预约的请求体**不要包含 `UserId` 字段**。该字段在旧版本记录里列为必填，但实测带上它会被拒；预约人身份由 `Authorization` 令牌与 `ActionedBy` 确定。
+> 创建预约的请求体**不要包含 `UserId` 字段**。预约人身份由 `Authorization` 令牌与 `ActionedBy` 确定。
 
 > 取消预约在页面上无二次确认弹窗，点击即生效并返回 `204`；调用方须自行承担确认责任，不要在没有明确授权时调用。
 

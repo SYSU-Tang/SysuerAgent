@@ -4,6 +4,19 @@
 
 查询中山大学在线教学平台（`lms.sysu.edu.cn`，Moodle 架构）的课程概览与内容、日历日程、作业、消息通知、网络课堂（直播）、草稿文件、模板语言，以及独立的数据统计系统（`/sjtj/`）的平台、学期、课程、督导统计。接口知识目录不代表当前 Agent 能调用；使用前需确认存在实际执行工具和适用权限。
 
+## 请求头与 Cookie（最简要求）
+
+| 要素 | 必需性 | 说明 |
+|---|---|---|
+| Cookie `MoodleSession` | 必需 | Moodle 会话唯一依据 |
+| 登录附带的其它 Cookie | 可省 | 缺失仍成功 |
+| 查询串 `sesskey` | 必需 | AJAX 防 CSRF 密钥，取自 `/my/` 页面；缺失/过期报 error |
+| 头 `User-Agent` | 必需 | 缺失失败 |
+| 头 `Referer` | 可省 | 缺失仍成功 |
+| 头 `Content-Type` | 可省 | JSON body 仍被解析；建议保留 `application/json` |
+
+最简请求：`Cookie: MoodleSession=<值>` + 查询串 `sesskey` + `User-Agent` + JSON 数组 body。成功判据返回数组首元素 `error==false`。
+
 ## 接口调用机制
 
 平台接口分两套传输体系，下表「路径」列对 Moodle AJAX 仅标注方法名，完整路径按本节拼装：

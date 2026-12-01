@@ -4,6 +4,17 @@
 
 查询个人网络服务、服务状态与账单信息。账户信息和账单属于个人数据，只返回用户所问的必要内容。
 
+## 请求头与 Cookie（最简要求）
+
+| 要素 | 必需性 | 说明 |
+|---|---|---|
+| Cookie `JSESSIONID` | 必需 | 网费会话唯一依据 |
+| 登录附带的其它 Cookie | 可省 | 缺失仍成功 |
+| 头 `User-Agent` / `Referer` | 可省 | 缺失仍成功 |
+| 头 `Content-Type` | 可省 | 表单 body 仍被解析；建议保留 `application/x-www-form-urlencoded` |
+
+最简请求：仅 `Cookie: JSESSIONID=<值>` + 表单 body。注意响应为**多个拼接的 JSON 对象**且 Content-Type 为 `text/html`，判活须用 `raw_decode` 取首个对象（含 `netid`/`id`），不能直接 `resp.json()`。
+
 ## 查询接口
 
 本业务请求均为表单参数，第 4 列以 form-urlencoded 串给出；括号内标注含义与必填性。语义常量保留并标注含义，不写真实个人值或订单号。

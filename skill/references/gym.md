@@ -4,6 +4,18 @@
 
 查询普通用户可见的校区、运动项目、场馆类型、费用规则、场地、开放时段、本人预约与候补信息。目录仅供 Agent 查阅；实际调用还须具备对应工具与权限。
 
+## 请求头与 Cookie（最简要求）
+
+| 要素 | 必需性 | 说明 |
+|---|---|---|
+| 头 `Authorization: Bearer <access_token>` | 必需 | 缺失被 WAF/鉴权拒绝 |
+| Cookie `safeline_bot_token` | 必需 | WAF 机器人放行凭据 |
+| Cookie `safeline_bot_challenge_ans` | 可省 | 仅首次解挑战换 bot_token 时需要；缓存复用阶段可省 |
+| Cookie `.AspNetCore.*` | 可省 | 缺失仍成功 |
+| 头 `User-Agent` / `Referer` | 可省 | 缺失仍成功 |
+
+最简请求：`Authorization: Bearer <token>` + `Cookie: safeline_bot_token=<值>`。注意 `safeline_bot_token` 会过期，过期后需重新 `login gym` 解挑战刷新，否则返回 WAF 挑战 HTML。
+
 ## 查询接口
 
 第 4 列按请求格式给出参数：GET 为查询串，JSON 请求体为单行 JSON 骨架；括号内标注含义与必填性。路径参数在路径列给出，并在第 4 列注明其含义与必填性。

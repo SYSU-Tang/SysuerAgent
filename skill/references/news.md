@@ -4,6 +4,20 @@
 
 查询校园栏目及内容、全站搜索、热门词、AI 问答和当前用户自己的订阅收藏。接口索引不代表当前 Agent 已具备服务调用能力。
 
+## 请求头与 Cookie（最简要求）
+
+| 要素 | 必需性 | 说明 |
+|---|---|---|
+| 头 `Authorization: Bearer <access_token>` | 用户接口必需 | 缺失报 `code=496 用户登录信息已失效`；token 为 CAS 回跳的 access_token（JWT） |
+| Cookie | 无需 | 不携带任何 Cookie 仍成功 |
+| 头 `User-Agent` / `Referer` | 可省 | 缺失仍成功 |
+
+最简请求（用户接口）：仅 `Authorization: Bearer <token>`。成功判据 `code==10000` 且 `status==true`（**不是 200**）。
+
+例外：`/ai_service/content-portal/open/...` 公开接口（如栏目目录）与 `/ai_service/search-server/...` 搜索接口均无需任何鉴权头与 Cookie。
+
+搜索接口（search-server）的成功判据与内容接口不同：`code=="0000"` 且 `msg=="成功"`；命中列表在 `data.page.records`、总数在 `data.page.total`（**不是** content-portal 的 `code==10000`）。
+
 ## 查询接口
 
 第 4 列按请求格式给出参数：GET 为查询串，JSON 请求体为单行 JSON 骨架，表单请求为 form-urlencoded 串；括号内标注含义与必填性。栏目/频道编码等取值来自页面配置，不写具体值。
@@ -17,6 +31,7 @@
 | 查询指定栏目的内容分页 | POST | `/ai_service/content-portal/user/channel/pageContent` | `{"id":"频道标识即栏目编码（必填，取值来自页面配置）","currentPage":"页码（必填，从 1 开始）","pageSize":"每页条数（必填）"}` | 只读 |
 | 查询首页摘要内容 | POST | `/ai_service/content-portal/site/summary/home/list` | `{}`（无参数） | 只读 |
 | 全站关键词搜索 | POST | `/ai_service/search-server/needle/search` | `{"keyWord":"检索关键词（必填，用户输入）","aliasName":"索引别名（必填，全站内容索引语义，取值来自页面配置）","channelId":"检索频道（必填，全站或学术会议，取值来自页面配置）","searchScope":"检索范围（必填，全文检索语义，取值来自页面配置）","searchOperator":"匹配算子（必填，取值来自页面配置）","searchDateType":"时间过滤类型（必填，自定义区间语义，取值来自页面配置）","searchDateField":"时间过滤字段（必填，发布时间语义，取值来自页面配置）","page":{"current":"页码（必填，从 0 开始）","size":"每页条数（必填）"},"orderTypeScoreValue":"排序权重（必填，相关度+标题+时间，取值来自页面配置）","searchCollapse":"折叠去重方式（必填，取值来自页面配置）","uuid":"会话标识（必填，留空）","fragmentSize":"摘要片段长度（必填，整数，取值来自页面配置）","searchAggregation":"是否返回聚合统计（必填，布尔语义）","rangeFilter":[{"fieldName":"时间字段名（必填，内容起止时间）","start":"区间起始（必填，毫秒时间戳）","end":"区间结束（必填，毫秒时间戳）"}],"sortOrderFields":[{"内容时间字段":"排序方向（必填，升序）"}]}` | 只读 |
+| 公众号关键词搜索 | POST | `/ai_service/search-server/needle/search` | `{"keyWord":"检索关键词（必填，用户输入）","aliasName":"collection_data","channelId":"","searchScope":3,"searchOperator":0,"searchDateType":"custom","searchAggregation":false,"uuid":"","fragmentSize":40,"page":{"current":0,"size":10},"filterTerm":{"seedInfo.type.keyword":["office_account"]}}`（`filterTerm` 限定公众号信源；`page.current` 从 0 起） | 只读；无需鉴权 |
 | 查询搜索建议 | POST | `/ai_service/search-server/needle/suggest` | `{"keyWord":"已输入关键词（必填，用户输入）"}` | 只读辅助查询 |
 | 查询热门搜索词 | POST | `/ai_service/search-server/needle/config/getHotWordPage` | 表单串 `current=页码（必填，从 1 开始）&size=每页条数（必填）` | 只读 |
 | 使用逸讯 AI 问答（阻塞式） | POST | `/ai_service/search-server/needle/chat/completions/block` | `{"question":"用户当前提问（必填）","alias":"场景别名（必填，固定追问推荐场景，取值来自页面配置）","chatId":"会话标识（必填，首轮为空）","detail":"是否返回详细数据（必填，布尔语义）"}` | 只读问答 |

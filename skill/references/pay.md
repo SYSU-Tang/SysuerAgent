@@ -4,6 +4,17 @@
 
 查询当前账号的待缴、选交费用，交费情况，付款记录，退费记录及个人信息，并导出付款凭据或已开具票据的 PDF。只在当前 Agent 可调用且用户具备访问权限时使用。
 
+## 请求头与 Cookie（最简要求）
+
+| 要素 | 必需性 | 说明 |
+|---|---|---|
+| 头 `token: <token>` | 必需 | **裸值，非 Bearer**；token 经 CAS ticket → `/client/api/client/auth/netId/login` 换取 |
+| Cookie | 无需 | `JSESSIONID`/`sessionId` 均可省 |
+| 头 `User-Agent` / `Referer` | 可省 | 缺失仍 200 |
+| 头 `Content-Type` | 可省 | 建议保留 `application/json` |
+
+最简请求：仅 `token: <值>` + JSON body。成功判据 `code==200`。
+
 ## 查询接口
 
 第 4 列按请求格式给出参数：本业务为 JSON 请求体，以单行 JSON 骨架呈现；括号内标注含义与必填性。以下路径均相对于 `/client/api`，请求需携带 `Content-Type: application/json`。除“导出付款凭据 PDF”直接返回文件流外，本表接口返回 JSON。

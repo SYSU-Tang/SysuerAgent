@@ -4,6 +4,16 @@
 
 查询普通用户可见的水电账单、用量、房间余额及用户通知。仅在当前 Agent 确有相应调用工具和授权时使用；不要将管理员、设备控制或不可用服务端点作为用户能力。
 
+## 请求头与 Cookie（最简要求）
+
+| 要素 | 必需性 | 说明 |
+|---|---|---|
+| 头 `Authorization: Bearer <token>` | 必需 | 缺失报 `code=1000 token格式错误`；token 经 CAS ticket → `/kbp/auth/third/h5/casLogin/{ticket}` 换取（JWT `tokenType=Mobile`） |
+| Cookie | 无需 | 仅带 Cookie 不带 Authorization 报 1000 |
+| 头 `User-Agent` / `Referer` | 可省 | 缺失不改变鉴权判定 |
+
+已知限制：经 CAS 换取的 Mobile token 会被服务端判为过期（`code=1002`），本系统查询当前不可用；在澄清服务端时效/会话绑定问题前不要依赖该 token。
+
 ## 查询接口
 
 第 4 列按请求格式给出参数：GET 为查询串，JSON 请求体为单行 JSON 骨架；括号内标注含义与必填性。用户与房间标识只能从授权上下文取得，不写具体值。以下路径均相对于综合能源 H5 的 `/kbp` 服务前缀；页面实际请求需保留该前缀。

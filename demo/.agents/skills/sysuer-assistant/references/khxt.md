@@ -4,6 +4,17 @@
 
 查询课程考核平台应用入口、通知与新闻、操作指南及查分中心的考试成绩。仅在当前 Agent 有对应实际调用能力时使用。
 
+## 请求头与 Cookie（最简要求）
+
+| 要素 | 必需性 | 说明 |
+|---|---|---|
+| Cookie `tlsysSessionId` | 必需（单个即可） | 业务会话直接凭据 |
+| Cookie `CASTGC` | 可替代 | 单独携带可经静默 SSO 通过；与上一个二选一 |
+| Cookie `JSESSIONID` / `SESSION` | 可省 | 单独携带不足以鉴权 |
+| 头 `User-Agent` / `Referer` | 可省 | 缺失仍返回 JSON |
+
+最简请求：仅 `Cookie: tlsysSessionId=<值>`（或仅 `CASTGC`）。未登录时返回 200 的 CAS Loading HTML，判活须看 Content-Type 是否 JSON。
+
 ## 查询接口
 
 第 4 列按请求格式给出参数：GET 为查询串，表单请求为 form-urlencoded 串；括号内标注含义与必填性，未确认状态照实保留。

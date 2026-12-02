@@ -8,7 +8,7 @@
 | --- | --- |
 | Agent 知道用户要查什么，但不知道该调哪个接口 | `skill/references/` 按业务事项组织接口目录，给出方法、路径、请求参数与操作性质 |
 | 各系统登录方式不同，凭据容易散落或被写进日志 | `script/` 统一 CAS 登录、会话复用与凭据保管，密码只进系统凭据库 |
-| 想验证 Agent 能否真的跑通 | `demo/` 是自包含样例，含系统提示词、Skill 与 Python 包 |
+| 想验证 Agent 能否真的跑通 | `demo/` 是样例，含系统提示词、Skill 与 Python 包 |
 
 ## 目录结构
 
@@ -125,5 +125,3 @@ python -m sysuer_assistant login jwxt --show-cookies
 - 不使用绝对路径，不描述具体机器环境。
 - 接口路径与参数须有来源依据，未确认的照实标注，不推测、不编造。
 - 只读查询与写入操作分列，写入操作标注验证状态。
-
-帮忙把这个网站写一个中山大学知识库，可以参考 https://blog.fffcx.com/project/kangleyuan-2026/#digital，

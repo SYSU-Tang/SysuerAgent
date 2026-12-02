@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC_SKILL, DST_SKILL = ROOT / "skill", ROOT / "demo/.agents/skills/sysuer-assistant"
 SRC_PKG, DST_PKG = ROOT / "script", DST_SKILL / "scripts"
-SRC_AGENTS, DST_AGENTS = ROOT / "agents", DST_SKILL / "agents"
+SRC_AGENTS, DST_AGENTS = ROOT / "agents", ROOT / "demo"
 
 
 def mirror(src: Path, dst: Path, patterns: tuple[str, ...]) -> None:

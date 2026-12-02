@@ -111,7 +111,7 @@ python -m sysuer_assistant login jwxt --show-cookies
 
 ## 已知限制
 
-- WebVPN 模式与教务、门户之外的目标尚未完整联网验证。
+- WebVPN 模式尚未完整联网验证。
 - 部分系统的令牌仅在单次进程内有效，跨进程需重新登录。
 - 参考文档中未执行的写入接口、参数或响应未确认的条目均已如实标注，不可据此视为可用。
 - 凭据后端限定系统加密凭据库（Windows 凭据管理器 / macOS 钥匙串 / Linux Secret Service、KWallet），chainer / fail / null 等其它后端会被拒绝，不降级为明文存储。

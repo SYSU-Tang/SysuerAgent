@@ -87,7 +87,7 @@ python -m sysuer_assistant status jwxt             # 验证远端有效性
 python -m sysuer_assistant status jwxt --no-remote # 只看本地缓存
 ```
 
-`status` **永远不会触发登录**。无缓存返回 `SESSION_MISSING`，远端失效返回 `SESSION_EXPIRED` 并清掉该缓存。
+`status` **不会触发登录**。无缓存返回 `SESSION_MISSING`，远端失效返回 `SESSION_EXPIRED` 并清掉该缓存。
 
 ### 3.3 拿到 Cookie 去查接口
 
@@ -105,7 +105,7 @@ curl.exe -sS --noproxy '*' -H "Cookie: $cookie" `
 注意：
 
 - 教务只需要 `LYSESSIONID`：服务端鉴权只校验它。
-- 用 `curl.exe`，不要用 `Invoke-RestMethod`（校园 WAF 会 401）。
+- 建议使用 `curl.exe`，避免使用 `Invoke-RestMethod`，可能会导致 WAF 会 401。
 - 若环境代理无法转发 `*.sysu.edu.cn`，加 `--noproxy '*'` 直连。
 - POST 请求把 JSON 写进文件后用 `--data-binary "@文件"`（`-d` 会被 PowerShell 吃引号）。
 - 具体接口路径与参数见业务参考文档 `references/jwxt.md`。
@@ -177,20 +177,9 @@ python -m sysuer_assistant token get pay --show
 | `login` | 仅建立 CAS 会话 | — |
 | `ketangpie` | 课堂派（独立登录，不走 CAS） | — |
 
-实测状态：**教务、门户、khxt 的真实登录已跑通**（认证、票据消费、远端探活、缓存复用、强制重登）；
-其余 13 个目标已实测登录成功，WebVPN 模式尚未实测。
-
 `khxt` 与其他目标不同：它不用学校 CAS 直接鉴权，而是四段式登录（学校 CAS →
 校园账号桥接下发讯飞平台凭据 → 讯飞 iplat CAS → 预热业务接口取得会话 Cookie）。
 整条链路由适配器内部完成，用法与其他目标一致：`login khxt` / `status khxt`。
-
-课堂派需要先设置服务端约定的 AES 参数，否则明确报错：
-
-```powershell
-$env:SYSU_KTP_AES_KEY = "<16字节密钥>"
-$env:SYSU_KTP_AES_IV  = "<16字节向量>"
-python -m sysuer_assistant login ketangpie
-```
 
 ## 5. 输出与退出码
 
@@ -242,8 +231,7 @@ python -m sysuer_assistant login ketangpie
 | 变量 | 作用 |
 | --- | --- |
 | `SYSU_NETID` / `SYSU_PASSWORD` | 临时覆盖账号密码，仅本进程，不落盘 |
-| `SYSU_ASSISTANT_HOME` | 覆盖数据目录 |
-| `SYSU_KTP_AES_KEY` / `SYSU_KTP_AES_IV` | 课堂派 AES 参数 |
+| `SYSUER_ASSISTANT_HOME` | 覆盖数据目录 |
 | `SYSU_DEBUG` | 设为 1 时未预期异常抛出完整栈（排错用） |
 
 注意：`SYSU_NETID` 指向另一账号时，不会复用凭据库里旧账号的密码。
@@ -258,8 +246,5 @@ python -m sysuer_assistant login ketangpie
 
 ## 8. 已知限制
 
-- WebVPN 模式与教务/门户之外的目标尚未真实联网验证。
+- WebVPN 模式尚未真实联网验证。
 - 资讯/缴费/体育/LMS 的令牌只在本次进程内有效，不写入缓存；跨进程需重新登录。
-- 体育系统的人机挑战应答沿用既有算法，服务端策略变化时需更新。
-- 课堂派 AES 参数需自行提供，源码不内置。
-- 教务探活用学籍总览接口（学生账号对 `base-info/currentUser` 无权限，返回 `53000012`）；门户探活用 `template/currentUser?type=newIndex`。

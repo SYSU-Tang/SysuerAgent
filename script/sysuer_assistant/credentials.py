@@ -27,7 +27,7 @@ from .storage import (
     resolve_home,
 )
 
-SERVICE_PREFIX = "SysuAssistant"
+SERVICE_PREFIX = "SysuerAssistant"
 DEFAULT_PROFILE = "default"
 CONFIG_FILENAME = "config.json"
 

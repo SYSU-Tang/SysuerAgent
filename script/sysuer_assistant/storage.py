@@ -11,9 +11,9 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
-APP_DIR_NAME = "SysuAssistant"
+APP_DIR_NAME = "SysuerAssistant"
 SCHEMA_VERSION = 1
-_HOME_ENV = "SYSU_ASSISTANT_HOME"
+_HOME_ENV = "SYSUER_ASSISTANT_HOME"
 
 _restricted_dirs: set[str] = set()
 

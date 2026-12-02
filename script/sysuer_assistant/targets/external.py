@@ -1,8 +1,4 @@
-"""第三方平台适配器：课堂派独立登录。
-
-AES 密钥不写入源码，改由 ``SYSU_KTP_AES_KEY`` / ``SYSU_KTP_AES_IV``
-环境变量提供，避免把服务端约定值固化进仓库。
-"""
+"""课堂派登录"""
 
 from __future__ import annotations
 
@@ -58,13 +54,13 @@ class KetangPaiAdapter(TargetAdapter):
     def authenticate(
         self, session: Session, credentials: Credentials, captcha: str | None = None
     ) -> AuthContext:
-        key = self.environ.get(AES_KEY_ENV, "")
-        iv = self.environ.get(AES_IV_ENV, "")
-        if not key or not iv:
-            raise AppError(
-                CREDENTIALS_MISSING,
-                f"缺少课堂派加密参数，请设置 {AES_KEY_ENV} 与 {AES_IV_ENV}",
-            )
+        # key = self.environ.get(AES_KEY_ENV, "")
+        # iv = self.environ.get(AES_IV_ENV, "")
+        # if not key or not iv:
+        #     raise AppError(
+        #         CREDENTIALS_MISSING,
+        #         f"缺少课堂派加密参数，请设置 {AES_KEY_ENV} 与 {AES_IV_ENV}",
+        #     )
         payload = {
             "email": credentials.netid,
             "password": aes_cbc_encrypt(credentials.password, key, iv),
@@ -111,7 +107,9 @@ class KetangPaiAdapter(TargetAdapter):
 
     def extract_cookies(self, jar) -> dict[str, str]:
         return {
-            cookie.name: cookie.value for cookie in jar if cookie.name == TOKEN_COOKIE
+            cookie.name: cookie.value or ""
+            for cookie in jar
+            if cookie.name == TOKEN_COOKIE
         }
 
     def validate(self, session: Session, cookies: dict[str, str]) -> tuple[bool, str]:

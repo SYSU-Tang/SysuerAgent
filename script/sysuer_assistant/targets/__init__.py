@@ -13,6 +13,8 @@ from ..models import UNKNOWN_TARGET, AppError
 from .base import TargetAdapter, TargetSpec
 from .campus_base import CAMPUS_ADAPTERS, CAMPUS_SPECS, build_campus_adapter
 from .cas_session import build_cas_session_adapter
+from .ecert import SPEC as ECERT_SPEC
+from .ecert import EcertAdapter
 from .external import build_ketangpie
 from .gym import SPEC as GYM_SPEC
 from .gym import GymAdapter
@@ -36,10 +38,16 @@ TARGET_NAMES: tuple[str, ...] = (
     XGXT_SPEC.name,
     GYM_SPEC.name,
     KHXT_SPEC.name,
+    ECERT_SPEC.name,
 )
 
 # 仅列出支持独立令牌观测的目标；tice 使用普通 CAS 会话，不是令牌目标。
-TOKEN_TARGET_NAMES: tuple[str, ...] = (*CAMPUS_ADAPTERS, XGXT_SPEC.name, GYM_SPEC.name)
+TOKEN_TARGET_NAMES: tuple[str, ...] = (
+    *CAMPUS_ADAPTERS,
+    XGXT_SPEC.name,
+    GYM_SPEC.name,
+    ECERT_SPEC.name,
+)
 
 
 def get_target(
@@ -65,6 +73,8 @@ def get_target(
         return XgxtAdapter(XGXT_SPEC, webvpn)
     if key == KHXT_SPEC.name:
         return KhxtAdapter(KHXT_SPEC, webvpn)
+    if key == ECERT_SPEC.name:
+        return EcertAdapter(ECERT_SPEC, webvpn)
     if key in CAMPUS_SPECS:
         return build_campus_adapter(key, webvpn)
     raise AppError(

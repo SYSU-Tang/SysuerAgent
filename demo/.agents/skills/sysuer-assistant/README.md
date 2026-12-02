@@ -5,7 +5,7 @@
 **它解决什么问题**
 
 - `status` 只探测已有会话，不会触发登录；`login` 优先复用有效缓存。
-- 密码不放在明文文件或命令行参数里，只存 Windows 凭据管理器。
+- 密码不放在明文文件或命令行参数里，只存系统加密凭据库（Windows 凭据管理器 / macOS 钥匙串 / Linux Secret Service、KWallet）。
 - Cookie 按账号、目标服务、直连/WebVPN 分桶持久化，进程重启后不用重登。
 - 只有目标服务的只读接口确认会话有效，才返回成功并落盘——CAS 中间态不算登录成功。
 
@@ -178,7 +178,7 @@ python -m sysuer_assistant login ketangpie
 | 错误码 | 含义 | 怎么办 |
 | --- | --- | --- |
 | `CREDENTIALS_MISSING` | 没配置账号/密码 | 先 `account set` |
-| `CREDENTIAL_BACKEND_UNAVAILABLE` | keyring 后端不是 Windows 凭据管理器 | 检查 keyring 配置；程序拒绝明文降级 |
+| `CREDENTIAL_BACKEND_UNAVAILABLE` | keyring 后端不是系统加密凭据库 | 检查 keyring 配置与平台依赖；程序拒绝明文降级 |
 | `SESSION_MISSING` | 没有缓存会话 | 运行 `login` |
 | `SESSION_EXPIRED` | 会话已失效 | 运行 `login` |
 | `CAPTCHA_REQUIRED` | CAS 要验证码 | 人工看图后 `login --captcha <code>` |
@@ -193,7 +193,7 @@ python -m sysuer_assistant login ketangpie
 
 | 内容 | 位置 | 保护 |
 | --- | --- | --- |
-| 密码 | Windows 凭据管理器，服务名 `SysuAssistant/<profile>` | DPAPI 加密 |
+| 密码 | 系统加密凭据库（Windows 凭据管理器 / macOS 钥匙串 / Linux Secret Service、KWallet），服务名 `SysuAssistant/<profile>` | 系统加密（DPAPI / Keychain / Secret Service） |
 | 配置（schema、profile、NetID） | `%LOCALAPPDATA%\SysuAssistant\config.json` | 目录 ACL 收紧 |
 | Cookie 缓存 | `%LOCALAPPDATA%\SysuAssistant\sessions\<sha256>.json` | 目录 ACL 收紧 |
 

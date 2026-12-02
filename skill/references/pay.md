@@ -10,7 +10,7 @@
 |---|---|---|
 | 头 `token: <token>` | 必需 | **裸值，非 Bearer**；token 经 CAS ticket → `/client/api/client/auth/netId/login` 换取 |
 | Cookie | 无需 | `JSESSIONID`/`sessionId` 均可省 |
-| 头 `User-Agent` / `Referer` | 可省 | 缺失仍 200 |
+| 头 `User-Agent` / `Referer` | 可省 |  |
 | 头 `Content-Type` | 可省 | 建议保留 `application/json` |
 
 最简请求：仅 `token: <值>` + JSON body。成功判据 `code==200`。

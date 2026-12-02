@@ -1,7 +1,7 @@
-"""账号配置与 Windows 凭据管理器存取。
+"""账号配置与系统加密凭据库（Windows 凭据管理器 / macOS 钥匙串 / Linux Secret Service、KWallet）存取。
 
-配置只保存 NetID 等非敏感信息；密码只进入系统凭据库，绝不落盘到
-配置、Cookie、日志或异常。
+配置只保存 NetID 等非敏感信息；密码只进入对应平台的系统凭据库，
+绝不落盘到配置、Cookie、日志或异常。
 """
 
 from __future__ import annotations
@@ -34,7 +34,15 @@ CONFIG_FILENAME = "config.json"
 NETID_ENV = "SYSU_NETID"
 PASSWORD_ENV = "SYSU_PASSWORD"
 
-_WINDOWS_BACKEND_MODULE = "keyring.backends.Windows"
+# 仅接受 OS 级加密凭据库后端，前缀按模块路径匹配。
+# chainer / fail / null 等不具备同等保护的后端一律拒绝。
+_ALLOWED_BACKEND_MODULES = (
+    "keyring.backends.Windows",   # Windows 凭据管理器 (DPAPI)
+    "keyring.backends.macOS",     # macOS 钥匙串
+    "keyring.backends.SecretService",  # Linux: GNOME Keyring / KWallet (D-Bus)
+    "keyring.backends.libsecret",  # Linux: libsecret
+    "keyring.backends.kwallet",   # Linux: KWallet
+)
 
 
 class KeyringBackend(Protocol):
@@ -55,25 +63,36 @@ def backend_name(backend: object) -> str:
 
 
 def resolve_default_backend() -> KeyringBackend:
-    """返回 Windows 凭据管理器后端；其他后端一律拒绝。"""
+    """返回 OS 级加密凭据库后端；明文或链式后端一律拒绝。
+
+    允许清单覆盖 Windows 凭据管理器、macOS 钥匙串与 Linux 的
+    Secret Service / libsecret / KWallet 后端。若当前后端不可用，
+    提示用户安装对应平台依赖，绝不降级到明文存储。
+    """
     try:
         import keyring
     except ImportError as exc:  # pragma: no cover - 依赖缺失时的明确失败
         raise AppError(
             CREDENTIAL_BACKEND_UNAVAILABLE,
-            "未安装 keyring，无法访问 Windows 凭据管理器",
+            "未安装 keyring，无法访问系统凭据库",
         ) from exc
 
     backend = keyring.get_keyring()
     module = type(backend).__module__
     name = backend_name(backend)
-    if not (module.startswith(_WINDOWS_BACKEND_MODULE) or "WinVault" in name):
-        raise AppError(
-            CREDENTIAL_BACKEND_UNAVAILABLE,
-            f"需要 Windows 凭据管理器，当前后端为 {name}；拒绝降级到明文存储",
-            {"backend": name},
-        )
-    return backend  # type: ignore[return-value]
+    if module.startswith(_ALLOWED_BACKEND_MODULES):
+        return backend  # type: ignore[return-value]
+
+    hint = (
+        "Linux 上可安装 SecretStorage (GNOME Keyring) 或 dbus-python / PyQt (KWallet)；"
+        "macOS 需在系统设置中授权 Python 访问钥匙串"
+    )
+    raise AppError(
+        CREDENTIAL_BACKEND_UNAVAILABLE,
+        f"需要系统加密凭据库（Windows 凭据管理器 / macOS 钥匙串 / Linux Secret Service 或 KWallet），"
+        f"当前后端为 {name}；拒绝降级到明文存储。{hint}",
+        {"backend": name},
+    )
 
 
 class CredentialStore:

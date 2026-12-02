@@ -18,7 +18,7 @@ demo/
 ```powershell
 cd demo\.agents\skills\sysuer-assistant\scripts
 python -m pip install -r requirements.txt
-python -m sysuer_assistant account set --netid <学号>   # 首次，密码存 Windows 凭据管理器
+python -m sysuer_assistant account set --netid <学号>   # 首次，密码存系统加密凭据库（Windows 凭据管理器 / macOS 钥匙串 / Linux Secret Service、KWallet）
 python -m sysuer_assistant login jwxt --show-cookies
 ```
 

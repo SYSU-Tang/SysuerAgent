@@ -16,8 +16,7 @@
 .
 ├── skill/                          ← Skill 源（面向 Agent 的业务知识）
 │   ├── SKILL.md                    ← 入口：工作流程、业务参考表、会话与认证
-│   ├── references/                 ← 11 份业务参考，每份对应一个校园系统
-│   └── docs/                       ← 教务与门户的原始接口技术资料
+│   └── references/                 ← 11 份业务参考，每份对应一个校园系统
 ├── script/                         ← 统一会话层（Python 包 sysuer_assistant）
 │   ├── sysuer_assistant/           ← CLI、CAS 认证、会话与凭据存储、各系统适配器
 │   ├── pyproject.toml
@@ -35,7 +34,7 @@
 
 ## 快速开始
 
-要求 Python 3.11+，Windows（凭据后端限定 Windows 凭据管理器），未来尝试推广到 macOS、Linux、Android、iOS 等平台。
+要求 Python 3.11+。密码存放在系统加密凭据库：Windows 凭据管理器、macOS 钥匙串或 Linux 的 Secret Service / KWallet，由 keyring 自动选择对应平台后端，拒绝明文降级。
 
 ```powershell
 cd script
@@ -68,8 +67,9 @@ python -m sysuer_assistant login jwxt --show-cookies
 | 体测与游泳 | `references/tice.md` | `tice` | 体测成绩、游泳达标、课外积分 |
 | 学工 | `references/xgxt.md` | `xgxt` | 待办与办理、奖助学金、勤工助学、宿舍、贷款、假期、第二课堂 |
 | 综合能源 | `references/zhny.md` | `zhny` | 水电账单与用量、余额与交易明细、通知 |
+| 评教 | `references/pjxt.md` | `pjxt` | 评价任务、被评课程、问卷题目与作答、保存与提交 |
 
-模块另外支持 `login`（纯 CAS 会话）、`ketangpie`（课堂派）、`pjxt`（评教系统）、`xinfang`（信访平台）等登录目标，暂无对应业务参考文档。
+模块另外支持 `login`（纯 CAS 会话）、`ketangpie`（课堂派）、`xinfang`（信访平台）等登录目标，暂无对应业务参考文档。
 
 **接口目录是知识索引，不等于调用能力**：实际能否调用取决于当前 Agent 的工具、账号权限与服务状态。参考文档中标注「未验证」的写入操作不得当作可用能力。
 
@@ -95,7 +95,7 @@ python -m sysuer_assistant login jwxt --show-cookies
 
 | 内容 | 位置 | 保护 |
 | --- | --- | --- |
-| 密码 | Windows 凭据管理器，服务名 `SysuAssistant/<profile>` | 系统加密 |
+| 密码 | 系统加密凭据库（Windows 凭据管理器 / macOS 钥匙串 / Linux Secret Service、KWallet），服务名 `SysuAssistant/<profile>` | 系统加密 |
 | 配置与 Cookie 缓存 | `%LOCALAPPDATA%\SysuAssistant\` | 目录权限收紧 |
 
 缓存按账号、目标服务、直连/WebVPN 分桶，互不串用；可用 `SYSU_ASSISTANT_HOME` 覆盖数据目录。完整命令、错误码与环境变量见 [script/README.md](script/README.md)。
@@ -114,7 +114,7 @@ python -m sysuer_assistant login jwxt --show-cookies
 - WebVPN 模式与教务、门户之外的目标尚未完整联网验证。
 - 部分系统的令牌仅在单次进程内有效，跨进程需重新登录。
 - 参考文档中未执行的写入接口、参数或响应未确认的条目均已如实标注，不可据此视为可用。
-- 凭据后端限定 Windows 凭据管理器，其它后端会被拒绝，不降级为明文存储。
+- 凭据后端限定系统加密凭据库（Windows 凭据管理器 / macOS 钥匙串 / Linux Secret Service、KWallet），chainer / fail / null 等其它后端会被拒绝，不降级为明文存储。
 
 ## 文档维护约定
 
@@ -125,3 +125,5 @@ python -m sysuer_assistant login jwxt --show-cookies
 - 不使用绝对路径，不描述具体机器环境。
 - 接口路径与参数须有来源依据，未确认的照实标注，不推测、不编造。
 - 只读查询与写入操作分列，写入操作标注验证状态。
+
+帮忙把这个网站写一个中山大学知识库，可以参考 https://blog.fffcx.com/project/kangleyuan-2026/#digital，

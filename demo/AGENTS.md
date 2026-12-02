@@ -64,10 +64,10 @@ $s = python -m sysuer_assistant login jwxt --show-cookies | ConvertFrom-Json
 
 ## 硬性禁令
 
-- 不要读取任何明文密码文件（如 account.json）：本 skill 只用 Windows 凭据管理器，密码不落盘。
+- 不要读取任何明文密码文件（如 account.json）：本 skill 只用系统加密凭据库（Windows 凭据管理器 / macOS 钥匙串 / Linux Secret Service、KWallet），密码不落盘。
 - 不要把 Cookie、姓名、学号、身份证、电话写入任何持久化文件或日志。
-- 不要把 Cookie 拼进命令行参数（会进进程列表）；用 `--show-cookies` 让程序输出。
-- 密码只存 Windows 凭据管理器，任何情况下不要索取或回显密码。
+- Cookie 只用于本条 curl 命令，不写入文件、日志或回复。
+- 密码只存系统加密凭据库（Windows 凭据管理器 / macOS 钥匙串 / Linux Secret Service、KWallet），任何情况下不要索取或回显密码。
 
 # 业务参考文档
 
@@ -92,7 +92,7 @@ $s = python -m sysuer_assistant login jwxt --show-cookies | ConvertFrom-Json
 拼接 Cookie 与请求头（以教务为例，其它系统按参考文档使用对应鉴权）：
 
 ```powershell
-$cookie = "LYSESSIONID=$($s.cookies.LYSESSIONID); user=$($s.cookies.user)"
+$cookie = "LYSESSIONID=$($s.cookies.LYSESSIONID)"
 $ua = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
 ```
 
@@ -204,7 +204,7 @@ curl.exe -sS --noproxy '*' -X POST -H "Cookie: $cookie" `
 ├── references/         ← 11 份业务参考：jwxt（教务）、portal（门户）、lms（在线教学平台）、
 │                          gym（场馆）、khxt（课程考核）、news（逸讯）、netpay（网费）、
 │                          pay（缴费）、tice（体测）、xgxt（学工）、zhny（综合能源）
-└── scripts/            ← 完整 Python 包（sysuer_assistant/ + pyproject.toml + requirements.txt）
+└── scripts/            ← 完整 Python 包（sysuer_assistant/ + pyproject.toml + requirements.txt + README.md）
 ```
 
 运行命令（在 scripts/ 下）：
@@ -212,6 +212,6 @@ curl.exe -sS --noproxy '*' -X POST -H "Cookie: $cookie" `
 ```powershell
 cd .agents/skills/sysuer-assistant/scripts
 python -m pip install -r requirements.txt   # 首次
-python -m sysuer_assistant account set --netid <学号>   # 首次，密码存 Windows 凭据管理器
+python -m sysuer_assistant account set --netid <学号>   # 首次，密码存系统加密凭据库（Windows 凭据管理器 / macOS 钥匙串 / Linux Secret Service、KWallet）
 python -m sysuer_assistant login jwxt --show-cookies
 ```

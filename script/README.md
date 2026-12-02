@@ -5,7 +5,7 @@
 **它解决什么问题**
 
 - `status` 只探测已有会话，不会触发登录；`login` 优先复用有效缓存。
-- 密码不放在明文文件或命令行参数里，只存 Windows 凭据管理器。
+- 密码不放在明文文件或命令行参数里，只存系统加密凭据库（Windows 凭据管理器 / macOS 钥匙串 / Linux Secret Service、KWallet）。
 - Cookie 按账号、目标服务、直连/WebVPN 分桶持久化，进程重启后不用重登。
 - 只有目标服务的只读接口确认会话有效，才返回成功并落盘——CAS 中间态不算登录成功。
 
@@ -31,7 +31,7 @@ python -m sysuer_assistant --help
 python -m sysuer_assistant account list
 ```
 
-`account list` 的 `backend` 字段应为 `keyring.backends.Windows.WinVaultKeyring`。
+`account list` 的 `backend` 字段应为对应平台的系统凭据库后端，如 Windows 上的 `keyring.backends.Windows.WinVaultKeyring`、macOS 上的 `keyring.backends.macOS.Keyring`、Linux 上的 `keyring.backends.SecretService.Keyring`。
 
 ## 2. 设置账号
 
@@ -42,7 +42,7 @@ python -m sysuer_assistant account set --netid <学号>
 回车后按提示输入密码（不回显）。成功后返回：
 
 ```json
-{"ok": true, "action": "account_set", "profile": "default", "netid": "20****01", "backend": "keyring.backends.Windows.WinVaultKeyring", "acl_ok": true}
+{"ok": true, "action": "account_set", "profile": "default", "netid": "20****01", "backend": "keyring.backends.Windows.WinVaultKeyring", "acl_ok": true}   # Windows；macOS/Linux 上 backend 为对应平台后端
 ```
 
 其他账号操作：
@@ -104,7 +104,7 @@ curl.exe -sS --noproxy '*' -H "Cookie: $cookie" `
 
 注意：
 
-- 教务只需要 `LYSESSIONID`：服务端鉴权只校验它；前端 `user` Cookie 对接口无意义。
+- 教务只需要 `LYSESSIONID`：服务端鉴权只校验它。
 - 用 `curl.exe`，不要用 `Invoke-RestMethod`（校园 WAF 会 401）。
 - 若环境代理无法转发 `*.sysu.edu.cn`，加 `--noproxy '*'` 直连。
 - POST 请求把 JSON 写进文件后用 `--data-binary "@文件"`（`-d` 会被 PowerShell 吃引号）。
@@ -154,9 +154,6 @@ python -m sysuer_assistant token get pay --show
 
 - ticket 是一次性的：签发后带它访问 service 即作废；`ticket new` 只提取不消费，
   方便把它交给别的调用方。
-- 部分 service（如 pay/xgxt/zhny）在 CAS 配置了 MFA，ticket 签发会跳到
-  `mfaLogin.html` 而拿不到 ticket——`jwxt` 服务已实测可直接签发；其余服务需在
-  浏览器完成一次 MFA 后重试，或改用浏览器 UA + 已有会话直接访问目标系统。
 - `token get` 内部会先完成 CAS 会话，再按目标执行 LoginManager.kt 同款流程
   （ticket → 令牌接口），令牌只在 stdout 出现，不写任何文件。
 
@@ -171,9 +168,9 @@ python -m sysuer_assistant token get pay --show
 | `news` | 资讯门户 | ✅ |
 | `netpay` | 网费缴纳 | — |
 | `xgxt` | 学工系统 | ✅ |
-| `tice` | 实验教学 | ✅ |
+| `tice` | 体测系统 | ✅ |
 | `pjxt` | 评教系统 | ✅ |
-| `zhny` | 智慧能源 | — |
+| `zhny` | 综合能源系统 | — |
 | `lms` | 在线教学平台 | — |
 | `xinfang` | 信访平台 | ✅ |
 | `khxt` | 课程考核管理系统（讯飞 AI 考，查分/成绩） | — |
@@ -216,7 +213,7 @@ python -m sysuer_assistant login ketangpie
 | 错误码 | 含义 | 怎么办 |
 | --- | --- | --- |
 | `CREDENTIALS_MISSING` | 没配置账号/密码 | 先 `account set` |
-| `CREDENTIAL_BACKEND_UNAVAILABLE` | keyring 后端不是 Windows 凭据管理器 | 检查 keyring 配置；程序拒绝明文降级 |
+| `CREDENTIAL_BACKEND_UNAVAILABLE` | keyring 后端不是系统加密凭据库 | 检查 keyring 配置与平台依赖；程序拒绝明文降级 |
 | `SESSION_MISSING` | 没有缓存会话 | 运行 `login` |
 | `SESSION_EXPIRED` | 会话已失效 | 运行 `login` |
 | `CAPTCHA_REQUIRED` | CAS 要验证码 | 人工看图后 `login --captcha <code>` |
@@ -231,7 +228,7 @@ python -m sysuer_assistant login ketangpie
 
 | 内容 | 位置 | 保护 |
 | --- | --- | --- |
-| 密码 | Windows 凭据管理器，服务名 `SysuAssistant/<profile>` | DPAPI 加密 |
+| 密码 | 系统加密凭据库（Windows 凭据管理器 / macOS 钥匙串 / Linux Secret Service、KWallet），服务名 `SysuAssistant/<profile>` | 系统加密（DPAPI / Keychain / Secret Service） |
 | 配置（schema、profile、NetID） | `%LOCALAPPDATA%\SysuAssistant\config.json` | 目录 ACL 收紧 |
 | Cookie 缓存 | `%LOCALAPPDATA%\SysuAssistant\sessions\<sha256>.json` | 目录 ACL 收紧 |
 

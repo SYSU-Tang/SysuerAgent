@@ -24,7 +24,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit
 
-from requests import Session
+from requests import Response, Session
 
 from .cookie_store import SessionKey
 from .http import DEFAULT_TIMEOUT, request
@@ -37,7 +37,7 @@ from .models import (
     AppError,
 )
 from .session import SessionManager
-from .targets import TOKEN_TARGET_NAMES, get_target
+from .targets import TOKEN_TARGET_NAMES, TargetAdapter, get_target
 
 READ_ONLY_METHODS = frozenset({"GET", "HEAD", "OPTIONS"})
 ALL_METHODS = ("GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS")
@@ -256,7 +256,7 @@ def _prepare(
     no_login: bool,
     allow_prompt: bool,
     password_reader,
-) -> tuple[Session, object]:
+) -> tuple[Session, TargetAdapter]:
     """取目标会话：优先复用缓存；``no_login`` 时缺失即报错。"""
     adapter = get_target(target, webvpn=webvpn, environ=manager.environ)
     if no_login:
@@ -422,7 +422,7 @@ def call(
         for key, value in placement.write_headers:
             request_headers.setdefault(key, value)
 
-    payload = {
+    payload: dict[str, object] = {
         "ok": True,
         "action": "api",
         "target": adapter.name,
@@ -467,7 +467,14 @@ def call(
     return payload
 
 
-def _send(session: Session, verb: str, url: str, headers: dict, body, timeout: float):
+def _send(
+    session: Session,
+    verb: str,
+    url: str,
+    headers: dict,
+    body,
+    timeout: float,
+) -> Response:
     """发请求；对限流与瞬时 5xx 做有限重试。"""
     extra: dict = {"headers": headers}
     if body is not None:
@@ -475,26 +482,32 @@ def _send(session: Session, verb: str, url: str, headers: dict, body, timeout: f
             extra["json"] = body
         else:
             extra["data"] = body
-    last = None
-    for attempt in range(MAX_RETRIES + 1):
-        last = request(session, verb, url, allow_redirects=True, timeout=timeout, **extra)
-        if last.status_code not in RETRY_STATUS or attempt == MAX_RETRIES:
-            break
+
+    def once() -> Response:
+        return request(
+            session, verb, url, allow_redirects=True, timeout=timeout, **extra
+        )
+
+    response = once()
+    for attempt in range(MAX_RETRIES):
+        if response.status_code not in RETRY_STATUS:
+            return response
         time.sleep(0.6 * (2**attempt))
-    if last is not None and last.status_code == 429:
+        response = once()
+    if response.status_code == 429:
         raise AppError(
             RATE_LIMITED,
             "请求被限流；请降低请求频率后重试",
             {"status": 429, "url": url},
         )
-    return last
+    return response
 
 
-def _render_body(response, max_chars: int) -> dict:
+def _render_body(response: Response, max_chars: int) -> dict[str, object]:
     """按 Content-Type 渲染响应；超长截断并标注。"""
     content_type = (response.headers.get("Content-Type") or "").lower()
     text = response.text
-    result: dict = {}
+    result: dict[str, object] = {}
     if "json" in content_type:
         try:
             data = response.json()

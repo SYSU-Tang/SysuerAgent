@@ -23,6 +23,26 @@ from .targets import TARGET_NAMES, TOKEN_TARGET_NAMES, get_target, get_token_tar
 PromptReader = Callable[[str], str]
 
 
+def read_password(prompt_text: str = "密码：") -> str:
+    """读取密码：优先 getpass，非 TTY/PowerShell 宿主失败时回退 stdin 行。
+
+    getpass 在 IDE 内置终端、CI、某些 PowerShell 宿主中无法访问控制台，
+    会抛 OSError 或 EOFError。此时改为从 stdin 读一行（兼容管道输入）。
+    密码不回显、不落盘；仍失败时给出明确错误码而非 INTERNAL_ERROR。
+    """
+    try:
+        return getpass.getpass(prompt_text)
+    except (OSError, EOFError):
+        data = sys.stdin.readline()
+        if not data:
+            raise AppError(
+                "CREDENTIALS_MISSING",
+                "无法从终端读取密码，请改用 SYSU_PASSWORD 环境变量",
+            )
+        return data.rstrip("\r\n")
+
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="sysuer-assistant",
@@ -172,7 +192,7 @@ def main(
 
     parser = build_parser()
     args = parser.parse_args(argv)
-    prompt = prompt or getpass.getpass
+    prompt = prompt or read_password
 
     try:
         manager = (

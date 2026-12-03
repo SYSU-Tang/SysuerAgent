@@ -56,7 +56,7 @@ def request(
     method: str,
     url: str,
     *,
-    timeout: int = DEFAULT_TIMEOUT,
+    timeout: float = DEFAULT_TIMEOUT,
     allow_redirects: bool = True,
     **kwargs: Any,
 ) -> requests.Response:

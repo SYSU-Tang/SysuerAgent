@@ -4,19 +4,13 @@ from __future__ import annotations
 
 from urllib.parse import urlsplit
 
-from requests import Session
-
 from ..auth.cas import AuthContext
-from ..auth.tokens import TokenInfo, get_ticket
+from ..auth.tokens import get_ticket
 from .base import TargetAdapter, TargetSpec
 
 
 class CampusAdapter(TargetAdapter):
-    """直接跟随 CAS 回跳即可完成的系统。"""
-
-    def collect_token(self, session: Session) -> TokenInfo | None:
-        """观测本目标的令牌；无独立令牌的目标返回 ``None``。"""
-        return None
+    """直接跟随 CAS 回跳即可完成的系统；无独立令牌，沿用基类的 ``collect_token``。"""
 
 
 class TicketCampusAdapter(CampusAdapter):

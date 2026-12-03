@@ -25,7 +25,7 @@ Agent 应在此基础上调用校园系统接口，不得自行实现认证流�
 
 ## 1.2 服务范围
 
-目前覆盖以下 11 个校园业务系统：
+目前覆盖以下 13 个校园业务系统：
 
 | 系统标识 | 业务系统 | 主要服务内容 |
 |---|---|---|
@@ -41,7 +41,7 @@ Agent 应在此基础上调用校园系统接口，不得自行实现认证流�
 | `xgxt` | 学工系统 | 奖助学金、宿舍、第二课堂、学工事务 |
 | `zhny` | 综合能源系统 | 水电账单、用量统计、房间钱包 |
 | `ecert` | 电子证明平台 | 电子成绩单、电子证明、在学证明、英语四六级成绩证明、录取证明、勤工助学证明、获奖证明、保密审查证明、推免资格证明、住宿证明、助教经历证明、高考成绩证明等电子文件的查询与申请 |
-| `library` | 图书馆检索 | 高级检索、文献类型/年份/馆藏范围筛选、精准匹配建议、第三方数据库检索、检索表达式解析、检索条件回显 |
+| `library` | 图书馆检索 | 高级检索（分词/短语匹配、AND/OR/NOT、同义词扩展）、文献详情与相关文献、第三方数据库检索、检索表达式解析与条件回显 |
 
 各系统的具体接口、参数、权限及业务能力以对应参考文档为准。
 
@@ -119,8 +119,7 @@ Agent 应在此基础上调用校园系统接口，不得自行实现认证流�
 - 业务参考目录：`.agents/skills/sysuer-assistant/references/`
 - Python 版本：3.11 或更高版本。
 - Shell 环境：Windows PowerShell。
-- HTTP 工具：优先 `python -m sysuer_assistant api`（复用会话、自动补鉴权头）；
-  仅在需要把原始 Cookie 交给其它工具时才用 `curl.exe`。
+- HTTP 命令行工具：`curl.exe`。
 
 首次使用前，在指定 Python 环境中安装依赖：
 
@@ -174,6 +173,7 @@ python -m pip install -r requirements.txt
 | 清除所有会话 | `python -m sysuer_assistant logout all` |
 | 获取目标 Token | `python -m sysuer_assistant token get <目标>` |
 | 获取 CAS Ticket | `python -m sysuer_assistant ticket new --service <目标服务地址>` |
+| 获取图书馆令牌 | `python -m sysuer_assistant token get library`（匿名签发，约两小时有效） |
 
 常用选项：
 
@@ -620,6 +620,27 @@ ecert
 不得随意改变参数位置、参数名称或数据类型。
 
 ## 5.2 PowerShell 请求约定
+
+发请求优先用 `python -m sysuer_assistant api`：它复用已有会话，按目标自动补齐
+Cookie、令牌、`Referer` 与浏览器 `User-Agent`，并规避 PowerShell 的引号处理。
+
+```powershell
+# GET：参数只能放 --query
+python -m sysuer_assistant api jwxt "/jwxt/base-info/acadyearterm/showNewAcadlist"
+
+# POST JSON：--json - 从 stdin 读，不需要临时文件
+'{"pageNo":1,"pageSize":10}' | python -m sysuer_assistant api `
+  jwxt "/jwxt/schedule/agg/schoolOpeningCoursesSchedule/querySchoolOpeningCourses" `
+  --method POST --read-only --json -
+```
+
+- POST/PUT/PATCH/DELETE 必须显式声明性质：只读查询加 `--read-only`，写操作加
+  `--confirm`；两者均未给出时命令会拒绝执行。
+- `--header` 不得指定 `Cookie`、`Authorization`、`X-Authorization`、`token`、
+  `User-Agent`，这些由会话层生成。
+- `--dry-run` 只回显将要发送的地址与请求头结构，不登录、不发请求。
+
+仅在需要把原始 Cookie 交给其它工具时，才用 `curl.exe` 手工请求。
 
 当前环境中，直接使用 `curl.exe -d` 传递复杂 JSON 可能受到 PowerShell 引号处理影响。
 

@@ -301,12 +301,14 @@ def _prepare(
     return session, adapter
 
 
-def _fetch_token(adapter, session: Session) -> str:
+def _fetch_token(adapter: TargetAdapter, session: Session) -> str:
     """取目标令牌；无独立令牌的目标返回空串。"""
     if adapter.name not in TOKEN_TARGET_NAMES:
         return ""
     info = adapter.collect_token(session)
-    return getattr(info, "value", "") or ""
+    if info is None:
+        return ""
+    return info.value
 
 
 def call(

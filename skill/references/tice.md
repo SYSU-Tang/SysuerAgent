@@ -1,8 +1,8 @@
-# 体测与游泳业务参考
+# 体测、体育积分与游泳达标业务参考
 
 ## 适用范围
 
-查询体测成绩概览、指定学年成绩、游泳状态与课外积分页面信息。
+查询体测成绩概览、指定学年体测结果、体育积分详情、游泳达标状态、游泳免测申请。
 
 ## 请求头与 Cookie（最简要求）
 
@@ -24,7 +24,7 @@
 | 查询指定学年体测结果 | GET | `/m/tice/xueqi` | `years=学年（必填，连续两个年份的学年格式）` | 只读 |
 | 查询游泳达标状态 | GET | `/m/tice/studentSwim` | 无参数 | 只读 |
 | 查看游泳免测页面 | GET | `/m/tice/studentSwimExclude` | 无参数 | 只读；页面可见内容不等同申请已提交 |
-| 查询课外积分 | GET | `/m/kwjfList`；`/m/kwjfDetail` | `/m/kwjfList` 无参数；`/m/kwjfDetail`：`years=学年（必填，同体测学年）&semester=学期（必填，学期序号）` | 只读 |
+| 查询体育积分详情 | GET | `/m/kwjfList`；`/m/kwjfDetail` | `/m/kwjfList` 无参数；`/m/kwjfDetail`：`years=学年（必填，同体测学年）&semester=学期（必填，学期序号）` | 只读 |
 
 ## 操作接口
 

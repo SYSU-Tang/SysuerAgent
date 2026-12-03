@@ -9,6 +9,7 @@ from requests import Session
 from requests.cookies import RequestsCookieJar
 
 from ..auth.cas import CAS_BASE_URL, AuthContext
+from ..auth.tokens import TokenInfo
 from ..http import request
 from ..models import AUTH_FAILED, NOT_SUPPORTED, AppError
 
@@ -69,6 +70,15 @@ class TargetAdapter:
     @property
     def host(self) -> str:
         return urlsplit(self.service_url).hostname or ""
+
+    # -- 令牌 ---------------------------------------------------------
+    def collect_token(self, session: Session) -> TokenInfo | None:
+        """观测本目标签发的令牌；无独立令牌的目标返回 ``None``。
+
+        这是适配器协议的成员：只有 ``TOKEN_TARGET_NAMES`` 里的目标会覆盖它。
+        """
+        return None
+
 
     def require_cookies(self, cookies: dict[str, str]) -> None:
         missing = [name for name in self.spec.cookie_names if not cookies.get(name)]

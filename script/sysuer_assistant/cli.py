@@ -16,7 +16,7 @@ from .api import ALL_METHODS, call
 from .auth.tokens import get_ticket
 from .cookie_store import SessionKey
 from .credentials import NETID_ENV, PASSWORD_ENV, CredentialStore
-from .models import CAPTCHA_REQUIRED, AppError, mask_identifier
+from .models import CAPTCHA_REQUIRED, NOT_SUPPORTED, AppError, mask_identifier
 from .session import SessionManager
 from .targets import TARGET_NAMES, TOKEN_TARGET_NAMES, get_target, get_token_target
 
@@ -440,6 +440,20 @@ def _handle_token(args, manager: SessionManager, out) -> int:
         return code
     adapter = get_token_target(args.target)
     info = adapter.collect_token(session)
+    if info is None:
+        _emit(
+            {
+                "ok": False,
+                "action": "token_get",
+                "target": args.target,
+                "error": {
+                    "code": NOT_SUPPORTED,
+                    "message": "该目标没有可观测的独立令牌",
+                },
+            },
+            out,
+        )
+        return 1
     show = getattr(args, "show", False)
     _emit(
         {

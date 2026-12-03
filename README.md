@@ -1,6 +1,6 @@
 # SysuerAgent
 
-中山大学校园助手的 **Agent Skill** 与配套工具：把 11 个校园系统的接口知识整理成 Agent 可直接查阅的业务参考，并提供统一的会话与凭据管理模块，附带一个可直接运行的 demo。
+中山大学校园助手的 **Agent Skill** 与配套工具：把 13 个校园系统的接口知识整理成 Agent 可直接查阅的业务参考，并提供统一的会话与凭据管理模块，附带一个可直接运行的 demo。
 
 ## 解决什么问题
 
@@ -16,9 +16,10 @@
 .
 ├── skill/                          ← Skill 源（面向 Agent 的业务知识）
 │   ├── SKILL.md                    ← 入口：工作流程、业务参考表、会话与认证
-│   └── references/                 ← 11 份业务参考，每份对应一个校园系统
+│   └── references/                 ← 13 份业务参考，每份对应一个校园系统
 ├── script/                         ← 统一会话层（Python 包 sysuer_assistant）
 │   ├── sysuer_assistant/           ← CLI、CAS 认证、会话与凭据存储、各系统适配器
+│   │   └── library.py              ← 图书馆检索匿名令牌生成（无需 CAS）
 │   ├── pyproject.toml
 │   ├── requirements.txt
 │   └── README.md                   ← 模块使用指南（命令、存储、安全边界）
@@ -68,6 +69,8 @@ python -m sysuer_assistant login jwxt --show-cookies
 | 学工 | `references/xgxt.md` | `xgxt` | 待办与办理、奖助学金、勤工助学、宿舍、贷款、假期、第二课堂 |
 | 综合能源 | `references/zhny.md` | `zhny` | 水电账单与用量、余额与交易明细、通知 |
 | 评教 | `references/pjxt.md` | `pjxt` | 评价任务、被评课程、问卷题目与作答、保存与提交 |
+| 电子证明 | `references/ecert.md` | `ecert` | 电子成绩单、电子证明、在学证明、各类证明文件的查询与申请 |
+| 图书馆检索 | `references/library.md` | 匿名令牌 | 高级检索、文献详情与相关文献、同义词扩展、第三方数据库检索 |
 
 模块另外支持 `login`（纯 CAS 会话）、`ketangpie`（课堂派）、`xinfang`（信访平台）等登录目标，暂无对应业务参考文档。
 
@@ -84,12 +87,18 @@ python -m sysuer_assistant login jwxt --show-cookies
 | 清除会话缓存 | `python -m sysuer_assistant logout <目标>` 或 `logout all` |
 | 取目标令牌 | `python -m sysuer_assistant token get <目标>` |
 | 取 CAS 票据 | `python -m sysuer_assistant ticket new --service <服务地址>` |
+| 生成图书馆令牌 | `python -m sysuer_assistant token get library`（匿名签发，约两小时有效） |
+| 查接口 | `python -m sysuer_assistant api <目标> "<路径>"` |
 
 常用选项：`--webvpn`（校外访问）、`--force`（忽略缓存重登）、`--captcha <验证码>`、`--profile <名称>`（多账号，放在子命令前）、`--home <路径>`（换数据目录）。
 
 - `login` 优先复用有效缓存，返回 `action` 为 `cached` 表示未重新登录；`status` 不会触发登录。
 - 需要验证码时命令以退出码 2 返回，由用户提供后用 `--captcha` 重试；不识别、不绕过验证码。
-- 支持令牌观测的目标：`pay`、`zhny`、`news`、`lms`、`xgxt`、`gym`。令牌只存在于当前进程，不落盘。
+- 支持令牌观测的目标：`pay`、`zhny`、`news`、`lms`、`xgxt`、`gym`、`ecert`、`library`。令牌只存在于当前进程，不落盘。
+- 图书馆检索不走 CAS 与账号体系：`python -m sysuer_assistant token get library` 匿名签发 Bearer 令牌，过期重新签发。
+- 查接口用 `api` 子命令：复用已有会话，按目标自动补齐 Cookie、令牌与请求头，不必手工拼 curl。
+  GET 参数放 `--query`，JSON 请求体用 `--json -` 从 stdin 读；非 GET 请求必须声明性质：
+  只读查询加 `--read-only`，写操作加 `--confirm`。完整选项见 [script/README.md](script/README.md)。
 
 数据存放：
 

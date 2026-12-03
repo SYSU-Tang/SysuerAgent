@@ -36,7 +36,7 @@ description: 当用户希望处理中山大学的学习与校园生活事务时�
 | `references/zhny.md` | **综合能源**：授权房间列表与房间信息、水电绑定设备；水费与电费账单及详情、每日用水用电明细、月度与用户用量统计；水电余额预警；房间钱包余额、余额账单与交易明细；本人通知与详情；水电类型字典与充值方式配置 | 缴纳水电费、充值房间钱包、扣费余额操作均属财务写入且未验证；房间列表接口角色权限未确认，订单查询响应受会话与订单状态限制 |
 | `references/pjxt.md` | **评教系统**：评价任务列表、任务下被评课程、课程问卷题目与已有作答；评价结果保存与提交 | 保存与提交属写入且未执行验证，不得当作可用能力；任务列表查询已实测，其余接口取自客户端实现 |
 | `references/ecert.md` | **电子证明平台**：电子成绩单、电子证明、在学证明、英语四六级成绩证明、录取证明、勤工助学证明、获奖证明、保密审查证明、推免资格证明、住宿证明、助教经历证明、高考成绩证明等电子文件的查询与申请 | 申请提交、附件上传、状态变更等写入操作未验证 |
-| `references/library.md` | **图书馆检索**：高级检索（标题/作者/关键词/摘要等字段、模糊/精确匹配、AND/OR/NOT 逻辑）、文献类型筛选（13 种）、年份筛选、馆藏范围筛选（纸本/电子）、精准匹配建议、第三方数据库检索（中文/外文库）、检索表达式解析、检索条件回显 | 检索历史、保存检索、订阅检索、收藏、useCE/useSynonym 触发条件、rf 完整用途、tSearchType 完整编码、多行最大行数均未验证 |
+| `references/library.md` | **图书馆检索**：高级检索（标题/作者/关键词/摘要等字段、分词/短语匹配、AND/OR/NOT 逻辑、同义词扩展）、文献详情、参考文献与相关文献、第三方数据库检索（中文/外文库）、检索表达式解析与条件回显 | 检索历史、保存检索、订阅检索、收藏等写入接口未验证；`sortTypes` 排序效果、精准匹配建议生成条件、`useCE` 作用未确认 |
 
 ## 会话与认证
 
@@ -56,6 +56,18 @@ description: 当用户希望处理中山大学的学习与校园生活事务时�
 
 常用选项：`--webvpn`（校外访问）、`--force`（忽略缓存重新登录）、`--captcha <验证码>`（补验证码重试）、`--profile <名称>`（多账号，放在子命令前）。需要会话 Cookie 时才加 `--show-cookies`，默认不输出。
 
+查接口用 `api` 子命令，不要手工拼 curl：
+
+| 用途 | 命令 |
+|---|---|
+| 只读查询（GET） | `python -m sysuer_assistant api <目标> "<路径>" --query K=V` |
+| 只读查询（POST） | `python -m sysuer_assistant api <目标> "<路径>" --method POST --read-only --json -`（从 stdin 读 JSON） |
+| 写操作 | 同上传请求加 `--confirm`；执行前已向用户说明并取得确认 |
+| 查请求结构不发请求 | `python -m sysuer_assistant api <目标> "<路径>" --dry-run` |
+| 只用缓存会话 | 加 `--no-login`，缺失即报错 |
+
+`api` 复用已有会话，按目标自动补齐 Cookie、令牌、`Referer` 与浏览器 `User-Agent`；`--header` 不得指定 `Cookie`、`Authorization`、`X-Authorization`、`token`、`User-Agent`。非 GET 请求必须声明性质（`--read-only` 或 `--confirm`），两者互斥，都不给则拒绝执行。
+
 业务参考文档与登录目标对应关系：
 
 | 参考文档 | 登录目标 | 参考文档 | 登录目标 |
@@ -66,7 +78,7 @@ description: 当用户希望处理中山大学的学习与校园生活事务时�
 | `references/gym.md` | `gym` | `references/tice.md` | `tice` |
 | `references/khxt.md` | `khxt` | `references/xgxt.md` | `xgxt` |
 | `references/zhny.md` | `zhny` | `references/pjxt.md` | `pjxt` |
-| `references/ecert.md` | `ecert` | `references/library.md` | `library` |
+| `references/ecert.md` | `ecert` | `references/library.md` | `library`（匿名令牌，见下文） |
 
 使用规则：
 
@@ -75,6 +87,7 @@ description: 当用户希望处理中山大学的学习与校园生活事务时�
 - 退出码 2 表示需要验证码：停下来请用户看验证码并输入，再用 `--captcha` 重试，**不要尝试绕过验证码**。
 - 会话失效时重新 `login` 一次即可，不要反复重试旧会话。
 - 部分系统除会话外还需目标令牌，用 `token get` 取得，支持的目标为 `pay`、`zhny`、`news`、`lms`、`xgxt`、`gym`、`ecert`；令牌与 Cookie 只在当前进程内使用，不落盘。
+- 图书馆检索（`library`）不走 CAS 登录，令牌由匿名接口签发：`python -m sysuer_assistant token get library` 即可取得，无需先 `login`；令牌约两小时有效，过期重新执行同一命令。接口与鉴权细节见 `references/library.md`。
 - 密码只存系统凭据库，不落明文文件；任何情况下不索取、不回显、不写入密码。
 - 不在回复或文件中展示密码、验证码、令牌、Cookie 等认证凭据。
 

@@ -89,35 +89,58 @@ python -m sysuer_assistant status jwxt --no-remote # 只看本地缓存
 
 `status` **不会触发登录**。无缓存返回 `SESSION_MISSING`，远端失效返回 `SESSION_EXPIRED` 并清掉该缓存。
 
-### 3.3 拿到 Cookie 去查接口
+### 3.3 查接口（推荐：`api` 子命令）
 
-统一 CLI 默认不打印 Cookie。需要时加 `--show-cookies`：
+`api` 直接用已建立的会话发请求，代替手工拼 curl：Cookie 与令牌自动补齐，
+不必导出凭据、不必写临时 JSON 文件、不受 PowerShell 引号处理影响。
+
+```powershell
+# GET：参数只能放 --query（对应 curl 的查询串）
+python -m sysuer_assistant api jwxt "/jwxt/base-info/acadyearterm/showNewAcadlist"
+
+# POST JSON：--json - 从 stdin 读，不要写临时文件
+'{"pageNo":1,"pageSize":10}' | python -m sysuer_assistant api `
+  jwxt "/jwxt/schedule/agg/schoolOpeningCoursesSchedule/querySchoolOpeningCourses" `
+  --method POST --read-only --json -
+```
+
+常用选项：
+
+| 选项 | 作用 |
+| --- | --- |
+| `--method` | HTTP 方法，默认 `GET` |
+| `--query K=V` | 查询参数，可重复 |
+| `--json -` / `--json-file` | JSON 请求体（`-` 表示 stdin） |
+| `--form` / `--form-file` | form-urlencoded 请求体 |
+| `--header "名称: 值"` | 额外请求头，可重复 |
+| `--read-only` | 声明本次 POST 是只读查询 |
+| `--confirm` | 声明已取得用户确认的写操作 |
+| `--dry-run` | 只输出将要发送的请求，不登录不发请求 |
+| `--no-login` | 只用已有会话，缺失即报错 |
+| `--output <文件>` | 把响应体原样写入文件（如导出 PDF） |
+
+规则：
+
+- **操作性质看语义不看方法**：`pay`、`netpay`、`library` 的只读查询也是 POST。
+  POST/PUT/PATCH/DELETE 必须显式加 `--read-only` 或 `--write`，两者互斥。
+- `--header` 不能指定 `Cookie`、`Authorization`、`X-Authorization`、`token`、
+  `User-Agent`：这些由会话层按目标生成，手工覆盖会与自动鉴权冲突。
+- 只允许 `https://*.sysu.edu.cn`；路径既可写相对路径（按目标基址补全），
+  也可写完整校园地址。
+- 各目标的鉴权放置与路径基址取自 `references/<目标>.md` 的「请求头与 Cookie」
+  一节；参考文档变更时 `AUTH_PLACEMENTS` 需同步。
+- 输出为 JSON，凭据值一律以 `***` 回显；超长响应截断并标注 `truncated`。
+
+仍需要原始 Cookie 时（如交给其它工具），才用 `--show-cookies`：
 
 ```powershell
 $s = python -m sysuer_assistant login jwxt --show-cookies | ConvertFrom-Json
 $cookie = "LYSESSIONID=$($s.cookies.LYSESSIONID)"
-curl.exe -sS --noproxy '*' -H "Cookie: $cookie" `
-  -H "Referer: https://jwxt.sysu.edu.cn/" `
-  -H "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36" `
-  "https://jwxt.sysu.edu.cn/jwxt/base-info/acadyearterm/showNewAcadlist"
 ```
 
-注意：
-
-- 教务只需要 `LYSESSIONID`：服务端鉴权只校验它。
-- 建议使用 `curl.exe`，避免使用 `Invoke-RestMethod`，可能会导致 WAF 会 401。
-- 若环境代理无法转发 `*.sysu.edu.cn`，加 `--noproxy '*'` 直连。
-- POST 请求把 JSON 写进文件后用 `--data-binary "@文件"`（`-d` 会被 PowerShell 吃引号）。
-- 具体接口路径与参数见业务参考文档 `references/jwxt.md`。
-
-门户同理，只需要 `sid`：
-
-```powershell
-$p = python -m sysuer_assistant login portal --show-cookies | ConvertFrom-Json
-curl.exe -sS --noproxy '*' -H "Cookie: sid=$($p.cookies.sid)" `
-  -H "Referer: https://portal.sysu.edu.cn/newClient/" `
-  "https://portal.sysu.edu.cn/newClient/api/global/template/currentUser?type=newIndex"
-```
+用 curl 手工请求时的注意事项：教务只需要 `LYSESSIONID`；不要用 `Invoke-RestMethod`
+（校园 WAF 会 401）；代理无法转发 `*.sysu.edu.cn` 时加 `--noproxy '*'`；
+POST 用 `--data-binary "@文件"`。
 
 ### 3.4 退出登录
 
@@ -148,6 +171,9 @@ python -m sysuer_assistant token get lms     # LMS sesskey
 
 # 需要完整值时（输出到 stdout，自行重定向保存）
 python -m sysuer_assistant token get pay --show
+
+# 图书馆检索：匿名签发 Bearer 令牌（不走 CAS，无需账号）
+python -m sysuer_assistant token get library
 ```
 
 规则：
@@ -156,6 +182,7 @@ python -m sysuer_assistant token get pay --show
   方便把它交给别的调用方。
 - `token get` 内部会先完成 CAS 会话，再按目标执行 LoginManager.kt 同款流程
   （ticket → 令牌接口），令牌只在 stdout 出现，不写任何文件。
+- 图书馆检索不走 CAS：`python -m sysuer_assistant token get library` 匿名签发 Bearer 令牌，过期重新签发。
 
 ## 4. 支持的目标
 
@@ -174,6 +201,8 @@ python -m sysuer_assistant token get pay --show
 | `lms` | 在线教学平台 | — |
 | `xinfang` | 信访平台 | ✅ |
 | `khxt` | 课程考核管理系统（讯飞 AI 考，查分/成绩） | — |
+| `ecert` | 电子证明平台（成绩单与各类电子证明） | — |
+| `library` | 图书馆检索（匿名令牌，不走 CAS） | — |
 | `login` | 仅建立 CAS 会话 | — |
 | `ketangpie` | 课堂派（独立登录，不走 CAS） | — |
 

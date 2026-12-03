@@ -22,6 +22,8 @@ from .jwxt import SPEC as JWXT_SPEC
 from .jwxt import JwxtAdapter
 from .khxt import SPEC as KHXT_SPEC
 from .khxt import KhxtAdapter
+from .library import SPEC as LIBRARY_SPEC
+from .library import LibraryAdapter
 from .portal import SPEC as PORTAL_SPEC
 from .portal import PortalAdapter
 from .tice import SPEC as TICE_SPEC
@@ -39,14 +41,17 @@ TARGET_NAMES: tuple[str, ...] = (
     GYM_SPEC.name,
     KHXT_SPEC.name,
     ECERT_SPEC.name,
+    LIBRARY_SPEC.name,
 )
 
 # 仅列出支持独立令牌观测的目标；tice 使用普通 CAS 会话，不是令牌目标。
+# library 的令牌匿名签发，不经 CAS，同样归入令牌目标。
 TOKEN_TARGET_NAMES: tuple[str, ...] = (
     *CAMPUS_ADAPTERS,
     XGXT_SPEC.name,
     GYM_SPEC.name,
     ECERT_SPEC.name,
+    LIBRARY_SPEC.name,
 )
 
 
@@ -75,6 +80,8 @@ def get_target(
         return KhxtAdapter(KHXT_SPEC, webvpn)
     if key == ECERT_SPEC.name:
         return EcertAdapter(ECERT_SPEC, webvpn)
+    if key == LIBRARY_SPEC.name:
+        return LibraryAdapter(LIBRARY_SPEC, webvpn)
     if key in CAMPUS_SPECS:
         return build_campus_adapter(key, webvpn)
     raise AppError(

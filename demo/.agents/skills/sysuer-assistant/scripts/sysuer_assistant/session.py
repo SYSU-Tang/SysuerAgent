@@ -19,6 +19,7 @@ from .models import (
     TARGET_VALIDATION_FAILED,
     TLS_ERROR,
     AppError,
+    Credentials,
     SessionState,
     mask_identifier,
 )
@@ -158,13 +159,17 @@ class SessionManager:
                     return state.to_dict(show_cookies=show_cookies)
                 self.cookies.delete(key)
 
-        credentials = resolve_credentials(
-            self.credentials,
-            profile_name,
-            self.environ,
-            password_reader=password_reader,
-            allow_prompt=allow_prompt,
-        )
+        if adapter.spec.requires_credentials:
+            credentials = resolve_credentials(
+                self.credentials,
+                profile_name,
+                self.environ,
+                password_reader=password_reader,
+                allow_prompt=allow_prompt,
+            )
+        else:
+            # 匿名目标：不读凭据库，也不提示输入密码。
+            credentials = Credentials(netid="", password="")
         session = self.http_factory(self.verify_tls)
         if adapter.spec.requires_cas:
             context = self.authenticator_factory(session).authenticate(
@@ -242,7 +247,12 @@ class SessionManager:
     def _base_state(
         self, profile: str, adapter: TargetAdapter, action: str
     ) -> SessionState:
-        netid = self.credentials.configured_netid(profile)
+        # 匿名目标与账号无关，不把 profile 的 NetID 带进状态。
+        netid = (
+            self.credentials.configured_netid(profile)
+            if adapter.spec.requires_credentials
+            else None
+        )
         return SessionState(
             ok=False,
             action=action,

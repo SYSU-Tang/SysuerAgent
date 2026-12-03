@@ -119,7 +119,8 @@ Agent 应在此基础上调用校园系统接口，不得自行实现认证流�
 - 业务参考目录：`.agents/skills/sysuer-assistant/references/`
 - Python 版本：3.11 或更高版本。
 - Shell 环境：Windows PowerShell。
-- HTTP 命令行工具：`curl.exe`。
+- HTTP 工具：优先 `python -m sysuer_assistant api`（复用会话、自动补鉴权头）；
+  仅在需要把原始 Cookie 交给其它工具时才用 `curl.exe`。
 
 首次使用前，在指定 Python 环境中安装依赖：
 

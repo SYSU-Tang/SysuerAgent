@@ -12,6 +12,7 @@ from collections.abc import Callable, Sequence
 
 from requests import Session
 
+from .api import ALL_METHODS, call
 from .auth.tokens import get_ticket
 from .cookie_store import SessionKey
 from .credentials import NETID_ENV, PASSWORD_ENV, CredentialStore
@@ -90,6 +91,62 @@ def build_parser() -> argparse.ArgumentParser:
         default=argparse.SUPPRESS,
         help="输出完整令牌值（默认脱敏）",
     )
+
+    api = sub.add_parser("api", help="按已建立的会话请求校园接口")
+    api.add_argument("target", choices=list(TARGET_NAMES))
+    api.add_argument("path", help="接口路径（可含查询串），或完整的校园 HTTPS 地址")
+    api.add_argument(
+        "--method",
+        default="GET",
+        type=str.upper,
+        choices=list(ALL_METHODS),
+        help="HTTP 方法（默认 GET）",
+    )
+    api.add_argument(
+        "--query",
+        action="append",
+        default=None,
+        metavar="K=V",
+        help="查询参数，可重复；GET 参数只能写在这里",
+    )
+    api.add_argument(
+        "--header",
+        action="append",
+        default=None,
+        dest="headers",
+        metavar="名称: 值",
+        help="额外请求头，可重复；Cookie/Authorization 等由会话层生成，不得指定",
+    )
+    api.add_argument("--json", default=None, metavar="TEXT", help="JSON 请求体；传 - 从 stdin 读")
+    api.add_argument("--json-file", default=None, metavar="FILE", help="从文件读 JSON 请求体")
+    api.add_argument("--form", default=None, metavar="TEXT", help="form-urlencoded 请求体")
+    api.add_argument("--form-file", default=None, metavar="FILE", help="从文件读表单请求体")
+    api.add_argument("--webvpn", action="store_true", help="使用校外访问方式")
+    api.add_argument("--captcha", default=None, help="CAS 验证码")
+    api.add_argument(
+        "--no-login",
+        action="store_true",
+        help="只用已有会话，缺失即报错（不触发登录）",
+    )
+    api.add_argument(
+        "--read-only",
+        action="store_true",
+        help="声明本次 POST 是只读查询（如 pay/netpay/library 的查询接口）；与 --confirm 互斥",
+    )
+    api.add_argument(
+        "--confirm",
+        action="store_true",
+        help="声明已取得用户确认的写操作；执行前需先说明操作与后果",
+    )
+    api.add_argument("--dry-run", action="store_true", help="只输出将要发送的请求，不发送")
+    api.add_argument("--output", default=None, metavar="FILE", help="把响应体原样写入文件")
+    api.add_argument("--max-chars", type=int, default=20000, help="响应体回显上限")
+    api.add_argument(
+        "--timeout",
+        type=float,
+        default=None,
+        help="超时秒数（默认按目标取值，通用 15 秒、检索类 60 秒）",
+    )
     return parser
 
 
@@ -134,6 +191,33 @@ def main(
             return _handle_ticket(args, manager, out)
         if args.command == "token":
             return _handle_token(args, manager, out)
+        if args.command == "api":
+            payload = call(
+                manager,
+                target=args.target,
+                path=args.path,
+                method=args.method,
+                query=args.query,
+                headers=args.headers,
+                json_text=args.json,
+                json_file=args.json_file,
+                form_text=args.form,
+                form_file=args.form_file,
+                webvpn=args.webvpn,
+                captcha=args.captcha,
+                no_login=args.no_login,
+                profile=args.profile,
+                read_only=args.read_only,
+                confirm=args.confirm,
+                dry_run=args.dry_run,
+                output=args.output,
+                max_chars=args.max_chars,
+                timeout=args.timeout,
+                allow_prompt=sys.stdin.isatty(),
+                password_reader=prompt,
+            )
+            _emit(payload, out)
+            return 0 if payload.get("ok") or payload.get("dry_run") else 1
         if args.command == "login":
             payload = manager.ensure_session(
                 profile=args.profile,
@@ -245,23 +329,28 @@ def _target_session_payload(
     目标自身的会话 Cookie 不能省：实测 gym 的 token 流需要目标域的
     ``.AspNetCore.CasSample``，只带 CAS 域 Cookie 会被踢回 CAS 登录页。
     ``ticket new`` 只签发票据、不需要目标会话，故不加载目标域 Cookie。
+    匿名目标（``requires_cas=False``，如 library）无需 CAS 会话，跳过登录。
     """
-    state = manager.ensure_session(
-        profile=args.profile,
-        target="login",
-        show_cookies=False,
-        allow_prompt=sys.stdin.isatty(),
+    adapter = (
+        get_token_target(target_name) if target_name else None
     )
-    if not state.get("ok"):
-        _emit({"ok": False, "action": action, "error": state.get("error")}, out)
-        return None, 1
+
+    if adapter is None or adapter.spec.requires_cas:
+        state = manager.ensure_session(
+            profile=args.profile,
+            target="login",
+            show_cookies=False,
+            allow_prompt=sys.stdin.isatty(),
+        )
+        if not state.get("ok"):
+            _emit({"ok": False, "action": action, "error": state.get("error")}, out)
+            return None, 1
 
     profile = manager.credentials.resolve_profile(args.profile)
     session = manager.http_factory(manager.verify_tls)
 
     # 目标域 Cookie（如 gym 的 .AspNetCore.CasSample）
-    if target_name:
-        adapter = get_token_target(target_name)
+    if adapter is not None:
         target_jar = manager.cookies.load(
             SessionKey(profile, adapter.service_url, "direct")
         )
@@ -269,22 +358,23 @@ def _target_session_payload(
             for cookie in target_jar:
                 session.cookies.set_cookie(cookie)
 
-    # CAS 域 Cookie（login 目标缓存的完整 jar）
-    cas_jar = manager.cookies.load(
-        SessionKey(profile, get_target("login").service_url, "direct")
-    )
-    if cas_jar is None:
-        _emit(
-            {
-                "ok": False,
-                "action": action,
-                "error": {"code": "SESSION_MISSING", "message": "CAS 会话缓存为空"},
-            },
-            out,
+    if adapter is None or adapter.spec.requires_cas:
+        # CAS 域 Cookie（login 目标缓存的完整 jar）
+        cas_jar = manager.cookies.load(
+            SessionKey(profile, get_target("login").service_url, "direct")
         )
-        return None, 1
-    for cookie in cas_jar:
-        session.cookies.set_cookie(cookie)
+        if cas_jar is None:
+            _emit(
+                {
+                    "ok": False,
+                    "action": action,
+                    "error": {"code": "SESSION_MISSING", "message": "CAS 会话缓存为空"},
+                },
+                out,
+            )
+            return None, 1
+        for cookie in cas_jar:
+            session.cookies.set_cookie(cookie)
     return session, 0
 
 

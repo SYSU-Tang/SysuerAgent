@@ -54,13 +54,13 @@ class KetangPaiAdapter(TargetAdapter):
     def authenticate(
         self, session: Session, credentials: Credentials, captcha: str | None = None
     ) -> AuthContext:
-        # key = self.environ.get(AES_KEY_ENV, "")
-        # iv = self.environ.get(AES_IV_ENV, "")
-        # if not key or not iv:
-        #     raise AppError(
-        #         CREDENTIALS_MISSING,
-        #         f"缺少课堂派加密参数，请设置 {AES_KEY_ENV} 与 {AES_IV_ENV}",
-        #     )
+        key = self.environ.get(AES_KEY_ENV, "")
+        iv = self.environ.get(AES_IV_ENV, "")
+        if not key or not iv:
+            raise AppError(
+                CREDENTIALS_MISSING,
+                f"缺少课堂派加密参数，请设置 {AES_KEY_ENV} 与 {AES_IV_ENV}",
+            )
         payload = {
             "email": credentials.netid,
             "password": aes_cbc_encrypt(credentials.password, key, iv),

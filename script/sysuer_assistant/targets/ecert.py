@@ -187,11 +187,11 @@ class EcertAdapter(TargetAdapter):
 
 
 __all__ = [
+    "AUTH_PROBE_PATH",
     "CAS_CALLBACK",
     "CAS_LOGIN_TYPE",
     "ECERT_BASE",
     "LOGIN_PAGE",
-    "AUTH_PROBE_PATH",
     "SPEC",
     "STUDENT_ROLE_ID",
     "TOKEN_COOKIE",

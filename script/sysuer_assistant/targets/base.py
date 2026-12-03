@@ -22,6 +22,8 @@ class TargetSpec:
     webvpn: str | None = None
     cookie_names: tuple[str, ...] = ()
     requires_cas: bool = True
+    #: 是否需要系统凭据库里的账号密码；匿名目标（如图书馆检索）设为 False。
+    requires_credentials: bool = True
     kind: str = "campus"
     description: str = ""
 

@@ -2,7 +2,7 @@
 
 ## 适用范围
 
-查询学生本人学工门户待办、申请、消息，以及各服务子系统（奖学金、助学金、勤工助学、宿舍、减免学费、困难认定、贷款、绿色通道、第二课堂、假期管理、谈心谈话预约等）中经实测确认的本人查询接口。学工来源包含大量不同角色路由，本参考只列出能够对应学生本人查询的部分；目录不能替代当前 Agent 的实际工具与授权。
+查询学生本人学工门户待办、申请、消息，以及各服务子系统（奖学金、助学金、勤工助学、宿舍、减免学费、困难认定、贷款、绿色通道、第二课堂、假期管理、谈心谈话预约等）中的查询接口。
 
 ## 请求头与 Cookie（最简要求）
 
@@ -16,18 +16,18 @@
 
 ## 查询接口
 
-第 4 列按请求格式给出参数：GET 为查询串；括号内标注含义与必填性。以下参数均经实际调用验证；未验证的筛选参数不得编造。分页接口统一使用 `pageNum`（从 1 起）与 `pageSize`，不是 `page`/`size`。
+第 4 列按请求格式给出参数：GET 为查询串；括号内标注含义与必填性。未确认的筛选参数不得编造。分页接口统一使用 `pageNum`（从 1 起）与 `pageSize`，不是 `page`/`size`。
 
 | 用户事项 | 方法 | 路径 | 请求参数（含义·必填性） | 操作性质 |
 |---|---|---|---|---|
 | 查询本人申请记录分页（我的办理） | GET | `/api/sm-sy/business/apply-page` | `pageNum=页码（必填，从1起）&pageSize=每页数量（必填）` | 只读；本人门户范围 |
 | 查询本人申请记录列表 | GET | `/api/sm-sy/business/apply` | `size=返回条数（必填）` | 只读；本人门户范围 |
-| 查询审核事项分页 | GET | `/api/sm-sy/business/audit-page` | `pageNum=页码（必填）&pageSize=每页数量（必填）` | 只读；学生账号实测返回 401 未授权，仅审核角色可用 |
+| 查询审核事项分页 | GET | `/api/sm-sy/business/audit-page` | `pageNum=页码（必填）&pageSize=每页数量（必填）` | 只读；需审核角色权限 |
 | 查询待办分页（可办理） | GET | `/api/sm-sy/business/todo-page` | `pageNum=页码（必填，从1起）&pageSize=每页数量（必填）` | 只读；本人门户范围 |
 | 查询待办列表 | GET | `/api/sm-sy/business/todo` | `size=返回条数（必填）` | 只读；本人门户范围 |
 | 查询学工门户消息分页 | GET | `/api/sm-sy/syxx` | `pageNum=页码（必填）&pageSize=每页数量（必填）&xxlx=消息类型（可选：1=系统通知，2=工作消息；缺省返回混合）` | 只读；本人门户范围 |
-| 查询可见业务模块入口 | GET | `/api/sm-sy/ywmk/show` | `ywmkmc=模块名称搜索词（可空）&type=3（门户首页实测固定值）&bqIds=标签ID筛选（可空）&zcsb=pc（设备类型）` | 只读 |
-| 查询业务模块标签分组 | GET | `/api/sm-sy/ywmk/show/ywbq` | `type=all（实测固定值）&zcsb=pc（设备类型）` | 只读 |
+| 查询可见业务模块入口 | GET | `/api/sm-sy/ywmk/show` | `ywmkmc=模块名称搜索词（可空）&type=3（门户首页固定值）&bqIds=标签ID筛选（可空）&zcsb=pc（设备类型）` | 只读 |
+| 查询业务模块标签分组 | GET | `/api/sm-sy/ywmk/show/ywbq` | `type=all（固定值）&zcsb=pc（设备类型）` | 只读 |
 | 查询当前登录用户信息 | GET | `/api/sm-sso/authority/users/current` | 无参数 | 只读；含个人资料，仅在必要时最小化使用 |
 | 下载门户附件/图标 | GET | `/api/docrepo/download` | `attachmentId=附件ID（必填；来自列表项 iconId 或消息附件字段）` | 只读；返回文件流 |
 | 查询本人奖学金申请进度 | GET | `/api/sm-jxj/apply/progress` | `sqid=申请ID（必填，服务端校验；取自本人申请记录，不得使用他人 ID）` | 只读；本人业务 |
@@ -47,7 +47,7 @@
 | 查询本人申请进度 | GET | `/jxj/api/sm-jxj/apply/progress` | `sqid=申请ID（必填）` | 只读；本人业务 |
 | 查询本人申请详情 | GET | `/jxj/api/sm-jxj/apply/student/details` | `sqid=申请ID（必填）` | 只读；本人业务 |
 
-一年级奖学金将路径中 `jxj` 换为 `ynjjxj`、`sm-jxj` 换为 `sm-ynjjxj`，其余同构（hjxn/drop、pdtj/drop、view/work 均实测）。
+一年级奖学金将路径中 `jxj` 换为 `ynjjxj`、`sm-jxj` 换为 `sm-ynjjxj`，其余同构（hjxn/drop、pdtj/drop、view/work 均同构）。
 
 ### 助学金（/zxj）
 
@@ -60,14 +60,14 @@
 
 | 用户事项 | 方法 | 路径 | 请求参数（含义·必填性） | 操作性质 |
 |---|---|---|---|---|
-| 查询岗位招聘分页 | GET | `/qgzx/api/sm-qgzx/gwsq` | `pageNum=页码（必填）&pageSize=每页数量（必填）&qgzxnd=年度（实测页面携带，如 2026）` | 只读；含岗位名、类型、校区、招聘窗口、state |
+| 查询岗位招聘分页 | GET | `/qgzx/api/sm-qgzx/gwsq` | `pageNum=页码（必填）&pageSize=每页数量（必填）&qgzxnd=年度（页面携带，如 2026）` | 只读；含岗位名、类型、校区、招聘窗口、state |
 | 查询岗位详情 | GET | `/qgzx/api/sm-qgzx/qgzxgw/get` | `qgzxgwId=岗位ID（必填，取自列表或待办 pcUrl）` | 只读；含职责、要求、薪酬、联系人 |
 | 查询校区选项 | GET | `/qgzx/api/sm-qgzx/gwsq/xylist/get` | 无参数 | 只读 |
 | 查询岗位类型选项 | GET | `/qgzx/api/sm-qgzx/gwsq/gwlxlist/get` | 无参数 | 只读 |
 | 查询年度选项 | GET | `/qgzx/api/sm-qgzx/gwsq/ndlist/get` | 无参数 | 只读 |
 | 查询本人学生简历 | GET | `/qgzx/api/sm-qgzx/xsjl/get` | 无参数 | 只读；含个人资料，最小化使用 |
 
-注意：`/qgzx/api/sm-qgzx/gwsq/page/get` 与 `xsgw/page/get` 学生账号实测 401，属管理端路由，不得使用。
+注意：`/qgzx/api/sm-qgzx/gwsq/page/get` 与 `xsgw/page/get` 属管理端路由，不得使用。
 
 ### 宿舍管理（/ssgl）
 
@@ -98,7 +98,7 @@
 
 | 用户事项 | 方法 | 路径 | 请求参数（含义·必填性） | 操作性质 |
 |---|---|---|---|---|
-| 查询本人缓交办理列表 | GET | `/lstd/api/sm-lstd/student/view/work` | 无参数 | 只读；实测当前账号 data=[] |
+| 查询本人缓交办理列表 | GET | `/lstd/api/sm-lstd/student/view/work` | 无参数 | 只读；无记录时返回空数组 |
 
 ### 临时困难补助（freshman.sysu.edu.cn/knbz）
 
@@ -112,9 +112,9 @@
 
 | 用户事项 | 方法 | 路径 | 请求参数（含义·必填性） | 操作性质 |
 |---|---|---|---|---|
-| 查询本人成绩/学时列表 | GET | `/xshdgl/api/sm-xshdgl/grade-stu/list` | 参数未确认（实测无参可调，当前账号 data=[]） | 只读 |
-| 查询本人活动报名状态列表 | GET | `/xshdgl/api/sm-xshdgl/stu/list/status` | 参数未确认（实测无参可调，data=[]） | 只读 |
-| 查询本人活动列表 | GET | `/xshdgl/api/sm-xshdgl/stu/list` | 参数未确认（实测无参可调，data=[]） | 只读 |
+| 查询本人成绩/学时列表 | GET | `/xshdgl/api/sm-xshdgl/grade-stu/list` | 参数未确认（无参可调） | 只读 |
+| 查询本人活动报名状态列表 | GET | `/xshdgl/api/sm-xshdgl/stu/list/status` | 参数未确认（无参可调） | 只读 |
+| 查询本人活动列表 | GET | `/xshdgl/api/sm-xshdgl/stu/list` | 参数未确认（无参可调） | 只读 |
 
 ### 假期学生管理（/jjrlfx，长假离校返校）
 
@@ -131,7 +131,7 @@
 | 查询学年选项 | GET | `/fdytxthyy/api/sm-fdytxthyy/watch-duty/school-year/option` | 无参数 | 只读 |
 | 查询谈话模块选项 | GET | `/fdytxthyy/api/sm-fdytxthyy/student/communicate-module/option` | 无参数 | 只读 |
 | 查询月份选项 | GET | `/fdytxthyy/api/sm-fdytxthyy/watch-duty/month/option` | `campus=校区码（必填）&date=月份（必填，YYYY-MM）&schoolYear=学年（必填）` | 只读 |
-| 查询值班排班卡片 | GET | `/fdytxthyy/api/sm-fdytxthyy/student/shift-card` | `campus=校区码（必填）&date=月份（必填）&schoolYear=学年（必填）&month=月份（必填，实测与 date 同值）` | 只读 |
+| 查询值班排班卡片 | GET | `/fdytxthyy/api/sm-fdytxthyy/student/shift-card` | `campus=校区码（必填）&date=月份（必填）&schoolYear=学年（必填）&month=月份（必填，与 date 同值）` | 只读 |
 
 ### 学生基本信息（/xsxx）
 
@@ -160,4 +160,4 @@
 
 ## 限制
 
-学工接口来源包含学生、教师、管理员及其他服务角色，不能从路径或 HTTP 方法推断学生权限；实测已发现同名相似路径存在管理端 401 的情况（如 audit-page、qgzx 的 page/get）。各服务子系统的写操作（提交申请、修改信息等）未验证角色与参数，不列为学生可用操作。第二课堂列表类接口的筛选参数、xsxx 码表 sign 含义、未拓到的详情页接口均未确认，不得编造。
+学工接口来源包含学生、教师、管理员及其他服务角色，不能从路径或 HTTP 方法推断学生权限；已发现同名相似路径存在管理端 401 的情况（如 audit-page、qgzx 的 page/get）。各服务子系统的写操作（提交申请、修改信息等）未验证角色与参数，不列为学生可用操作。第二课堂列表类接口的筛选参数、xsxx 码表 sign 含义、未拓到的详情页接口均未确认，不得编造。

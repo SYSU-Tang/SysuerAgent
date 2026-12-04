@@ -42,20 +42,20 @@
 
 | 用户事项 | 方法 | 路径 | 请求参数（含义·必填性） | 操作性质 |
 |---|---|---|---|---|
-| 查询可申请文件类型列表 | POST | `/api/engine-dzpz/ElectronicFile/getFilePrintType` | `{"userId":"学号（必填，来自 getCASLoginData 或 JWT 载荷 iss）"}`（实测返回全部文件类型，每项含 `vcPrintTypeId`、`printType`（类型名）、`fileProerty`（文件属性）、`vcReportName`（报表名）、`vcentity`、`certSort`、`isMs`、`printer` 等） | 只读（申请链路第 1 步） |
-| 申请预检（计费与产品信息） | POST | `/api/engine-dzpz/ElectronicFile/getPayProductInfoEx` | `{"userId":"学号（必填）","products":[<文件类型项>]}`（products 元素来自 getFilePrintType 响应项，补 `checkout:false`、`productName`（=printType）、`vcid`（=vcPrintTypeId）、`productNum`（份数）；实测返回 `free`（是否免费）、`payCountPrice`（总价）、products（含 `vcid`、`productName`、`productNum`、`msg`、`status`）） | 只读（申请链路第 2 步，不产生订单） |
-| 查询文件预览图与文件标识 | POST | `/api/engine-dzpz/ElectronicFile/getPrintFilePictures` | `{"userId":"学号（必填）","list":[{"fileProperty":"文件类型标识（必填）","userId":"学号（必填）"}]}`（实测返回 `pdfFile`、`pdfSerialId`、`fileUrl`、`smallImageList`；`pdfSerialId` 与 `fileUrl` 是后续 `webDownloadDoc` 必需的入参） | 只读（申请链路第 3 步） |
+| 查询可申请文件类型列表 | POST | `/api/engine-dzpz/ElectronicFile/getFilePrintType` | `{"userId":"学号（必填，来自 getCASLoginData 或 JWT 载荷 iss）"}`（返回全部文件类型，每项含 `vcPrintTypeId`、`printType`（类型名）、`fileProerty`（文件属性）、`vcReportName`（报表名）、`vcentity`、`certSort`、`isMs`、`printer` 等） | 只读（申请链路第 1 步） |
+| 申请预检（计费与产品信息） | POST | `/api/engine-dzpz/ElectronicFile/getPayProductInfoEx` | `{"userId":"学号（必填）","products":[<文件类型项>]}`（products 元素来自 getFilePrintType 响应项，补 `checkout:false`、`productName`（=printType）、`vcid`（=vcPrintTypeId）、`productNum`（份数）；返回 `free`（是否免费）、`payCountPrice`（总价）、products（含 `vcid`、`productName`、`productNum`、`msg`、`status`）） | 只读（申请链路第 2 步，不产生订单） |
+| 查询文件预览图与文件标识 | POST | `/api/engine-dzpz/ElectronicFile/getPrintFilePictures` | `{"userId":"学号（必填）","list":[{"fileProperty":"文件类型标识（必填）","userId":"学号（必填）"}]}`（返回 `pdfFile`、`pdfSerialId`、`fileUrl`、`smallImageList`；`pdfSerialId` 与 `fileUrl` 是后续 `webDownloadDoc` 必需的入参） | 只读（申请链路第 3 步） |
 
 **记录与个人信息**
 
 | 用户事项 | 方法 | 路径 | 请求参数（含义·必填性） | 操作性质 |
 |---|---|---|---|---|
-| 查询订单列表（申请记录） | POST | `/api/engine-dzpz/ElectronicFile/userOrderList` | `{"size":20,"page":1}`（size=每页数量（必填），page=页码（必填，从 1 起）；实测返回本人订单，含 `orderId`、`createTime`、`payWay`、`tradeStatus` 等） | 只读 |
-| 查询订单详情 | POST | `/api/engine-dzpz/ElectronicFile/userOrderDetails` | `{"orderId":"订单标识（必填，来自 userOrderList 响应）"}`（实测返回订单完整信息：`orderId`、`productName`、`createTime`、`sendStatus`、`sendNum`、`downloadType`、`blockId`、`fileStatus`、`effectiveTime` 等） | 只读 |
-| 查询推免生记录 | POST | `/api/engine-middleware/candidateOrder/listByStudent` | `{"page":1,"size":10}`（实测返回「没有数据」，接口本身可用） | 只读 |
-| 查询学历学位申请记录 | POST | `/api/engine-middleware/certificatePrintApply/getListByStudent` | `{"userId":"学号（必填）"}`（实测返回「没有数据」，接口本身可用） | 只读 |
-| 查询学历学位申请日志 | POST | `/api/engine-middleware/certificatePrintApply/getLogsListByStudent` | `{}`（实测返回「没有数据」，接口本身可用） | 只读 |
-| 查询用户 CAS 登录数据 | POST | `/api/User/getCASLoginData` | `{}`（实测返回本人信息：`userId`、`name`、`schoolCode`、`roleId`、`identityType`、`printer`、`profession` 等，以及 `token`） | 只读；含个人资料，仅必要时最小化使用 |
+| 查询订单列表（申请记录） | POST | `/api/engine-dzpz/ElectronicFile/userOrderList` | `{"size":20,"page":1}`（size=每页数量（必填），page=页码（必填，从 1 起）；返回本人订单，含 `orderId`、`createTime`、`payWay`、`tradeStatus` 等） | 只读 |
+| 查询订单详情 | POST | `/api/engine-dzpz/ElectronicFile/userOrderDetails` | `{"orderId":"订单标识（必填，来自 userOrderList 响应）"}`（返回订单完整信息：`orderId`、`productName`、`createTime`、`sendStatus`、`sendNum`、`downloadType`、`blockId`、`fileStatus`、`effectiveTime` 等） | 只读 |
+| 查询推免生记录 | POST | `/api/engine-middleware/candidateOrder/listByStudent` | `{"page":1,"size":10}`（无记录时返回「没有数据」） | 只读 |
+| 查询学历学位申请记录 | POST | `/api/engine-middleware/certificatePrintApply/getListByStudent` | `{"userId":"学号（必填）"}`（无记录时返回「没有数据」） | 只读 |
+| 查询学历学位申请日志 | POST | `/api/engine-middleware/certificatePrintApply/getLogsListByStudent` | `{}`（无记录时返回「没有数据」） | 只读 |
+| 查询用户 CAS 登录数据 | POST | `/api/User/getCASLoginData` | `{}`（返回本人信息：`userId`、`name`、`schoolCode`、`roleId`、`identityType`、`printer`、`profession` 等，以及 `token`） | 只读；含个人资料，仅必要时最小化使用 |
 
 ## 操作接口（文件下载）
 
@@ -63,7 +63,7 @@
 
 | 用户事项 | 方法 | 路径 | 请求参数（含义·必填性） | 操作性质 |
 |---|---|---|---|---|
-| 下载已申请的电子文件（本地） | POST | `/api/engine-dzpz/Pay/webDownloadDoc` | `{"userId":"学号（必填）","fileName":"文件名（必填，如 排名证明_）","products":[{"vcid":"文件类型标识（必填）","productName":"产品名（必填）","productNum":"份数（必填）","msg":"产品编码（必填，来自 getPayProductInfoEx 响应）","status":"状态码（必填，来自 getPayProductInfoEx 响应，实测为 0）","pdfSerialId":"文件序列号（必填，来自 getPrintFilePictures 响应）","fileUrl":"文件哈希（必填，来自 getPrintFilePictures 响应）"}]}`（实测返回 ZIP 二进制流（PK 头），即下载的电子文件包） | 写入（下载文件；需先经预检与预览步骤，且免费或已支付） |
+| 下载已申请的电子文件（本地） | POST | `/api/engine-dzpz/Pay/webDownloadDoc` | `{"userId":"学号（必填）","fileName":"文件名（必填，如 排名证明_）","products":[{"vcid":"文件类型标识（必填）","productName":"产品名（必填）","productNum":"份数（必填）","msg":"产品编码（必填，来自 getPayProductInfoEx 响应）","status":"状态码（必填，来自 getPayProductInfoEx 响应，为 0）","pdfSerialId":"文件序列号（必填，来自 getPrintFilePictures 响应）","fileUrl":"文件哈希（必填，来自 getPrintFilePictures 响应）"}]}`（返回 ZIP 二进制流，即下载的电子文件包） | 写入（下载文件；需先经预检与预览步骤，且免费或已支付） |
 
 ## 结果解释
 

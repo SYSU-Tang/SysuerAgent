@@ -8,18 +8,18 @@
 
 | 要素 | 必需性 | 说明 |
 |---|---|---|
-| 会话 Cookie | 必需 | 服务端会话鉴权依据，经 `/casLogin`（CAS）登录后取得；实测携带登录后全部 Cookie 请求返回 200，评教域 Cookie 为 `INCO`、`JSESSIONID`、`SESSION`，另含 CAS 域 Cookie（`TGC` 等）；单独缺失是否可用未验证 |
+| 会话 Cookie | 必需 | 服务端会话鉴权依据，经 `/casLogin`（CAS）登录后取得；携带登录后全部 Cookie 请求返回 200，评教域 Cookie 为 `INCO`、`JSESSIONID`、`SESSION`，另含 CAS 域 Cookie（`TGC` 等）；单独缺失是否可用未验证 |
 | 头 `Content-Type: application/json` | 仅 POST JSON 需要 | 保存与提交接口使用 JSON 请求体 |
 
 最简请求：`https://pjxt.sysu.edu.cn/<路径>` + 登录会话 Cookie（无需 Referer，浏览器 UA）；校外走 WebVPN 主机 `https://pjxt-443.webvpn.sysu.edu.cn`。客户端将 HTTP 403 判定为需校园网或 WebVPN 模式。
 
 ## 查询接口
 
-本表路径与参数取自客户端实现的实际请求拼装。第 1 行已实测；其余行未经服务端独立实测。第 4 列为查询串参数，括号内标注含义与来源；「来自任务对象」「来自课程对象」指取自上一级接口响应的对应字段，未确认状态照实保留。
+本表路径与参数取自客户端实现的实际请求拼装。第 1 行已确认；其余行未经服务端独立确认。第 4 列为查询串参数，括号内标注含义与来源；「来自任务对象」「来自课程对象」指取自上一级接口响应的对应字段，未确认状态照实保留。
 
 | 用户事项 | 方法 | 路径 | 请求参数（含义·必填性） | 操作性质 |
 |---|---|---|---|---|
-| 查询评价任务列表 | GET | `/personnelEvaluation/listObtainPersonnelEvaluationTasks` | `pageNum=页码（客户端每次拼入，从 1 开始）&pageSize=每页条数（客户端每次拼入，固定值）`（实测返回 200；`result` 为分页对象，含 `total` 总数与 `list` 任务数组；客户端取用任务字段 `rwid` 任务标识、`firstwjid` 首个问卷标识、`pjrdm` 评价人代码） | 只读 |
+| 查询评价任务列表 | GET | `/personnelEvaluation/listObtainPersonnelEvaluationTasks` | `pageNum=页码（客户端每次拼入，从 1 开始）&pageSize=每页条数（客户端每次拼入，固定值）`（返回 200；`result` 为分页对象，含 `total` 总数与 `list` 任务数组；客户端取用任务字段 `rwid` 任务标识、`firstwjid` 首个问卷标识、`pjrdm` 评价人代码） | 只读 |
 | 查询任务下被评课程 | GET | `/personnelEvaluation/listEcaluationRalationshipEnriry` | `pjrdm=评价人代码（来自任务对象）&wjid=问卷标识（来自任务对象 firstwjid）&rwid=任务标识（来自任务对象）&pageNum=页码（客户端每次拼入，从 1 开始）&pageSize=每页条数（客户端每次拼入，固定值）`（返回 `result.total` 总数与 `result.list` 课程数组；客户端取用课程字段 `wjid` 问卷标识、`sxz` 属性值、`bpdm` 被评代码、`kcdm` 课程代码、`rwh` 任务号、`lsjgzt` 流程状态、`bpmc` 被评名称） | 只读 |
 | 查询问卷题目与已有作答 | GET | `/evaluationPattern/getQuestionnaireTopic` | `rwid=任务标识（来自任务对象）&wjid=问卷标识（来自课程对象）&sxz=属性值（来自课程对象）&pjrdm=评价人代码（来自任务对象）&bpdm=被评代码（来自课程对象）&kcdm=课程代码（来自课程对象）&rwh=任务号（来自课程对象；拼入时除字母数字外均按 UTF-8 百分号编码）&pjzt=评价状态（由课程对象 lsjgzt 映射：lsjgzt 为 2 时取 1，否则取空串）&bpmc=被评名称（来自课程对象）`（返回 `result.assessedObjList` 数组，每项含 `bpdxList` 被评对象数组；被评对象字段 `bprmc` 被评人名称、`wjid` 问卷标识、`wjssrwid` 问卷所属任务标识、`dtjgList` 题目结构数组；题目字段 `tmid` 题目标识、`tmlx` 题目类型、`tgmc` 题目名称、`tmxxlist` 候选项数组、`tmxxda` 已有作答数组） | 只读 |
 

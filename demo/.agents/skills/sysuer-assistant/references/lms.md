@@ -34,7 +34,7 @@
 | 用户事项 | 方法 | 路径 | 请求参数（含义·必填性） | 操作性质 |
 |---|---|---|---|---|
 | 查询最近访问课程 | POST | `service.php` · `theme_lambda_get_recent_courses` | `{"userid":"用户ID（必填，当前登录用户ID）","limit":"返回条数（必填，整数，示例 10）"}` | 只读 |
-| 查询按时间分类的已修课程 | POST | `service.php` · `theme_lambda_get_enrolled_courses_by_timeline_classification` | `{"offset":"偏移量（必填，整数）","limit":"返回条数（必填，0 为不限）","classification":"时间分类（必填，inprogress 进行中/past 已结束/future 未开始/favourites 收藏/hidden 已归档，均实测）","sort":"排序字段（必填，实测 fullname 按全名、ul.timeaccess desc 按最近访问降序）","customfieldname":"自定义字段名（可选，空为不限）","customfieldvalue":"自定义字段值（可选，空为不限）"}` | 只读 |
+| 查询按时间分类的已修课程 | POST | `service.php` · `theme_lambda_get_enrolled_courses_by_timeline_classification` | `{"offset":"偏移量（必填，整数）","limit":"返回条数（必填，0 为不限）","classification":"时间分类（必填，inprogress 进行中/past 已结束/future 未开始/favourites 收藏/hidden 已归档）","sort":"排序字段（必填，fullname 按全名、ul.timeaccess desc 按最近访问降序）","customfieldname":"自定义字段名（可选，空为不限）","customfieldvalue":"自定义字段值（可选，空为不限）"}` | 只读 |
 | 查询课程格式状态 | POST | `service.php` · `core_courseformat_get_state` | `{"courseid":"课程ID（必填，来自课程列表或课程页）"}` | 只读 |
 
 > 课程内容（章节、活动、资源）的 JSON 接口 `core_course_get_contents` 在本部署被禁用（servicenotavailable）；课程格式状态经 `core_courseformat_get_state` 获取，活动/资源详情为服务端渲染页面，见「服务端渲染内容页面」。
@@ -45,7 +45,7 @@
 |---|---|---|---|---|
 | 查询会话数量统计 | POST | `service.php` · `core_message_get_conversation_counts` | `{"userid":"用户ID（必填，当前登录用户ID）"}` | 只读 |
 | 查询未读会话数量 | POST | `service.php` · `core_message_get_unread_conversation_counts` | `{"userid":"用户ID（必填）"}` | 只读 |
-| 查询会话列表 | POST | `service.php` · `core_message_get_conversations` | `{"userid":"用户ID（必填）","type":"会话类型（可选，null 为全部；1 个人/2 小组已实测，其它取值未确认）","limitnum":"返回条数（必填，示例 51）","limitfrom":"偏移量（必填，整数）","favourites":"是否仅收藏（必填，布尔）","mergeself":"是否合并与自己的会话（必填，布尔）"}` | 只读 |
+| 查询会话列表 | POST | `service.php` · `core_message_get_conversations` | `{"userid":"用户ID（必填）","type":"会话类型（可选，null 为全部；1 个人/2 小组已确认，其它取值未确认）","limitnum":"返回条数（必填，示例 51）","limitfrom":"偏移量（必填，整数）","favourites":"是否仅收藏（必填，布尔）","mergeself":"是否合并与自己的会话（必填，布尔）"}` | 只读 |
 | 查询会话消息 | POST | `service.php` · `core_message_get_conversation_messages` | `{"currentuserid":"当前登录用户ID（必填，整数）","convid":"会话ID（必填，整数，来自会话列表）","newest":"是否从最新消息起取（必填，布尔）","limitnum":"返回条数（必填，整数，示例 101）","limitfrom":"偏移量（必填，整数）"}` | 只读 |
 | 查询联系人列表 | POST | `service.php` · `core_message_get_user_contacts` | `{"userid":"用户ID（必填，当前登录用户ID）","limitnum":"返回条数（必填，整数，示例 101）","limitfrom":"偏移量（必填，整数）"}` | 只读 |
 | 查询联系人申请 | POST | `service.php` · `core_message_get_contact_requests` | `{"userid":"用户ID（必填，当前登录用户ID）"}` | 只读 |
@@ -72,9 +72,9 @@
 |---|---|---|---|---|
 | 获取语言字符串 | GET | `service-nologin.php` · `core_get_string` | 查询串 `info=core_get_string&args=[{"index":0,"methodname":"core_get_string","args":{"stringid":"字符串标识（必填，如 changesmadereallygoaway）","component":"组件名（必填，如 moodle/core）","stringparams":"字符串占位参数（可选，数组）","lang":"语言代码（必填，zh_cn）"}}]`（可以多个 index 批量取多个字符串） | 只读辅助查询 |
 | 加载模板及其依赖 | GET | `service-nologin.php` · `core_output_load_template_with_dependencies` | 查询串 `args=[{"index":0,"methodname":"core_output_load_template_with_dependencies","args":{"component":"组件名（必填，如 block_recentlyaccesseditems）","template":"模板名（必填，如 main）","contextid":"上下文ID（必填，整数，-1 为系统）","lang":"语言代码（必填）"}}]` | 只读辅助查询 |
-| 加载页面片段 | POST | `service.php` · `core_get_fragment` | `{"component":"组件名（必填，实测 calendar）","callback":"片段回调名（必填，实测 event_form 新事件表单）","contextid":"上下文ID（必填，整数，站点级实测 2）","args":"片段参数数组（必填，[{name,value}]，实测传 courseid）"}` | 只读辅助查询 |
+| 加载页面片段 | POST | `service.php` · `core_get_fragment` | `{"component":"组件名（必填，calendar）","callback":"片段回调名（必填，event_form 新事件表单）","contextid":"上下文ID（必填，整数，站点级 2）","args":"片段参数数组（必填，[{name,value}]，页面传 courseid）"}` | 只读辅助查询 |
 
-> `core_get_fragment` 返回 `html/javascript`，实测仅确认 calendar/event_form 组合（日历「新事件」弹窗表单），其它组件与回调未确认。
+> `core_get_fragment` 返回 `html/javascript`，仅确认 calendar/event_form 组合（日历「新事件」弹窗表单），其它组件与回调未确认。
 
 ### 六、日历与日程
 
@@ -146,8 +146,8 @@
 
 | 用户事项 | 方法 | 路径 | 请求参数（含义·必填性） | 验证状态 |
 |---|---|---|---|---|
-| 更新课程概览视图偏好 | POST | `service.php` · `core_user_update_user_preferences` | `{"preferences":[{"type":"偏好名（必填，实测 block_myoverview_user_grouping_preference 分组、block_myoverview_user_sort_preference 排序）","value":"偏好值（必填，分组取 inprogress/future/past/favourites/hidden，排序取 fullname 或 ul.timeaccess desc）"}]}` | 已实测（切换分组/排序自动触发，成功） |
-| 标记会话全部消息已读 | POST | `service.php` · `core_message_mark_all_conversation_messages_as_read` | `{"userid":"当前登录用户ID（必填，整数）","conversationid":"会话ID（必填，整数）"}` | 已实测（打开会话自动触发，成功） |
+| 更新课程概览视图偏好 | POST | `service.php` · `core_user_update_user_preferences` | `{"preferences":[{"type":"偏好名（必填，block_myoverview_user_grouping_preference 分组、block_myoverview_user_sort_preference 排序）","value":"偏好值（必填，分组取 inprogress/future/past/favourites/hidden，排序取 fullname 或 ul.timeaccess desc）"}]}` | 已验证（切换分组/排序自动触发） |
+| 标记会话全部消息已读 | POST | `service.php` · `core_message_mark_all_conversation_messages_as_read` | `{"userid":"当前登录用户ID（必填，整数）","conversationid":"会话ID（必填，整数）"}` | 已验证（打开会话自动触发） |
 
 ### 数据统计系统写操作
 
@@ -176,7 +176,7 @@
 
 ## 未确认查询接口（仅发现路径）
 
-以下接口在前端 bundle 中发现，但本次浏览未触发实际请求，参数待确认；按命名推断属课程异常预警与访问搜索，可能以 `course_id` 为主键。
+以下接口在前端 bundle 中发现，尚未触发实际请求，参数待确认；按命名推断属课程异常预警与访问搜索，可能以 `course_id` 为主键。
 
 | 用户事项 | 方法 | 路径 | 请求参数（含义·必填性） | 操作性质 |
 |---|---|---|---|---|

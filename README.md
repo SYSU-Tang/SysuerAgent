@@ -14,6 +14,8 @@
 
 ```
 .
+├── install.ps1                     ← Windows 安装脚本（PowerShell 5.1+）
+├── install.sh                      ← macOS / Linux / WSL 安装脚本（POSIX sh）
 ├── skill/                          ← Skill 源（面向 Agent 的业务知识）
 │   ├── SKILL.md                    ← 入口：工作流程、业务参考表、会话与认证
 │   └── references/                 ← 13 份业务参考，每份对应一个校园系统
@@ -32,6 +34,42 @@
 ```
 
 `skill/` 是维护源，`demo/` 内的 Skill 与包是其副本；改动源之后需要同步到 demo。
+
+## 安装到 Agent
+
+仓库提供两个等价的安装脚本，按平台选一个，都在仓库根目录执行：
+
+| 平台 | 脚本 | 命令 |
+| --- | --- | --- |
+| Windows | `install.ps1` | `powershell -ExecutionPolicy Bypass -File install.ps1` |
+| macOS / Linux / WSL | `install.sh` | `sh install.sh` |
+
+默认装到当前项目的 `.agents/skills/sysuer-assistant`，加 `-Global` / `--global` 则装到用户主目录下的同名目录，所有项目可用。
+
+```powershell
+powershell -ExecutionPolicy Bypass -File install.ps1 -Global
+```
+
+```sh
+sh install.sh --global
+```
+
+脚本依次做四件事：把 `SKILL.md`、业务参考、模块使用指南与 Python 包复制到目标目录；安装 `requirements.txt` 中的依赖（当前 Python 环境不允许写入时自动改建虚拟环境）；用 `--help` 与 `account list` 自检模块能否启动、凭据库后端是否可用；打印设置账号与登录的命令。
+
+| PowerShell | sh | 作用 |
+| --- | --- | --- |
+| `-Target <目录>` | `--target <目录>` | 指定安装目录，默认为当前项目下的 skills 目录 |
+| `-Global` | `--global` | 安装到用户主目录下的 skills 目录 |
+| `-Python <命令>` | `--python <命令>` | 指定 Python 解释器，需 3.11+，默认自动选择 |
+| `-NoDeps` | `--no-deps` | 跳过依赖安装 |
+| `-NoCheck` | `--no-check` | 跳过安装后的自检 |
+| `-WithPrompt <文件>` | `--with-prompt <文件>` | 同时把 `agents/AGENTS.md` 复制为指定的系统提示词文件 |
+| `-Force` | `--force` | 目标目录已有其他内容时强制覆盖 |
+
+重复执行会更新已安装的 Skill，虚拟环境与已保存的账号不受影响。
+
+Windows 版在选择解释器时额外排除了 free-threaded 构建（如 `python3.14t`）：该构建下导入本模块会直接崩溃，脚本会跳过它并在只能找到这类构建时报错说明原因。
+
 
 ## 快速开始
 

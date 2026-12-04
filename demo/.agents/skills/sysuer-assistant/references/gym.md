@@ -80,7 +80,7 @@ BookingId = md5_hex("SYSU888BOOKING-" + Identity + str(epoch_seconds))
 
 - `Identity`：上一步刚生成的 UUID 串（含连字符）。
 - `epoch_seconds`：`floor(当前时间 / 1000)`，即客户端秒级时间戳。
-- `hashStr`：**可留空**。页面自身的 `hashStr` 状态初值即 `null`，提交时按 `this.hashStr || ''` 传空串，因此第三段为空，单号以 `.` 结尾。留空不影响预约，实测可正常创建成功。
+- `hashStr`：**可留空**。页面自身的 `hashStr` 状态初值即 `null`，提交时按 `this.hashStr || ''` 传空串，因此第三段为空，单号以 `.` 结尾。留空不影响预约，可正常创建成功。
 - 盐 `SYSU888BOOKING-` 是固定常量。
 
 参考实现：

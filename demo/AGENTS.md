@@ -219,7 +219,7 @@ ecert
 执行校园系统查询前，遵循以下流程：
 
 1. 确认目标系统。
-2. 检查是否存在有效会话。
+2. 检查是否存在账户和有效会话。
 3. 优先复用已有会话。
 4. 只有在会话不存在或失效时才重新登录。
 5. 根据目标系统要求获取必要 Token。
@@ -324,11 +324,8 @@ ecert
 
 - 选课。
 - 退选。
-- 体育选课提交。
+- 体育志愿排序。
 - 课程收藏。
-- 辅修申请。
-
-上述操作不得视为可执行能力。
 
 ## 4.2 校园门户（portal）
 
@@ -409,7 +406,6 @@ ecert
 
 限制：
 
-- 创建预约尚未验证。
 - 邀请参与者操作尚未验证。
 
 查询到可预约时段，不代表已经成功预约。
@@ -420,20 +416,8 @@ ecert
 
 已记录的查询能力：
 
-- 应用分类及应用列表。
-- 权限入口。
-- 当前用户应用。
-- 通知公告与新闻。
-- 操作指南。
-- 常见问题。
 - 查分筛选。
 - 本人考试成绩。
-
-限制：
-
-- 未记录可执行的提交或修改操作。
-- 考试类型枚举尚未确认。
-- 搜索匹配字段尚未完全确认。
 
 ## 4.6 逸讯资讯（news）
 
@@ -444,7 +428,7 @@ ecert
 - 门户与 OA 栏目目录。
 - 栏目内容分页。
 - 首页摘要。
-- 全站搜索。
+- 全站搜索（包括公众号、学术会议）。
 - 搜索建议。
 - 热门搜索词。
 - AI 问答，包括阻塞式与流式接口。
@@ -520,15 +504,13 @@ ecert
 - 体测概览。
 - 指定学年体测成绩。
 - 游泳达标状态。
-- 免测页面。
-- 课外积分列表。
-- 指定学年、学期的课外积分详情。
+- 体育积分列表。
+- 指定学年、学期的体育积分详情。
 
 限制：
 
 - 免测申请提交尚未验证。
 - 附件上传、删除和下载操作尚未验证。
-- 页面存在不代表申请已经提交。
 
 ## 4.10 学工系统（xgxt）
 
@@ -632,12 +614,21 @@ python -m sysuer_assistant api jwxt "/jwxt/base-info/acadyearterm/showNewAcadlis
 '{"pageNo":1,"pageSize":10}' | python -m sysuer_assistant api `
   jwxt "/jwxt/schedule/agg/schoolOpeningCoursesSchedule/querySchoolOpeningCourses" `
   --method POST --read-only --json -
+
+# 传完整校园地址时 target 可省略，按地址主机推断
+python -m sysuer_assistant api "https://jwxt.sysu.edu.cn/jwxt/base-info/acadyearterm/showNewAcadlist"
 ```
 
 - POST/PUT/PATCH/DELETE 必须显式声明性质：只读查询加 `--read-only`，写操作加
   `--confirm`；两者均未给出时命令会拒绝执行。
+- 相对路径必须给出 `target`；传完整校园地址时 `target` 可省略，按地址主机推断
+  （校外 `*-443.webvpn` 主机同时推断为校外会话），无法识别时报 `UNKNOWN_TARGET`。
 - `--header` 不得指定 `Cookie`、`Authorization`、`X-Authorization`、`token`、
   `User-Agent`，这些由会话层生成。
+- `path` 写完整校园地址时，`Referer` 与鉴权头位置按地址主机选择；令牌仍取自
+  当前目标的会话，结果中的 `placement` 标明实际采用的子系统。
+- 请求体不限于 JSON 与表单：`--data` 配合 `--content-type` 发送 XML、纯文本等
+  任意类型，内容按 UTF-8 原样发送。
 - `--dry-run` 只回显将要发送的地址与请求头结构，不登录、不发请求。
 
 仅在需要把原始 Cookie 交给其它工具时，才用 `curl.exe` 手工请求。

@@ -102,9 +102,16 @@ python -m sysuer_assistant api jwxt "/jwxt/base-info/acadyearterm/showNewAcadlis
 '{"pageNo":1,"pageSize":10}' | python -m sysuer_assistant api `
   jwxt "/jwxt/schedule/agg/schoolOpeningCoursesSchedule/querySchoolOpeningCourses" `
   --method POST --read-only --json -
+
+# 传完整校园地址时 target 可省略，按地址主机推断
+python -m sysuer_assistant api "https://jwxt.sysu.edu.cn/jwxt/base-info/acadyearterm/showNewAcadlist"
 ```
 
 常用选项：
+
+| 选项 | 作用 |
+| --- | --- |
+| `target` | 目标子系统；传完整地址时可省略，从地址主机推断 |
 
 | 选项 | 作用 |
 | --- | --- |
@@ -112,6 +119,8 @@ python -m sysuer_assistant api jwxt "/jwxt/base-info/acadyearterm/showNewAcadlis
 | `--query K=V` | 查询参数，可重复 |
 | `--json -` / `--json-file` | JSON 请求体（`-` 表示 stdin） |
 | `--form` / `--form-file` | form-urlencoded 请求体 |
+| `--data` / `--data-file` | 原样发送的请求体（`-` 表示 stdin），不解析 |
+| `--content-type` | 请求体类型，如 `application/xml`；缺省由请求体来源决定 |
 | `--header "名称: 值"` | 额外请求头，可重复 |
 | `--read-only` | 声明本次 POST 是只读查询 |
 | `--confirm` | 声明已取得用户确认的写操作 |
@@ -125,8 +134,17 @@ python -m sysuer_assistant api jwxt "/jwxt/base-info/acadyearterm/showNewAcadlis
   POST/PUT/PATCH/DELETE 必须显式加 `--read-only` 或 `--write`，两者互斥。
 - `--header` 不能指定 `Cookie`、`Authorization`、`X-Authorization`、`token`、
   `User-Agent`：这些由会话层按目标生成，手工覆盖会与自动鉴权冲突。
-- 只允许 `https://*.sysu.edu.cn`；路径既可写相对路径（按目标基址补全），
-  也可写完整校园地址。
+- 只允许 `https://*.sysu.edu.cn`；`path` 既可写相对路径（按目标基址补全，
+  此种写法必须给出 `target`），也可写完整校园地址。
+- 传完整地址时 `target` 可省略，按地址主机推断（含校外 `*-443.webvpn` 主机，
+  同时推断为校外会话）；无法识别的主机报 `UNKNOWN_TARGET`，需显式指定。
+- `target` 与完整地址同时给出且主机不一致时，会话用 `target`，请求头用地址主机；
+  结果里的 `placement` 字段标明实际采用了哪个子系统的配置。
+- 写完整地址时，`Referer` 与鉴权头位置按**地址主机**选择：地址落在别的子系统
+  （如 `news` 的 `iportal`）就用该子系统的配置；令牌仍只取自当前目标的会话，
+  不跨子系统发送。结果里的 `placement` 字段标明实际采用了哪个子系统的配置。
+- 请求体类型不受限于 JSON 与表单：`--data` 配合 `--content-type` 可发送 XML、
+  纯文本等任意类型，内容按 UTF-8 原样发送，不做编码猜测。
 - 各目标的鉴权放置与路径基址取自 `references/<目标>.md` 的「请求头与 Cookie」
   一节；参考文档变更时 `AUTH_PLACEMENTS` 需同步。
 - 输出为 JSON，凭据值一律以 `***` 回显；超长响应截断并标注 `truncated`。

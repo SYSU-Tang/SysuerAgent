@@ -113,7 +113,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
 
     api = sub.add_parser("api", help="按已建立的会话请求校园接口")
-    api.add_argument("target", choices=list(TARGET_NAMES))
+    api.add_argument("target", nargs="?", default=None, help="目标子系统；传完整地址时可省略，从地址主机推断")
     api.add_argument("path", help="接口路径（可含查询串），或完整的校园 HTTPS 地址")
     api.add_argument(
         "--method",
@@ -141,6 +141,19 @@ def build_parser() -> argparse.ArgumentParser:
     api.add_argument("--json-file", default=None, metavar="FILE", help="从文件读 JSON 请求体")
     api.add_argument("--form", default=None, metavar="TEXT", help="form-urlencoded 请求体")
     api.add_argument("--form-file", default=None, metavar="FILE", help="从文件读表单请求体")
+    api.add_argument(
+        "--data",
+        default=None,
+        metavar="TEXT",
+        help="原样发送的请求体（不解析）；类型由 --content-type 决定，传 - 从 stdin 读",
+    )
+    api.add_argument("--data-file", default=None, metavar="FILE", help="从文件读原样请求体")
+    api.add_argument(
+        "--content-type",
+        default=None,
+        metavar="TYPE",
+        help="请求体类型，如 application/xml；缺省由 --json/--form/--data 决定",
+    )
     api.add_argument("--webvpn", action="store_true", help="使用校外访问方式")
     api.add_argument("--captcha", default=None, help="CAS 验证码")
     api.add_argument(
@@ -223,6 +236,9 @@ def main(
                 json_file=args.json_file,
                 form_text=args.form,
                 form_file=args.form_file,
+                data_text=args.data,
+                data_file=args.data_file,
+                content_type=args.content_type,
                 webvpn=args.webvpn,
                 captcha=args.captcha,
                 no_login=args.no_login,

@@ -8,9 +8,15 @@
 * ``--json`` / ``--json-file`` 对应 ``--data-binary "@文件"``；``--json -``
   直接读 stdin，连临时文件都不需要，绕开 PowerShell 的引号处理。
 * ``User-Agent`` / ``Accept`` 由 :func:`sysuer_assistant.http.build_session`
-  统一设置；``Referer`` 与鉴权头按目标自动补齐。
+  统一设置；``Referer`` 与鉴权头按目标或地址主机自动补齐。
+* ``target`` 可省略：传完整校园地址时按主机推断目标，校外主机
+  （``*-443.webvpn.sysu.edu.cn``）同时推断为校外会话。
 * 会话 ``trust_env=False``，等价于 curl 的 ``--noproxy '*'``。
 * GET 参数只放查询串，POST 参数只放请求体——与参考文档的列定义一致。
+* 请求头按地址主机选择：完整地址指向别的子系统时，用该子系统的 ``Referer``
+  与鉴权头位置，令牌仍只取自当前目标的会话。
+* ``--data`` 原样发送请求体，配合 ``--content-type`` 支持任意请求体类型
+  （XML、纯文本等），不解析、不改写内容。
 
 鉴权放置方式与 ``references/<目标>.md`` 的「请求头与 Cookie」一节一一对应，
 参考文档变更时 ``AUTH_PLACEMENTS`` 必须同步。
@@ -33,6 +39,7 @@ from .models import (
     NOT_SUPPORTED,
     RATE_LIMITED,
     SESSION_MISSING,
+    UNKNOWN_TARGET,
     WRITE_NOT_CONFIRMED,
     AppError,
 )
@@ -131,6 +138,38 @@ def placement_for(target: str) -> AuthPlacement:
     return AUTH_PLACEMENTS.get(target, AuthPlacement())
 
 
+def _url_host(url: str | None) -> str:
+    return (urlsplit(url or "").hostname or "").lower()
+
+
+# 主机 → AUTH_PLACEMENTS 的键。参考文档里 ``referer`` 就是该子系统的站点根，
+# 由它反推即可，新增目标时不必再维护第二张表。
+PLACEMENT_HOSTS: dict[str, str] = {
+    _url_host(placement.referer): name
+    for name, placement in AUTH_PLACEMENTS.items()
+    if placement.referer
+}
+
+
+def placement_for_url(target: str, url: str) -> tuple[str, AuthPlacement]:
+    """按地址主机选择请求配置；主机不属于已知子系统时退回目标配置。
+
+    同一目标的接口可能落在别的主机（如 ``news`` 在 ``iportal``），把完整地址
+    交给命令行时以地址主机为准，才能补上该子系统要求的 ``Referer`` 与鉴权头。
+    """
+    name = PLACEMENT_HOSTS.get(_url_host(url))
+    if name:
+        return name, AUTH_PLACEMENTS[name]
+    # 校外访问的主机形如 jwxt-443.webvpn.sysu.edu.cn，剥掉 -443.webvpn 后缀
+    # 再匹配一次；跨子系统取配置只影响请求头，会话仍由目标决定。
+    host = _url_host(url).removesuffix(".webvpn.sysu.edu.cn")
+    if host.endswith("-443"):
+        name = PLACEMENT_HOSTS.get(host[:-4] + ".sysu.edu.cn")
+        if name:
+            return name, AUTH_PLACEMENTS[name]
+    return target, placement_for(target)
+
+
 def _require_campus_host(url: str) -> None:
     parts = urlsplit(url)
     host = (parts.hostname or "").lower()
@@ -177,33 +216,58 @@ def add_query_param(url: str, name: str, value: str) -> str:
     return parts._replace(query=urlencode(pairs + [(name, value)])).geturl()
 
 
+def _read_stdin(source) -> str:
+    if source is None:
+        import sys
+
+        source = sys.stdin
+    return source.read()
+
+
 def read_body(
     json_text: str | None,
     json_file: str | None,
     form_text: str | None,
     form_file: str | None,
     stdin=None,
+    *,
+    data_text: str | None = None,
+    data_file: str | None = None,
+    content_type: str | None = None,
 ) -> tuple[object | None, str | None]:
-    """解析请求体，返回 ``(body, content_type)``；``--json -`` 从 stdin 读。"""
-    given = [x for x in (json_text, json_file, form_text, form_file) if x]
+    """解析请求体，返回 ``(body, content_type)``。
+
+    ``--json``/``--form`` 会被解析成结构化请求体；``--data`` 原样返回字符串，
+    类型由 ``--content-type`` 决定，因此 XML、纯文本等自定义类型也能发送。
+    """
+    given = [
+        x
+        for x in (json_text, json_file, form_text, form_file, data_text, data_file)
+        if x
+    ]
     if len(given) > 1:
         raise AppError(
-            NOT_SUPPORTED, "请求体只能指定一种：--json / --json-file / --form / --form-file"
+            NOT_SUPPORTED,
+            "请求体只能指定一种：--json / --json-file / --form / --form-file"
+            " / --data / --data-file",
         )
+
+    if data_file:
+        data_text = Path(data_file).read_text(encoding="utf-8")
+    elif data_text == "-":
+        data_text = _read_stdin(stdin)
+    if data_text is not None:
+        # 原样发送：不做编码猜测，字符集交给 --content-type 声明。
+        return data_text, content_type or "text/plain;charset=UTF-8"
 
     if json_file:
         json_text = Path(json_file).read_text(encoding="utf-8")
     elif json_text == "-":
-        source = stdin
-        if source is None:
-            import sys
-
-            source = sys.stdin
-        json_text = source.read()
+        json_text = _read_stdin(stdin)
 
     if json_text is not None and json_text != "":
         try:
-            return json.loads(json_text), "application/json"
+            return json.loads(json_text), content_type or "application/json"
         except ValueError as exc:
             raise AppError(NOT_SUPPORTED, "JSON 请求体无法解析") from exc
 
@@ -212,9 +276,9 @@ def read_body(
     if form_text:
         return (
             dict(parse_qsl(form_text, keep_blank_values=True)),
-            "application/x-www-form-urlencoded",
+            content_type or "application/x-www-form-urlencoded",
         )
-    return None, None
+    return None, content_type
 
 
 def merge_headers(extra: list[str] | None) -> dict[str, str]:
@@ -235,6 +299,15 @@ def merge_headers(extra: list[str] | None) -> dict[str, str]:
             )
         headers[key] = value.strip()
     return headers
+
+
+def preview_body(body: object, limit: int = 2000) -> object | None:
+    """回显请求体：结构化原样给，文本超长截断，其余（二进制）不回显。"""
+    if isinstance(body, (dict, list)):
+        return body
+    if isinstance(body, str):
+        return body if len(body) <= limit else f"{body[:limit]}…"
+    return None
 
 
 def mask_headers(headers: dict[str, str]) -> dict[str, str]:
@@ -311,10 +384,42 @@ def _fetch_token(adapter: TargetAdapter, session: Session) -> str:
     return info.value
 
 
+def resolve_target(target: str | None, path: str) -> str:
+    """确定目标名；未指定时从地址主机推断，仅接受完整校园地址。
+
+    相对路径（如 ``/jwxt/x``）没有主机信息，缺 ``target`` 时无法定位会话，
+    必须明确报错而不是猜测。
+    """
+    name = (target or "").strip()
+    if name:
+        return name.lower()
+    host = _url_host(path)
+    if not host:
+        raise AppError(
+            UNKNOWN_TARGET,
+            "未指定目标：相对路径需要 target，或改传完整校园地址（含 https:// 与主机）",
+            {"path": path},
+        )
+    # 校外访问的主机形如 jwxt-443.webvpn.sysu.edu.cn，剥掉 -443.webvpn 后缀
+    # 再匹配一次；无法识别时必须显式指定 target。
+    inferred = PLACEMENT_HOSTS.get(host)
+    if not inferred:
+        stripped = host.removesuffix(".webvpn.sysu.edu.cn")
+        if stripped.endswith("-443"):
+            inferred = PLACEMENT_HOSTS.get(stripped[:-4] + ".sysu.edu.cn")
+    if not inferred:
+        raise AppError(
+            UNKNOWN_TARGET,
+            f"无法从主机 {host} 识别目标子系统，请显式指定 target",
+            {"host": host},
+        )
+    return inferred
+
+
 def call(
     manager: SessionManager,
     *,
-    target: str,
+    target: str | None = None,
     path: str,
     method: str = "GET",
     query: list[str] | None = None,
@@ -323,6 +428,9 @@ def call(
     json_file: str | None = None,
     form_text: str | None = None,
     form_file: str | None = None,
+    data_text: str | None = None,
+    data_file: str | None = None,
+    content_type: str | None = None,
     webvpn: bool = False,
     captcha: str | None = None,
     no_login: bool = False,
@@ -338,6 +446,11 @@ def call(
     stdin=None,
 ) -> dict:
     """执行一次接口请求，返回结构化结果。"""
+    target_given = bool((target or "").strip())
+    target = resolve_target(target, path)
+    if not target_given and _url_host(path).endswith(".webvpn.sysu.edu.cn"):
+        # 省略 target 时地址即事实来源：校外主机要求校外会话，Cookie 才对得上。
+        webvpn = True
     verb = (method or "GET").strip().upper()
     if verb not in ALL_METHODS:
         raise AppError(NOT_SUPPORTED, f"不支持的方法：{method}", {"methods": list(ALL_METHODS)})
@@ -353,11 +466,11 @@ def call(
             {"method": verb},
         )
     if verb in ("GET", "HEAD") and (
-        json_text or json_file or form_text or form_file
+        json_text or json_file or form_text or form_file or data_text or data_file
     ):
         raise AppError(
             NOT_SUPPORTED,
-            "GET 参数必须放查询串（--query），JSON 请求体对 GET 无效",
+            "GET 参数必须放查询串（--query），请求体对 GET 无效",
         )
 
     if dry_run:
@@ -368,21 +481,30 @@ def call(
             query,
             placement_for(target).base_path,
         )
+        placement_name, placement = placement_for_url(target, url)
         body_preview, content_type_preview = read_body(
-            json_text, json_file, form_text, form_file, stdin
+            json_text,
+            json_file,
+            form_text,
+            form_file,
+            stdin,
+            data_text=data_text,
+            data_file=data_file,
+            content_type=content_type,
         )
         preview_headers = merge_headers(headers)
-        placement = placement_for(target)
         if placement.referer:
             preview_headers.setdefault("Referer", placement.referer)
         if content_type_preview:
             preview_headers.setdefault("Content-Type", content_type_preview)
-        if placement.token_header:
+        # 与实发一致：令牌只来自当前目标，地址指向别的子系统时不会补鉴权头。
+        if placement.token_header and placement_name == target:
             preview_headers[placement.token_header] = f"{placement.token_prefix}***"
         return {
             "ok": True,
             "action": "api",
             "target": target,
+            "placement": placement_name,
             "method": verb,
             "url": url,
             "mutating": mutating,
@@ -390,7 +512,7 @@ def call(
             "dry_run": True,
             "request": {
                 "headers": mask_headers(preview_headers),
-                "body": body_preview if isinstance(body_preview, dict) else None,
+                "body": preview_body(body_preview),
             },
         }
 
@@ -406,11 +528,21 @@ def call(
     )
 
     url = build_url(adapter.host, path, query, placement_for(adapter.name).base_path)
-    body, content_type = read_body(json_text, json_file, form_text, form_file, stdin)
-    placement = placement_for(adapter.name)
+    placement_name, placement = placement_for_url(adapter.name, url)
+    body, content_type = read_body(
+        json_text,
+        json_file,
+        form_text,
+        form_file,
+        stdin,
+        data_text=data_text,
+        data_file=data_file,
+        content_type=content_type,
+    )
 
-    token = _fetch_token(adapter, session)
-    if placement.token_query:
+    # 令牌由当前目标的会话签发；地址指向别的子系统时不把 A 的令牌发给 B。
+    token = _fetch_token(adapter, session) if placement_name == adapter.name else ""
+    if token and placement.token_query:
         url = add_query_param(url, placement.token_query, token)
 
     request_headers = merge_headers(headers)
@@ -428,18 +560,19 @@ def call(
         "ok": True,
         "action": "api",
         "target": adapter.name,
+        "placement": placement_name,
         "method": verb,
         "url": url,
         "mutating": mutating,
         "read_only_claimed": bool(read_only),
         "auth": {
             "mode": "token" if (token and placement.token_header) else (
-                "query" if placement.token_query else "cookie"
+                "query" if (token and placement.token_query) else "cookie"
             ),
         },
         "request": {
             "headers": mask_headers(request_headers),
-            "body": body if isinstance(body, dict) else None,
+            "body": preview_body(body),
         },
     }
 
@@ -480,8 +613,12 @@ def _send(
     """发请求；对限流与瞬时 5xx 做有限重试。"""
     extra: dict = {"headers": headers}
     if body is not None:
-        if isinstance(body, dict) and headers.get("Content-Type") == "application/json":
+        declared = (headers.get("Content-Type") or "").lower()
+        if isinstance(body, (dict, list)) and "json" in declared:
             extra["json"] = body
+        elif isinstance(body, str):
+            # 自定义类型（XML、纯文本等）按 UTF-8 原样发送，不参与表单编码。
+            extra["data"] = body.encode("utf-8")
         else:
             extra["data"] = body
 

@@ -177,6 +177,16 @@ def build_parser() -> argparse.ArgumentParser:
     api.add_argument("--dry-run", action="store_true", help="只输出将要发送的请求，不发送")
     api.add_argument("--output", default=None, metavar="FILE", help="把响应体原样写入文件")
     api.add_argument(
+        "--show-headers",
+        action="store_true",
+        help="回显响应头（Set-Cookie 等敏感头默认脱敏）",
+    )
+    api.add_argument(
+        "--no-follow",
+        action="store_true",
+        help="不跟随重定向，返回首个响应（配合 --show-headers 可取 Location）",
+    )
+    api.add_argument(
         "--select",
         default=None,
         metavar="字段",
@@ -265,6 +275,8 @@ def main(
                 confirm=args.confirm,
                 dry_run=args.dry_run,
                 output=args.output,
+                show_headers=args.show_headers,
+                no_follow=args.no_follow,
                 select=args.select,
                 summary=args.summary,
                 max_chars=args.max_chars,

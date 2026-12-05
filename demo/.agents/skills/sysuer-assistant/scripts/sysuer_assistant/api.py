@@ -10,6 +10,8 @@
 * 请求头按地址主机选择：完整地址指向别的子系统时，用该子系统的 ``Referer``
   与鉴权头位置，令牌仍只取自当前目标的会话。
 * ``--data`` 原样发送请求体，配合 ``--content-type`` 支持任意请求体类型。
+* ``--show-headers`` 回显响应头（``Set-Cookie`` 脱敏）；``--no-follow`` 不跟随
+  重定向，返回首个响应并在输出里给出脱敏后的 ``location``。
 * 响应统一给出 ``outcome``；HTTP 200 但业务码失败时 ``ok`` 为 ``false``。
 * 回显中的凭据、敏感查询参数与二进制正文不直接输出。
 
@@ -20,6 +22,7 @@
 from __future__ import annotations
 
 import json
+import re
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -198,7 +201,7 @@ AUTH_PLACEMENTS: dict[str, AuthPlacement] = {
     "zhny": AuthPlacement(
         base_path="/kbp",
         token_header="Authorization",
-        token_prefix="Bearer ",
+        token_prefix="",
         referer="https://zhny.sysu.edu.cn/",
     ),
     "gym": AuthPlacement(
@@ -413,6 +416,29 @@ def mask_url(url: str) -> str:
     return parts._replace(query=query).geturl()
 
 
+_FRAGMENT_PARAM_RE = re.compile(r"([a-zA-Z_]+)=([^&]*)")
+
+
+def mask_redirect_location(url: str) -> str:
+    """脱敏重定向 Location：查询串沿用 mask_url，fragment 中的凭据键值同样隐去。
+
+    例如体育系统的令牌藏在 ``#access_token=...``，直接回显会漏。
+    """
+    masked = mask_url(url)
+    parts = urlsplit(masked)
+    if not parts.fragment:
+        return masked
+
+    def _mask_pair(match: re.Match[str]) -> str:
+        key, value = match.group(1), match.group(2)
+        if key.lower() in SENSITIVE_QUERY_NAMES and value:
+            return f"{key}=***"
+        return match.group(0)
+
+    fragment = _FRAGMENT_PARAM_RE.sub(_mask_pair, parts.fragment)
+    return parts._replace(fragment=fragment).geturl()
+
+
 def _mask_data(value: object, depth: int = 0) -> object:
     """递归隐去请求体中的凭据字段。"""
     if depth > 8:
@@ -498,6 +524,23 @@ def mask_headers(headers: dict[str, str]) -> dict[str, str]:
         key: ("***" if _sensitive_header(key) and value else value)
         for key, value in headers.items()
     }
+
+
+# 响应头中可能携带会话或定位信息的字段；回显时只保留字段名，不输出值。
+SENSITIVE_RESPONSE_HEADERS = frozenset({"set-cookie"})
+
+
+def mask_response_headers(headers) -> dict[str, str]:
+    """回显响应头；同名多值头合并为逗号分隔（HTTP 规范允许的表示法）。"""
+    masked: dict[str, str] = {}
+    for key, value in headers.items():
+        if key.lower() in SENSITIVE_RESPONSE_HEADERS:
+            masked[key] = "***"
+        elif key in masked:
+            masked[key] = f"{masked[key]}, {value}"
+        else:
+            masked[key] = value
+    return masked
 
 
 def parse_select(value: str | None) -> list[str]:
@@ -1022,6 +1065,8 @@ def call(
     confirm: bool = False,
     dry_run: bool = False,
     output: str | None = None,
+    show_headers: bool = False,
+    no_follow: bool = False,
     select: str | None = None,
     summary: bool = False,
     max_chars: int = 20000,
@@ -1173,12 +1218,21 @@ def call(
         request_headers,
         body,
         timeout if timeout is not None else (placement.timeout or DEFAULT_TIMEOUT),
+        allow_redirects=not no_follow,
     )
     elapsed_ms = int((time.monotonic() - started) * 1000)
 
     payload["status"] = response.status_code
     payload["elapsed_ms"] = elapsed_ms
     payload["content_type"] = response.headers.get("Content-Type", "")
+    if no_follow:
+        payload["followed"] = False
+        if response.is_redirect or response.is_permanent_redirect:
+            payload["location"] = mask_redirect_location(
+                response.headers.get("Location", "")
+            )
+    if show_headers:
+        payload["response_headers"] = mask_response_headers(response.headers)
 
     body_info = _render_body(
         response,
@@ -1213,6 +1267,7 @@ def _send(
     headers: dict,
     body,
     timeout: float,
+    allow_redirects: bool = True,
 ) -> Response:
     """发请求；对限流与瞬时 5xx 做有限重试。"""
     extra: dict = {"headers": headers}
@@ -1228,7 +1283,12 @@ def _send(
 
     def once() -> Response:
         return request(
-            session, verb, url, allow_redirects=True, timeout=timeout, **extra
+            session,
+            verb,
+            url,
+            allow_redirects=allow_redirects,
+            timeout=timeout,
+            **extra,
         )
 
     response = once()

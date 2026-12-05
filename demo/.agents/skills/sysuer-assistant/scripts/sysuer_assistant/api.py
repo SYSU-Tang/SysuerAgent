@@ -1,22 +1,17 @@
-"""按已建立的会话请求校园接口，替代手工拼 curl。
+"""按已建立的会话请求校园接口。
 
-把 ``agents/AGENTS.md`` 的 PowerShell 请求约定固化成一条命令，调用方不必再
-关心 Cookie、令牌、User-Agent、Referer 与临时 JSON 文件。
+命令负责补齐 Cookie、令牌、``Referer`` 与浏览器 ``User-Agent``，调用方只需
+给出目标、路径和请求参数。主要约定：
 
-约定映射：
-
-* ``--json`` / ``--json-file`` 对应 ``--data-binary "@文件"``；``--json -``
-  直接读 stdin，连临时文件都不需要，绕开 PowerShell 的引号处理。
-* ``User-Agent`` / ``Accept`` 由 :func:`sysuer_assistant.http.build_session`
-  统一设置；``Referer`` 与鉴权头按目标或地址主机自动补齐。
+* ``--json`` / ``--json-file`` 发送 JSON 请求体；``--json -`` 直接读 stdin。
 * ``target`` 可省略：传完整校园地址时按主机推断目标，校外主机
   （``*-443.webvpn.sysu.edu.cn``）同时推断为校外会话。
-* 会话 ``trust_env=False``，等价于 curl 的 ``--noproxy '*'``。
-* GET 参数只放查询串，POST 参数只放请求体——与参考文档的列定义一致。
+* GET 参数只放查询串，POST 参数只放请求体。
 * 请求头按地址主机选择：完整地址指向别的子系统时，用该子系统的 ``Referer``
   与鉴权头位置，令牌仍只取自当前目标的会话。
-* ``--data`` 原样发送请求体，配合 ``--content-type`` 支持任意请求体类型
-  （XML、纯文本等），不解析、不改写内容。
+* ``--data`` 原样发送请求体，配合 ``--content-type`` 支持任意请求体类型。
+* 响应统一给出 ``outcome``；HTTP 200 但业务码失败时 ``ok`` 为 ``false``。
+* 回显中的凭据、敏感查询参数与二进制正文不直接输出。
 
 鉴权放置方式与 ``references/<目标>.md`` 的「请求头与 Cookie」一节一一对应，
 参考文档变更时 ``AUTH_PLACEMENTS`` 必须同步。
@@ -48,6 +43,108 @@ from .targets import TOKEN_TARGET_NAMES, TargetAdapter, get_target
 
 READ_ONLY_METHODS = frozenset({"GET", "HEAD", "OPTIONS"})
 ALL_METHODS = ("GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS")
+
+OUTCOMES = (
+    "ok",
+    "empty",
+    "no_permission",
+    "session_expired",
+    "not_verified",
+    "unavailable",
+    "failed",
+)
+
+SUCCESS_OUTCOMES = frozenset({"ok", "empty"})
+
+# 查询串与请求体里可能出现的凭据字段；回显时只保留字段名。
+SENSITIVE_QUERY_NAMES = frozenset(
+    {
+        "token",
+        "access_token",
+        "accesstoken",
+        "sesskey",
+        "ticket",
+        "authorization",
+        "auth",
+        "secret",
+        "password",
+    }
+)
+SENSITIVE_BODY_KEYS = frozenset(
+    {
+        "token",
+        "access_token",
+        "accesstoken",
+        "sesskey",
+        "ticket",
+        "authorization",
+        "password",
+        "passwd",
+        "pwd",
+        "cookie",
+        "secret",
+    }
+)
+
+SESSION_CODES = frozenset(
+    {"53000007", "1002", "1000", "496", "401", "4010", "NOT_LOGIN", "UNLOGIN"}
+)
+PERMISSION_CODES = frozenset({"53000012", "403", "4030"})
+UNAVAILABLE_CODES = frozenset({"404", "410", "501", "503", "SERVICENOTAVAILABLE"})
+
+SESSION_MARKERS = (
+    "登录已失效",
+    "登录信息已失效",
+    "会话已过期",
+    "会话失效",
+    "请重新登录",
+    "未登录",
+    "session expired",
+    "invalid session",
+    "not logged in",
+    "login required",
+    "token已过期",
+    "token 已过期",
+    "token过期",
+    "token 过期",
+)
+PERMISSION_MARKERS = (
+    "没有权限",
+    "无权限",
+    "无权访问",
+    "权限不足",
+    "未注册",
+    "不能注册本课程",
+    "禁止访问",
+    "permission denied",
+    "forbidden",
+    "access denied",
+)
+UNAVAILABLE_MARKERS = (
+    "servicenotavailable",
+    "service not available",
+    "not implemented",
+    "接口不存在",
+    "服务不可用",
+    "服务暂不可用",
+    "功能未开放",
+    "已下线",
+)
+FAILURE_MARKERS = (
+    "失败",
+    "错误",
+    "异常",
+    "无效",
+    "不存在",
+    "繁忙",
+    "超时",
+    "failed",
+    "failure",
+    "invalid",
+    "denied",
+)
+
+_MISSING = object()
 
 # 这些头由会话层按目标生成；允许命令行覆盖会与自动鉴权冲突，也容易把凭据
 # 写进 shell 历史，因此一律拒绝。
@@ -127,7 +224,7 @@ AUTH_PLACEMENTS: dict[str, AuthPlacement] = {
         token_header="Authorization",
         token_prefix="Bearer ",
         referer="https://libis.sysu.edu.cn/",
-        # 高级检索实测约 14 秒，留出余量。
+        # 高级检索耗时较长，留出余量。
         timeout=60.0,
     ),
 }
@@ -301,22 +398,508 @@ def merge_headers(extra: list[str] | None) -> dict[str, str]:
     return headers
 
 
+def mask_url(url: str) -> str:
+    """隐去查询串中的令牌、票据与会话密钥。"""
+    parts = urlsplit(url)
+    if not parts.query:
+        return url
+    pairs = parse_qsl(parts.query, keep_blank_values=True)
+    masked = [
+        (key, "***" if key.lower() in SENSITIVE_QUERY_NAMES and value else value)
+        for key, value in pairs
+    ]
+    # 让回显保持可读；掩码值不参与实际请求。
+    query = urlencode(masked).replace("%2A%2A%2A", "***")
+    return parts._replace(query=query).geturl()
+
+
+def _mask_data(value: object, depth: int = 0) -> object:
+    """递归隐去请求体中的凭据字段。"""
+    if depth > 8:
+        return "…"
+    if isinstance(value, dict):
+        return {
+            key: (
+                "***"
+                if str(key).lower() in SENSITIVE_BODY_KEYS and item
+                else _mask_data(item, depth + 1)
+            )
+            for key, item in value.items()
+        }
+    if isinstance(value, list):
+        return [_mask_data(item, depth + 1) for item in value]
+    return value
+
+
 def preview_body(body: object, limit: int = 2000) -> object | None:
-    """回显请求体：结构化原样给，文本超长截断，其余（二进制）不回显。"""
+    """回显请求体：结构化内容脱敏后预览，文本超长截断，二进制只报大小。"""
+    if body is None:
+        return None
+    if isinstance(body, (bytes, bytearray)):
+        return {"binary": True, "bytes": len(body)}
     if isinstance(body, (dict, list)):
-        return body
+        masked = _mask_data(body)
+        dumped = json.dumps(masked, ensure_ascii=False)
+        if len(dumped) <= limit:
+            return masked
+        return {
+            "truncated": True,
+            "size": len(dumped),
+            "preview": f"{dumped[:limit]}…",
+        }
     if isinstance(body, str):
+        stripped = body.lstrip()
+        if stripped[:1] in ("{", "["):
+            try:
+                parsed = json.loads(stripped)
+            except ValueError:
+                pass
+            else:
+                masked = _mask_data(parsed)
+                dumped = json.dumps(masked, ensure_ascii=False)
+                if len(dumped) <= limit:
+                    return masked
+                return {
+                    "truncated": True,
+                    "size": len(dumped),
+                    "preview": f"{dumped[:limit]}…",
+                }
+        if "=" in body and ("&" in body or "\n" not in body):
+            pairs = parse_qsl(body, keep_blank_values=True)
+            if pairs:
+                masked_pairs = [
+                    (
+                        key,
+                        "***"
+                        if key.lower() in SENSITIVE_BODY_KEYS and value
+                        else value,
+                    )
+                    for key, value in pairs
+                ]
+                masked = urlencode(masked_pairs).replace("%2A%2A%2A", "***")
+                return masked if len(masked) <= limit else f"{masked[:limit]}…"
         return body if len(body) <= limit else f"{body[:limit]}…"
     return None
 
 
+def _sensitive_header(name: str) -> bool:
+    lowered = name.lower()
+    return (
+        lowered in PROTECTED_HEADERS
+        or "token" in lowered
+        or "authorization" in lowered
+        or "cookie" in lowered
+    )
+
+
 def mask_headers(headers: dict[str, str]) -> dict[str, str]:
     """回显请求头时隐去凭据值。"""
-    hidden = PROTECTED_HEADERS
     return {
-        key: ("***" if key.lower() in hidden and value else value)
+        key: ("***" if _sensitive_header(key) and value else value)
         for key, value in headers.items()
     }
+
+
+def parse_select(value: str | None) -> list[str]:
+    """解析 ``--select`` 的逗号分隔字段名。"""
+    if not value:
+        return []
+    fields: list[str] = []
+    for item in value.split(","):
+        name = item.strip()
+        if name and name not in fields:
+            fields.append(name)
+    if not fields:
+        raise AppError(NOT_SUPPORTED, "--select 需要至少一个字段名")
+    return fields
+
+
+def _get(data: object, *names: str) -> object:
+    """按给定名称取字典字段；名称大小写不敏感。"""
+    if not isinstance(data, dict):
+        return _MISSING
+    for name in names:
+        if name in data:
+            return data[name]
+    lowered = {str(key).lower(): value for key, value in data.items()}
+    for name in names:
+        if name.lower() in lowered:
+            return lowered[name.lower()]
+    return _MISSING
+
+
+def _code_text(value: object) -> str | None:
+    if value is _MISSING or value is None or isinstance(value, (dict, list, bool)):
+        return None
+    text = str(value).strip()
+    return text or None
+
+
+def _contains_any(text: str, markers: tuple[str, ...]) -> bool:
+    lowered = text.lower()
+    return any(marker.lower() in lowered for marker in markers)
+
+
+def _message_of(data: object) -> str | None:
+    """取顶层业务提示；不遍历数据内容，避免把正文里的词当状态。"""
+    for name in (
+        "message",
+        "msg",
+        "errorMsg",
+        "errmsg",
+        "exception",
+        "error",
+        "Result",
+        "statusText",
+    ):
+        value = _get(data, name)
+        if value is _MISSING or value is None:
+            continue
+        if isinstance(value, str) and value.strip():
+            return value.strip()
+        if isinstance(value, (int, float)) and not isinstance(value, bool):
+            return str(value)
+    return None
+
+
+def _success_flag(data: object) -> bool | None:
+    for name in ("success", "ok", "status"):
+        value = _get(data, name)
+        if isinstance(value, bool):
+            return value
+        if isinstance(value, str) and value.strip().lower() in ("true", "false"):
+            return value.strip().lower() == "true"
+    return None
+
+
+def _error_value(value: object) -> bool:
+    if isinstance(value, bool):
+        return value
+    if value is None:
+        return False
+    if isinstance(value, str):
+        return value.strip().lower() not in ("", "0", "false", "none", "null")
+    return bool(value)
+
+
+def _has_error_field(data: object) -> bool:
+    value = _get(data, "error")
+    return value is not _MISSING and _error_value(value)
+
+
+def _looks_like_login(response: Response, text: str) -> bool:
+    """判断响应是否被重定向到 CAS 登录页。"""
+    host = _url_host(response.url)
+    if host == "cas.sysu.edu.cn" or host.endswith(".cas.sysu.edu.cn"):
+        return True
+    lowered = text[:6000].lower()
+    if "cas/login" in lowered or "login?service=" in lowered:
+        return True
+    return "统一身份认证" in lowered and (
+        "password" in lowered or "密码" in lowered
+    )
+
+
+def _record_list(data: object) -> list | None:
+    """找列表型业务记录；只查常见容器，避免把深层字段误判为空列表。"""
+    if isinstance(data, list):
+        return data
+    if not isinstance(data, dict):
+        return None
+    for name in ("rows", "records", "items", "list", "content", "results"):
+        value = _get(data, name)
+        if isinstance(value, list):
+            return value
+    page = _get(data, "page", "pageInfo")
+    if isinstance(page, dict):
+        for name in ("rows", "records", "items", "list", "content"):
+            value = _get(page, name)
+            if isinstance(value, list):
+                return value
+    for name in ("data", "result"):
+        value = _get(data, name)
+        if isinstance(value, list):
+            return value
+        if isinstance(value, dict):
+            for child in ("rows", "records", "items", "list", "content", "results"):
+                nested = _get(value, child)
+                if isinstance(nested, list):
+                    return nested
+            page = _get(value, "page", "pageInfo")
+            if isinstance(page, dict):
+                for child in ("rows", "records", "items", "list", "content"):
+                    nested = _get(page, child)
+                    if isinstance(nested, list):
+                        return nested
+    return None
+
+
+def _as_int(value: object) -> int | None:
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return value
+    if isinstance(value, str) and value.strip().isdigit():
+        return int(value.strip())
+    return None
+
+
+def _find_total(data: object) -> int | None:
+    """找分页总数；只查常见容器。"""
+    if not isinstance(data, dict):
+        return None
+    for name in (
+        "total",
+        "totalCount",
+        "totalElements",
+        "totalNum",
+        "totalRows",
+        "recordCount",
+        "count",
+    ):
+        number = _as_int(_get(data, name))
+        if number is not None:
+            return number
+    for container in ("page", "pageInfo", "data", "result", "meta"):
+        value = _get(data, container)
+        if isinstance(value, dict):
+            number = _find_total(value)
+            if number is not None:
+                return number
+    return None
+
+
+def _type_name(value: object) -> str:
+    if value is None:
+        return "null"
+    if isinstance(value, bool):
+        return "boolean"
+    if isinstance(value, int):
+        return "integer"
+    if isinstance(value, float):
+        return "number"
+    if isinstance(value, str):
+        return "string"
+    if isinstance(value, dict):
+        return "object"
+    if isinstance(value, list):
+        return "array"
+    return type(value).__name__
+
+
+def _summarize(value: object, depth: int = 0) -> object:
+    """返回结构摘要：只保留字段名、类型与数量，不回显值。"""
+    if depth >= 3:
+        return {"type": _type_name(value)}
+    if isinstance(value, dict):
+        items = list(value.items())
+        result: dict[str, object] = {
+            "type": "object",
+            "key_count": len(items),
+            "keys": {
+                str(key): _summarize(item, depth + 1) for key, item in items[:50]
+            },
+        }
+        if len(items) > 50:
+            result["truncated"] = True
+        return result
+    if isinstance(value, list):
+        return {
+            "type": "array",
+            "count": len(value),
+            "item": _summarize(value[0], depth + 1) if value else None,
+        }
+    return {"type": _type_name(value)}
+
+
+def _select_item(item: object, fields: list[str]) -> object:
+    if not isinstance(item, dict):
+        return item
+    return {name: item[name] for name in fields if name in item}
+
+
+def _select_fields(data: object, fields: list[str]) -> object:
+    if isinstance(data, list):
+        return [_select_item(item, fields) for item in data]
+    return _select_item(data, fields)
+
+
+@dataclass(frozen=True)
+class BusinessStatus:
+    """业务层结果判定。"""
+
+    outcome: str
+    code: str | None = None
+    message: str | None = None
+    verified: bool = True
+
+
+def _lms_status(data: object) -> BusinessStatus:
+    def error_status(message: object) -> BusinessStatus:
+        text = str(message) if message is not None else ""
+        if text:
+            if _contains_any(text, UNAVAILABLE_MARKERS):
+                return BusinessStatus("unavailable", message=text)
+            if _contains_any(text, SESSION_MARKERS):
+                return BusinessStatus("session_expired", message=text)
+            if _contains_any(text, PERMISSION_MARKERS):
+                return BusinessStatus("no_permission", message=text)
+        return BusinessStatus("failed", message=text or None)
+
+    def item_status(item: object) -> BusinessStatus | None:
+        if not isinstance(item, dict):
+            return None
+        if _error_value(item.get("error")):
+            message = (
+                item.get("exception")
+                or item.get("message")
+                or item.get("error")
+            )
+            return error_status(message)
+        if _success_flag(item) is False or _has_error_field(item):
+            return error_status(_message_of(item))
+        return None
+
+    if isinstance(data, list):
+        for item in data:
+            status = item_status(item)
+            if status is not None:
+                return status
+        return BusinessStatus("ok" if data else "empty")
+    if isinstance(data, dict):
+        status = item_status(data)
+        if status is not None:
+            return status
+    return BusinessStatus("ok", verified=False)
+
+
+def _business_status(target: str, data: object) -> BusinessStatus:
+    """按目标解析业务码；识别不了的状态不强行当作成功。"""
+    if target == "lms":
+        return _lms_status(data)
+    if isinstance(data, list):
+        return BusinessStatus("ok" if data else "empty")
+    if not isinstance(data, dict):
+        return BusinessStatus("ok", verified=False)
+
+    code_value = _get(data, "code", "Code", "statusCode", "errorCode", "errcode")
+    meta = _get(data, "meta")
+    if isinstance(meta, dict):
+        meta_code = _get(meta, "statusCode", "code")
+        if meta_code is not _MISSING:
+            code_value = meta_code
+    code = _code_text(code_value)
+    message = _message_of(data)
+    upper = code.upper() if code else None
+
+    if upper in SESSION_CODES:
+        return BusinessStatus("session_expired", code, message)
+    if upper in PERMISSION_CODES:
+        return BusinessStatus("no_permission", code, message)
+    if upper in UNAVAILABLE_CODES:
+        return BusinessStatus("unavailable", code, message)
+    if message:
+        if _contains_any(message, SESSION_MARKERS):
+            return BusinessStatus("session_expired", code, message)
+        if _contains_any(message, PERMISSION_MARKERS):
+            return BusinessStatus("no_permission", code, message)
+        if _contains_any(message, UNAVAILABLE_MARKERS):
+            return BusinessStatus("unavailable", code, message)
+
+    success = _success_flag(data)
+    if success is False:
+        return BusinessStatus("failed", code, message)
+    if _has_error_field(data):
+        return BusinessStatus("failed", code, message)
+
+    if target == "jwxt":
+        if code is None:
+            return BusinessStatus("ok", verified=False)
+        return BusinessStatus("ok" if code == "200" else "failed", code, message)
+
+    if target == "pay":
+        if code is None:
+            return BusinessStatus("ok", verified=False)
+        return BusinessStatus("ok" if code == "200" else "failed", code, message)
+
+    if target == "gym":
+        if code is None:
+            return BusinessStatus("ok", verified=False)
+        return BusinessStatus("ok" if code == "200" else "failed", code, message)
+
+    if target == "news":
+        if code in ("10000", "0000"):
+            return BusinessStatus("ok", code, message)
+        if code is None:
+            return BusinessStatus("ok", verified=False)
+        return BusinessStatus("failed", code, message)
+
+    if target == "portal" and isinstance(meta, dict):
+        meta_code = _code_text(_get(meta, "statusCode"))
+        if meta_code is not None:
+            return BusinessStatus(
+                "ok" if meta_code == "200" else "failed", meta_code, message
+            )
+
+    if target == "ecert":
+        errcode = _code_text(_get(data, "errcode"))
+        if errcode is not None:
+            if errcode in ("0", "200"):
+                return BusinessStatus("ok", errcode, message)
+            if errcode == "1" and message and "没有数据" in message:
+                return BusinessStatus("empty", errcode, message)
+            return BusinessStatus("failed", errcode, message)
+        status_code = _code_text(_get(data, "statusCode"))
+        if status_code is not None:
+            return BusinessStatus(
+                "ok" if status_code == "200" else "failed", status_code, message
+            )
+
+    if target == "library":
+        status_code = _code_text(_get(data, "statusCode"))
+        if status_code is not None:
+            return BusinessStatus(
+                "ok" if status_code == "200" else "failed", status_code, message
+            )
+
+    if target == "zhny":
+        if message and _contains_any(message, FAILURE_MARKERS):
+            return BusinessStatus("failed", code, message)
+        if code is None:
+            return BusinessStatus("ok", verified=False)
+        return BusinessStatus("ok", code, message, verified=False)
+
+    if message and _contains_any(message, FAILURE_MARKERS):
+        return BusinessStatus("failed", code, message)
+    if code is None:
+        return BusinessStatus("ok", verified=success is True)
+    if code in ("0", "200", "SUCCESS", "OK"):
+        return BusinessStatus("ok", code, message)
+    if code in ("400", "500", "600", "-1"):
+        return BusinessStatus("failed", code, message)
+    return BusinessStatus("ok", code, message, verified=False)
+
+
+def _http_outcome(status: int) -> BusinessStatus:
+    if status == 401:
+        return BusinessStatus("session_expired", str(status))
+    if status == 403:
+        return BusinessStatus("no_permission", str(status))
+    if status in (404, 410, 501, 503):
+        return BusinessStatus("unavailable", str(status))
+    return BusinessStatus("failed", str(status))
+
+
+@dataclass
+class BodyInfo:
+    """响应体解析结果。"""
+
+    payload: dict[str, object] = field(default_factory=dict)
+    data: object | None = None
+    json_ok: bool = False
+    binary: bool = False
+    html: bool = False
+    text: str = ""
 
 
 def _prepare(
@@ -439,6 +1022,8 @@ def call(
     confirm: bool = False,
     dry_run: bool = False,
     output: str | None = None,
+    select: str | None = None,
+    summary: bool = False,
     max_chars: int = 20000,
     timeout: float | None = None,
     allow_prompt: bool = False,
@@ -446,6 +1031,10 @@ def call(
     stdin=None,
 ) -> dict:
     """执行一次接口请求，返回结构化结果。"""
+    select_fields = parse_select(select)
+    if select_fields and summary:
+        raise AppError(NOT_SUPPORTED, "--select 与 --summary 只能二选一")
+
     target_given = bool((target or "").strip())
     target = resolve_target(target, path)
     if not target_given and _url_host(path).endswith(".webvpn.sysu.edu.cn"):
@@ -506,7 +1095,7 @@ def call(
             "target": target,
             "placement": placement_name,
             "method": verb,
-            "url": url,
+            "url": mask_url(url),
             "mutating": mutating,
             "read_only_claimed": bool(read_only),
             "dry_run": True,
@@ -562,7 +1151,7 @@ def call(
         "target": adapter.name,
         "placement": placement_name,
         "method": verb,
-        "url": url,
+        "url": mask_url(url),
         "mutating": mutating,
         "read_only_claimed": bool(read_only),
         "auth": {
@@ -590,15 +1179,30 @@ def call(
     payload["status"] = response.status_code
     payload["elapsed_ms"] = elapsed_ms
     payload["content_type"] = response.headers.get("Content-Type", "")
-    payload["ok"] = response.status_code < 400
+
+    body_info = _render_body(
+        response,
+        max_chars,
+        select=select_fields or None,
+        summary=summary,
+    )
+    status = _inspect_response(
+        placement_name,
+        response,
+        body_info,
+        write_operation=mutating and not read_only,
+    )
+    _apply_outcome(payload, status)
 
     if output:
         Path(output).write_bytes(response.content)
         payload["saved_to"] = output
         payload["bytes"] = len(response.content)
+        if body_info.binary:
+            payload["binary"] = True
         return payload
 
-    payload.update(_render_body(response, max_chars))
+    payload.update(body_info.payload)
     return payload
 
 
@@ -637,44 +1241,214 @@ def _send(
         raise AppError(
             RATE_LIMITED,
             "请求被限流；请降低请求频率后重试",
-            {"status": 429, "url": url},
+            {"status": 429, "url": mask_url(url)},
         )
     return response
 
 
-def _render_body(response: Response, max_chars: int) -> dict[str, object]:
-    """按 Content-Type 渲染响应；超长截断并标注。"""
+def _binary_response(response: Response) -> bool:
+    """判断响应是否为二进制；不调用 ``response.text``。"""
     content_type = (response.headers.get("Content-Type") or "").lower()
-    text = response.text
-    result: dict[str, object] = {}
-    if "json" in content_type:
+    if not content_type:
+        sample = response.content[:2048]
+        return b"\x00" in sample
+    textual = (
+        "json",
+        "text/",
+        "xml",
+        "javascript",
+        "x-www-form-urlencoded",
+    )
+    if any(marker in content_type for marker in textual):
+        return False
+    binary = (
+        "application/octet-stream",
+        "application/pdf",
+        "application/zip",
+        "application/x-zip",
+        "application/x-7z",
+        "application/x-rar",
+        "application/msword",
+        "application/vnd.",
+        "image/",
+        "audio/",
+        "video/",
+    )
+    if any(marker in content_type for marker in binary):
+        return True
+    return b"\x00" in response.content[:2048]
+
+
+def _inspect_response(
+    target: str,
+    response: Response,
+    info: BodyInfo,
+    *,
+    write_operation: bool,
+) -> BusinessStatus:
+    """结合 HTTP 状态与业务响应给出统一结果。"""
+    if info.binary:
+        if response.status_code >= 400:
+            return _http_outcome(response.status_code)
+        return BusinessStatus("ok")
+
+    if info.json_ok:
+        status = _business_status(target, info.data)
+        if status.outcome == "ok":
+            records = _record_list(info.data)
+            if records is not None and not records:
+                status = BusinessStatus(
+                    "empty", status.code, status.message, status.verified
+                )
+        if response.status_code >= 400:
+            if status.outcome in (
+                "session_expired",
+                "no_permission",
+                "unavailable",
+                "failed",
+            ):
+                return status
+            return _http_outcome(response.status_code)
+        if (
+            status.outcome == "ok"
+            and not status.verified
+            and write_operation
+        ):
+            return BusinessStatus(
+                "not_verified", status.code, status.message, verified=False
+            )
+        return status
+
+    text = info.text or ""
+    if _looks_like_login(response, text):
+        return BusinessStatus("session_expired", message="响应跳转到登录页")
+    if _contains_any(text, UNAVAILABLE_MARKERS):
+        return BusinessStatus("unavailable")
+    if _contains_any(text, PERMISSION_MARKERS):
+        return BusinessStatus("no_permission")
+    if _contains_any(text, SESSION_MARKERS):
+        return BusinessStatus("session_expired")
+    if response.status_code >= 400:
+        return _http_outcome(response.status_code)
+    if write_operation:
+        return BusinessStatus("not_verified", verified=False)
+    return BusinessStatus("ok", verified=False)
+
+
+def _apply_outcome(payload: dict[str, object], status: BusinessStatus) -> None:
+    """把统一结果状态写入输出。"""
+    payload["outcome"] = status.outcome
+    payload["ok"] = status.outcome in SUCCESS_OUTCOMES
+    payload["verified"] = status.verified
+    if status.code is not None or status.message:
+        business: dict[str, object] = {}
+        if status.code is not None:
+            business["code"] = status.code
+        if status.message:
+            business["message"] = status.message[:200]
+        payload["business"] = business
+
+
+def _render_body(
+    response: Response,
+    max_chars: int,
+    *,
+    select: list[str] | None = None,
+    summary: bool = False,
+) -> BodyInfo:
+    """按 Content-Type 渲染响应；大 JSON 返回结构摘要而不是截断文本。"""
+    content_type = (response.headers.get("Content-Type") or "").lower()
+    if _binary_response(response):
+        return BodyInfo(
+            payload={
+                "binary": True,
+                "bytes": len(response.content),
+                "note": "非文本响应，未回显正文；需要文件时用 --output 保存",
+            },
+            binary=True,
+        )
+
+    try:
+        text = response.content.decode(response.encoding or "utf-8", errors="replace")
+    except LookupError:
+        text = response.content.decode("utf-8", errors="replace")
+    stripped = text.lstrip()
+    html = "html" in content_type or stripped.lower().startswith(
+        ("<!doctype", "<html")
+    )
+    is_json = "json" in content_type or (
+        not content_type and stripped[:1] in ("{", "[")
+    )
+
+    if is_json:
         try:
-            data = response.json()
+            data = json.loads(text.lstrip("\ufeff"))
         except ValueError:
-            result["body"] = text[:max_chars]
-            result["truncated"] = len(text) > max_chars
-            result["note"] = "Content-Type 声明为 JSON 但内容无法解析"
-            return result
-        dumped = json.dumps(data, ensure_ascii=False)
-        if len(dumped) <= max_chars:
-            result["json"] = data
+            return BodyInfo(
+                payload={
+                    "body": text[:max_chars],
+                    "truncated": len(text) > max_chars,
+                    "note": "Content-Type 声明为 JSON 但内容无法解析",
+                },
+                html=html,
+                text=text,
+            )
+
+        result: dict[str, object] = {}
+        records = _record_list(data)
+        total = _find_total(data)
+        returned = len(data) if isinstance(data, list) else (
+            len(records) if records is not None else None
+        )
+
+        if select:
+            selected = _select_fields(data, select)
+            result["json"] = selected
+            result["selected"] = select
+            if isinstance(selected, list):
+                returned = len(selected)
+        elif summary:
+            result["summary"] = _summarize(data)
         else:
-            result["body"] = dumped[:max_chars]
-            result["truncated"] = True
-        return result
-    result["body"] = text[:max_chars]
-    result["truncated"] = len(text) > max_chars
-    if "html" in content_type or text.lstrip()[:1] in ("<", "!"):
+            dumped = json.dumps(data, ensure_ascii=False)
+            if len(dumped) <= max_chars:
+                result["json"] = data
+            else:
+                result["summary"] = _summarize(data)
+                result["truncated"] = True
+                result["note"] = (
+                    "响应超过回显上限，已返回结构摘要；"
+                    "可用 --select 或 --summary 收窄"
+                )
+        if returned is not None:
+            result["returned"] = returned
+        if total is not None:
+            result["total"] = total
+        return BodyInfo(
+            payload=result,
+            data=data,
+            json_ok=True,
+            html=html,
+            text=text,
+        )
+
+    result = {
+        "body": text[:max_chars],
+        "truncated": len(text) > max_chars,
+    }
+    if html:
         result["note"] = "响应为 HTML；未登录时常返回登录页，需按参考文档判读"
-    return result
+    return BodyInfo(payload=result, html=html, text=text)
 
 
 __all__ = [
     "ALL_METHODS",
     "AUTH_PLACEMENTS",
+    "OUTCOMES",
     "READ_ONLY_METHODS",
     "AuthPlacement",
     "build_url",
     "call",
+    "mask_url",
     "placement_for",
 ]

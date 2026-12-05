@@ -205,15 +205,19 @@ class CredentialStore:
         result: list[dict[str, object]] = []
         for name, entry in sorted(config["profiles"].items()):
             netid = entry.get("netid", "")
+            has_password = False
+            credential_error: str | None = None
             try:
                 has_password = bool(self.get_password(name))
-            except AppError:
-                has_password = False
+            except AppError as exc:
+                # 读取失败不等于未存密码，保留错误码供调用方区分。
+                credential_error = exc.code
             result.append(
                 {
                     "profile": name,
                     "netid": mask_identifier(netid),
                     "has_password": has_password,
+                    "credential_error": credential_error,
                     "default": name == config["default_profile"],
                 }
             )

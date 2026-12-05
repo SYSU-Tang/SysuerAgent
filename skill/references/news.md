@@ -62,10 +62,10 @@
 
 | 用户事项 | 方法 | 路径 | 请求参数（含义·必填性） | 操作性质 |
 |---|---|---|---|---|
-| 订阅栏目或专题 | POST | `/ai_service/content-portal/user/subscribe/seed/save`；`/ai_service/content-portal/user/subscribe/channel/save` | seed/save：`{"seedId":"信源标识（必填，来自订阅推荐或可订阅源列表）"}`；channel/save：`{"channelId":"频道标识（必填，来自可订阅栏目树）"}` | 写入；当前可执行性需工具确认 |
-| 收藏夹新增、更新或删除 | POST | `/ai_service/content-portal/user/favorites/save`；`/ai_service/content-portal/user/favorites/update`；`/ai_service/content-portal/user/favorites/delete` | save：`{"name":"收藏夹名称（必填，用户提供）"}`；update：`{"id":"收藏夹标识（必填，来自本人收藏夹列表）","name":"收藏夹名称（必填）"}`；delete：`{"id":"收藏夹标识（必填，来自本人收藏夹列表）"}` | 写入；删除须确认 |
-| 收藏或移除内容 | POST | `/ai_service/content-portal/user/favorites/contentSave`；`/ai_service/content-portal/user/favorites/contentRemoval` | `{"id":"收藏夹标识（必填，来自本人收藏夹列表）","contentId":"内容标识（必填，来自内容列表）"}` | 写入；须确认 |
-| 点赞或取消点赞 | POST | `/ai_service/content-portal/user/save/likes`；`/ai_service/content-portal/user/cancel/likes` | `{"contentSourceId":"目标内容标识（必填，来自内容列表）"}` | 写入；须用户明确要求 |
+| 订阅栏目或专题 | POST | `/ai_service/content-portal/user/subscribe/seed/save`；`/ai_service/content-portal/user/subscribe/channel/save` | seed/save：`{"seedId":"信源标识（必填，来自订阅推荐或可订阅源列表）"}`；channel/save：`{"channelId":"频道标识（必填，来自可订阅栏目树）"}` | 写入 |
+| 收藏夹新增、更新或删除 | POST | `/ai_service/content-portal/user/favorites/save`；`/ai_service/content-portal/user/favorites/update`；`/ai_service/content-portal/user/favorites/delete` | save：`{"name":"收藏夹名称（必填，用户提供）"}`；update：`{"id":"收藏夹标识（必填，来自本人收藏夹列表）","name":"收藏夹名称（必填）"}`；delete：`{"id":"收藏夹标识（必填，来自本人收藏夹列表）"}` | 写入 |
+| 收藏或移除内容 | POST | `/ai_service/content-portal/user/favorites/contentSave`；`/ai_service/content-portal/user/favorites/contentRemoval` | `{"id":"收藏夹标识（必填，来自本人收藏夹列表）","contentId":"内容标识（必填，来自内容列表）"}` | 写入 |
+| 点赞或取消点赞 | POST | `/ai_service/content-portal/user/save/likes`；`/ai_service/content-portal/user/cancel/likes` | `{"contentSourceId":"目标内容标识（必填，来自内容列表）"}` | 写入 |
 
 ## 结果解释
 

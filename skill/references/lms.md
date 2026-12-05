@@ -142,16 +142,16 @@
 
 ### Moodle AJAX 写操作
 
-以下写操作在 `/my/` 页面交互中实际触发并捕获完整请求体，响应均为 `error==false`；调用会改变账号状态，仅在用户明确要求时执行。
+以下写操作来自 `/my/` 页面交互请求记录，验证状态见表格；调用会改变账号状态，仅在用户明确要求时执行。
 
 | 用户事项 | 方法 | 路径 | 请求参数（含义·必填性） | 验证状态 |
 |---|---|---|---|---|
-| 更新课程概览视图偏好 | POST | `service.php` · `core_user_update_user_preferences` | `{"preferences":[{"type":"偏好名（必填，block_myoverview_user_grouping_preference 分组、block_myoverview_user_sort_preference 排序）","value":"偏好值（必填，分组取 inprogress/future/past/favourites/hidden，排序取 fullname 或 ul.timeaccess desc）"}]}` | 已验证（切换分组/排序自动触发） |
-| 标记会话全部消息已读 | POST | `service.php` · `core_message_mark_all_conversation_messages_as_read` | `{"userid":"当前登录用户ID（必填，整数）","conversationid":"会话ID（必填，整数）"}` | 已验证（打开会话自动触发） |
+| 更新课程概览视图偏好 | POST | `service.php` · `core_user_update_user_preferences` | `{"preferences":[{"type":"偏好名（必填，block_myoverview_user_grouping_preference 分组、block_myoverview_user_sort_preference 排序）","value":"偏好值（必填，分组取 inprogress/future/past/favourites/hidden，排序取 fullname 或 ul.timeaccess desc）"}]}` | 已确认（页面交互触发） |
+| 标记会话全部消息已读 | POST | `service.php` · `core_message_mark_all_conversation_messages_as_read` | `{"userid":"当前登录用户ID（必填，整数）","conversationid":"会话ID（必填，整数）"}` | 已确认（页面交互触发） |
 
 ### 数据统计系统写操作
 
-以下接口在抓取中仅发现路径与请求方法（来自前端 bundle），请求体字段未实际捕获，照实标注未确认；调用前需先确认参数与权限。路径前缀同数据统计章节。
+以下接口仅确认路径与请求方法（来自前端 bundle），请求体字段未确认；调用前需先确认参数与权限。路径前缀同数据统计章节。
 
 | 用户事项 | 方法 | 路径 | 请求参数（含义·必填性） | 操作性质 |
 |---|---|---|---|---|
@@ -172,7 +172,7 @@
 | 课程活动/资源详情 | GET | `/mod/{fsresource,resource,page,forum,assign}/view.php` | `id=课程模块ID（必填，cm_id，来自课程页活动链接）` | 只读 |
 | 课程作业列表 | GET | `/mod/assign/index.php` | `id=课程ID（必填）` | 只读 |
 
-> 已验证被禁用的 JSON Web 服务（返回 servicenotavailable）：`core_course_get_contents`（课程内容）、`mod_assign_get_assignments`（作业列表）、`mod_assign_get_submission_status`（作业提交状态）。作业正文、提交与批改均经 `mod/assign/view.php` 服务端渲染；视频资源经 `mod/fsresource/view.php` 跳转至 `lmsres.sysu.edu.cn` 的 HLS（m3u8）流。
+> 已知不可用的 JSON Web 服务（返回 servicenotavailable）：`core_course_get_contents`（课程内容）、`mod_assign_get_assignments`（作业列表）、`mod_assign_get_submission_status`（作业提交状态）。作业正文、提交与批改均经 `mod/assign/view.php` 服务端渲染；视频资源经 `mod/fsresource/view.php` 跳转至 `lmsres.sysu.edu.cn` 的 HLS（m3u8）流。
 
 ## 未确认查询接口（仅发现路径）
 

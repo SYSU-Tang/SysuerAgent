@@ -22,22 +22,11 @@
 | 用户事项 | 方法 | 路径 | 请求参数（含义·必填性） | 操作性质 |
 |---|---|---|---|---|
 | 查询查分筛选条件 | GET | `/archive/archiving/getFilterList` | 无参数（返回可选学期列表） | 只读 |
-| 查询本人考试成绩 | GET | `/archive/archiving/getScoreForSelf` | `itemId=学期筛选值（可选，来自筛选接口 termList[].id，空字符串表示全部）&examType=考试类型筛选值（可选，取值见「考试类型取值」）&searchParam=搜索关键词（可选）&pageSize=每页条数（必填，整数）&currentPage=当前页码（必填，从 1 开始）` | 只读 |
+| 查询本人考试成绩 | GET | `/archive/archiving/getScoreForSelf` | `itemId=学期筛选值（可选，来自筛选接口 termList[].id，空字符串表示全部）&examType=考试类型筛选值（可选，取自筛选接口 examTypeList）&searchParam=搜索关键词（可选）&pageSize=每页条数（必填，整数）&currentPage=当前页码（必填，从 1 开始）` | 只读 |
 
 ### 考试类型取值
 
-来源为页面配置 `examTypeList`。
-
-| examTypeCode | 含义 |
-|---|---|
-| 空字符串 | 全部 |
-| `terminalExam` | 期末考试 |
-| `midtermExam` | 期中考试 |
-| `makeupExam` | 补考 |
-| `stageExam` | 阶段考试 |
-| `otherExam` | 其他 |
-| `normalExam` | 平时测验 |
-| `postgraduateExam` | 研究生入学考试（初试） |
+考试类型编码与含义取自筛选接口的 `examTypeList`，不在文档中固化；页面配置变更时以接口返回为准。
 
 ## 结果解释
 

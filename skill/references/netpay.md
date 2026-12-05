@@ -33,10 +33,10 @@
 | 用户事项 | 方法 | 路径 | 请求参数（含义·必填性） | 操作性质 |
 |---|---|---|---|---|
 | 修改联系信息 | POST | `/netpay/c/site/saveInfo` | `email=电子邮箱（必填，合法邮箱格式）&mobile=手机号（必填，11 位数字）&homePhone=家庭电话（可选，8 位数字）&officePhone=办公电话（可选，8 位数字）&address=联系地址（可选，最长 30 字符）`（具体值由用户提供，不在文档记录） | 写入；字段写入行为有记录，当前可用性未确认 |
-| 停用或恢复服务 | POST | `/netpay/c/site/stop`；`/netpay/c/site/resume` | `serviceId=目标服务标识（必填，来自服务列表；暂停需剩余有效期达标，恢复需暂停时长达标）` | 写入；具体执行结果证据不足 |
-| 准备续费订单 | POST | `/netpay/c/site/prepareOrder`；`/netpay/c/site/prepareOrder2` | prepareOrder：`type=web（网银场景·必填，取值来自页面配置）&serviceIds=服务标识（必填，数组以重复键展开，来自服务列表）&months=续费月数（必填，与服务一一对应，支持小数月）&moneys=金额（必填，与服务一一对应，按单价预算）`；prepareOrder2：`type=financial（校内转账场景·必填，取值来自页面配置）&serviceIds=服务标识（必填）&months=续费月数（必填）&moneys=金额（必填）&remark=备注（可选，开户场景含手续费语义，取值来自页面配置）` | 产生订单/财务影响；仅记录路径，不等同支付完成 |
-| 继续支付 | POST | `/netpay/c/site/continueToPay`；`/netpay/c/site/continueToPay2` | `out_trade_no=待支付订单标识（必填，来自订单列表；continueToPay2 对应校内转账订单）` | 财务操作；未确认可执行 |
-| 取消订单 | POST | `/netpay/c/site/cancelOrder` | `orderId=待取消订单标识（必填，来自订单列表）&type=订单类型（必填，web 网银/financial 校内转账，须与订单实际类型一致）` | 写入；未确认可执行 |
+| 停用或恢复服务 | POST | `/netpay/c/site/stop`；`/netpay/c/site/resume` | `serviceId=目标服务标识（必填，来自服务列表；暂停需剩余有效期达标，恢复需暂停时长达标）` | 写入 |
+| 准备续费订单 | POST | `/netpay/c/site/prepareOrder`；`/netpay/c/site/prepareOrder2` | prepareOrder：`type=web（网银场景·必填，取值来自页面配置）&serviceIds=服务标识（必填，数组以重复键展开，来自服务列表）&months=续费月数（必填，与服务一一对应，支持小数月）&moneys=金额（必填，与服务一一对应，按单价预算）`；prepareOrder2：`type=financial（校内转账场景·必填，取值来自页面配置）&serviceIds=服务标识（必填）&months=续费月数（必填）&moneys=金额（必填）&remark=备注（可选，开户场景含手续费语义，取值来自页面配置）` | 产生订单/财务影响 |
+| 继续支付 | POST | `/netpay/c/site/continueToPay`；`/netpay/c/site/continueToPay2` | `out_trade_no=待支付订单标识（必填，来自订单列表；continueToPay2 对应校内转账订单）` | 财务操作 |
+| 取消订单 | POST | `/netpay/c/site/cancelOrder` | `orderId=待取消订单标识（必填，来自订单列表）&type=订单类型（必填，web 网银/financial 校内转账，须与订单实际类型一致）` | 写入 |
 
 ## 结果解释
 

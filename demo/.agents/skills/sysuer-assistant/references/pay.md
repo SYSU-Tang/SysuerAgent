@@ -26,14 +26,14 @@
 | 查询注册缴费凭证类型 | POST | `/client/combo/reg/credential/type/list` | `{}`（无业务参数，查询页面使用的注册缴费凭证类型） | 只读 |
 | 查询缴费凭证类型 | POST | `/client/combo/credential/type/list` | `{}`（无业务参数，查询页面使用的缴费凭证类型） | 只读 |
 | 查询选交费用列表 | POST | `/client/chooce/list` | `{}`（无业务参数，查询当前账号可见选交项目） | 只读 |
-| 查询年度交费情况 | POST | `/client/record/feelist` | `{"year":2026}`（年度，必填；具体年份为四位整数，`null` 表示全部，`-1` 表示无区间年度） | 只读 |
+| 查询年度交费情况 | POST | `/client/record/feelist` | `{"year":"目标年度"}`（年度，必填；具体年份为四位整数，`null` 表示全部，`-1` 表示无区间年度） | 只读 |
 | 查询交费情况详情 | POST | `/client/record/feelist/detail` | `{"arrearId":"欠费记录 ID（必填，取自交费情况列表）"}` | 只读 |
 | 查询付款记录 | POST | `/client/record/paymentlist` | `{"startTime":"开始时间（必填，格式 YYYY-MM-DD HH:mm:ss）","overTime":"结束时间（必填，格式 YYYY-MM-DD HH:mm:ss）"}` | 只读 |
 | 查询付款记录详情 | POST | `/client/record/paymentlist/detail` | `{"orderNo":"订单编号（必填，取自付款记录列表）","outPayNo":"外部支付流水号（必填，取自付款记录列表）"}` | 只读 |
 | 查询退费记录 | POST | `/client/refund/list` | `{}`（无业务参数，查询当前账号退费记录） | 只读 |
 | 查询退费及原交费详情 | POST | `/client/refund/refund/detail` | `{"refundDetailId":"退费明细 ID（必填，取自退费记录列表）"}` | 只读 |
 | 查询个人信息 | POST | `/client/person/getUserInfo` | `{}`（无业务参数，查询当前账号人员与票据信息） | 只读 |
-| 查询系统参数 | POST | `/sys/param/get` | `{"code":"REFUND_FILE_REMARK","paramType":101}`（参数代码与类型均必填；交费情况页使用该固定组合查询退费说明） | 只读 |
+| 查询系统参数 | POST | `/sys/param/get` | `{"code":"参数代码","paramType":"参数类型"}`（参数代码与类型均必填，取自页面配置；交费情况页用于查询退费说明） | 只读 |
 | 获取票据导出令牌 | POST | `/client/record/feelist/ticket` | `{"arrearId":"欠费记录 ID（必填，取自交费情况列表）"}` | 只读 |
 | 导出付款凭据 PDF | POST | `/client/record/exportPdf` | `{"downloadToken":"下载令牌（必填，取自付款记录详情响应的 data.downloadToken）"}` | 只读导出 |
 

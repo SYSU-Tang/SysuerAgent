@@ -16,6 +16,7 @@ from .api import ALL_METHODS, call
 from .auth.tokens import get_ticket
 from .cookie_store import SessionKey
 from .credentials import NETID_ENV, PASSWORD_ENV, CredentialStore
+from .doctor import diagnose
 from .models import CAPTCHA_REQUIRED, NOT_SUPPORTED, AppError, mask_identifier
 from .session import SessionManager
 from .targets import TARGET_NAMES, TOKEN_TARGET_NAMES, get_target, get_token_target
@@ -57,6 +58,8 @@ def build_parser() -> argparse.ArgumentParser:
         "--show-cookies", action="store_true", help="输出会话 Cookie（默认隐藏）"
     )
     sub = parser.add_subparsers(dest="command", required=True)
+
+    sub.add_parser("doctor", help="首次使用前的环境与账号自检")
 
     account = sub.add_parser("account", help="管理账号密码")
     account_sub = account.add_subparsers(dest="account_action", required=True)
@@ -173,6 +176,17 @@ def build_parser() -> argparse.ArgumentParser:
     )
     api.add_argument("--dry-run", action="store_true", help="只输出将要发送的请求，不发送")
     api.add_argument("--output", default=None, metavar="FILE", help="把响应体原样写入文件")
+    api.add_argument(
+        "--select",
+        default=None,
+        metavar="字段",
+        help="只回显 JSON 顶层字段，逗号分隔；与 --summary 互斥",
+    )
+    api.add_argument(
+        "--summary",
+        action="store_true",
+        help="只返回结构、字段名与数量摘要；与 --select 互斥",
+    )
     api.add_argument("--max-chars", type=int, default=20000, help="响应体回显上限")
     api.add_argument(
         "--timeout",
@@ -208,6 +222,10 @@ def main(
     prompt = prompt or read_password
 
     try:
+        if args.command == "doctor":
+            _emit(diagnose(home=args.home, profile=args.profile), out)
+            return 0
+
         manager = (
             manager_factory(args)
             if manager_factory is not None
@@ -247,6 +265,8 @@ def main(
                 confirm=args.confirm,
                 dry_run=args.dry_run,
                 output=args.output,
+                select=args.select,
+                summary=args.summary,
                 max_chars=args.max_chars,
                 timeout=args.timeout,
                 allow_prompt=sys.stdin.isatty(),

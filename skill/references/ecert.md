@@ -36,7 +36,7 @@
 
 ## 查询接口
 
-以下接口全部经浏览器实际操作触发捕获、并用 Python 独立复验（真实账号、只带 `X-Authorization` 头）；仅供网页渲染的前端初始化调用（语言、菜单、权限、字典、系统配置、纸张类型、发送模式等）未收录。第 4 列为单行 JSON 请求体骨架；括号内标注含义与必填性。
+以下接口来自实际请求记录，鉴权只需 `X-Authorization` 头；仅供网页渲染的前端初始化调用（语言、菜单、权限、字典、系统配置、纸张类型、发送模式等）未收录。第 4 列为单行 JSON 请求体骨架；括号内标注含义与必填性。
 
 **申请链路辅助**
 
@@ -59,15 +59,15 @@
 
 ## 操作接口（文件下载）
 
-以下接口经浏览器真实操作触发捕获并复验。
+以下接口来自实际请求记录；验证状态见操作列。
 
 | 用户事项 | 方法 | 路径 | 请求参数（含义·必填性） | 操作性质 |
 |---|---|---|---|---|
-| 下载已申请的电子文件（本地） | POST | `/api/engine-dzpz/Pay/webDownloadDoc` | `{"userId":"学号（必填）","fileName":"文件名（必填，如 排名证明_）","products":[{"vcid":"文件类型标识（必填）","productName":"产品名（必填）","productNum":"份数（必填）","msg":"产品编码（必填，来自 getPayProductInfoEx 响应）","status":"状态码（必填，来自 getPayProductInfoEx 响应，为 0）","pdfSerialId":"文件序列号（必填，来自 getPrintFilePictures 响应）","fileUrl":"文件哈希（必填，来自 getPrintFilePictures 响应）"}]}`（返回 ZIP 二进制流，即下载的电子文件包） | 写入（下载文件；需先经预检与预览步骤，且免费或已支付） |
+| 下载已申请的电子文件（本地） | POST | `/api/engine-dzpz/Pay/webDownloadDoc` | `{"userId":"学号（必填）","fileName":"文件名（必填，取自申请记录或页面）","products":[{"vcid":"文件类型标识（必填）","productName":"产品名（必填）","productNum":"份数（必填）","msg":"产品编码（必填，来自 getPayProductInfoEx 响应）","status":"状态码（必填，来自 getPayProductInfoEx 响应）","pdfSerialId":"文件序列号（必填，来自 getPrintFilePictures 响应）","fileUrl":"文件哈希（必填，来自 getPrintFilePictures 响应）"}]}`（返回 ZIP 二进制流，即下载的电子文件包） | 写入（下载文件；状态：已确认；需先经预检与预览步骤，且免费或已支付） |
 
 ## 结果解释
 
-- 文件申请链路分四步：① `getFilePrintType` 拿类型列表（键为 `vcPrintTypeId`）；② `getPayProductInfoEx` 预检（返回 `free:true` / 总价 0 / 产品 `msg` / `status`，免费直接可下载）；③ `getPrintFilePictures` 拿 `pdfSerialId` / `fileUrl`；④ `webDownloadDoc` 下载 ZIP（PK 头二进制流）。「发送到邮箱」分支需 `toEmail` 等字段，未深入（避免真实发邮件）。
+- 文件申请链路分四步：① `getFilePrintType` 拿类型列表（键为 `vcPrintTypeId`）；② `getPayProductInfoEx` 预检（返回 `free:true` / 总价 0 / 产品 `msg` / `status`，免费直接可下载）；③ `getPrintFilePictures` 拿 `pdfSerialId` / `fileUrl`；④ `webDownloadDoc` 下载 ZIP（PK 头二进制流）。「发送到邮箱」分支的字段与可用性未确认。
 - 订单列表（`userOrderList`）即「申请记录」页数据源，`orderId` 是单笔申请的标识。
 - 「推免生记录」「学历学位申请记录」对应各自接口，无数据时返回 `errcode:1「没有数据」`，属正常空结果，不是鉴权失败。
 

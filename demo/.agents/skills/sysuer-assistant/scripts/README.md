@@ -9,7 +9,7 @@
 - Cookie 按账号、目标服务、直连/WebVPN 分桶持久化，进程重启后不用重登。
 - 只有目标服务的只读接口确认会话有效，才返回成功并落盘——CAS 中间态不算登录成功。
 
-**目录约定**：以下命令都在 `script` 下执行。使用 `python`（需 3.11+）；首次先执行 `python -m pip install -r requirements.txt` 装齐依赖。
+**目录约定**：以下命令都在 `scripts` 下执行（源码仓库中对应 `script/`）。使用 `python`（需 3.11+）；首次先执行 `python -m pip install -r requirements.txt` 装齐依赖。
 
 ---
 
@@ -18,20 +18,21 @@
 要求 Python 3.11+：
 
 ```powershell
-cd script
+cd scripts
 python -m pip install -r requirements.txt
 ```
 
 依赖：`requests`、`cryptography`、`truststore`、`keyring`。
 
-自检（不需要账号）：
+首次自检（不需要账号，不会登录或发起校园请求，也不会输出凭据值）：
 
 ```powershell
-python -m sysuer_assistant --help
-python -m sysuer_assistant account list
+python -m sysuer_assistant doctor
 ```
 
-`account list` 的 `backend` 字段应为对应平台的系统凭据库后端，如 Windows 上的 `keyring.backends.Windows.WinVaultKeyring`、macOS 上的 `keyring.backends.macOS.Keyring`、Linux 上的 `keyring.backends.SecretService.Keyring`。
+`doctor` 返回 `ready`、`checks` 与 `next_steps`：`ready` 为 `true` 才继续登录；为 `false` 时按 `next_steps` 处理。`checks` 覆盖 Python 版本、依赖、系统凭据库后端、账号配置和数据目录权限。`account list` 的 `backend` 字段应为对应平台的系统凭据库后端，如 Windows 上的 `keyring.backends.Windows.WinVaultKeyring`、macOS 上的 `keyring.backends.macOS.Keyring`、Linux 上的 `keyring.backends.SecretService.Keyring`。
+
+账号检查中，`configured` 表示配置里是否存在 profile，`password_stored` 表示能否从系统凭据库读取密码，`source` 表示本次可用凭据来自 `store` 还是 `env`。`credential_error` / `credential_unreadable` 表示凭据库读取失败，不能据此判断密码未设置。若 `data_dir.redirected` 为 `true`，说明当前进程的 `LOCALAPPDATA` 与普通用户目录不同，`doctor` 只检查了隔离目录；应在普通终端重试，或用 `--home` 指向实际数据目录。
 
 ## 2. 设置账号
 
@@ -112,9 +113,6 @@ python -m sysuer_assistant api "https://jwxt.sysu.edu.cn/jwxt/base-info/acadyear
 | 选项 | 作用 |
 | --- | --- |
 | `target` | 目标子系统；传完整地址时可省略，从地址主机推断 |
-
-| 选项 | 作用 |
-| --- | --- |
 | `--method` | HTTP 方法，默认 `GET` |
 | `--query K=V` | 查询参数，可重复 |
 | `--json -` / `--json-file` | JSON 请求体（`-` 表示 stdin） |
@@ -126,12 +124,14 @@ python -m sysuer_assistant api "https://jwxt.sysu.edu.cn/jwxt/base-info/acadyear
 | `--confirm` | 声明已取得用户确认的写操作 |
 | `--dry-run` | 只输出将要发送的请求，不登录不发请求 |
 | `--no-login` | 只用已有会话，缺失即报错 |
+| `--select <字段>` | 只回显 JSON 顶层字段，逗号分隔 |
+| `--summary` | 不返回完整数据，只返回结构、字段名与数量摘要 |
 | `--output <文件>` | 把响应体原样写入文件（如导出 PDF） |
 
 规则：
 
 - **操作性质看语义不看方法**：`pay`、`netpay`、`library` 的只读查询也是 POST。
-  POST/PUT/PATCH/DELETE 必须显式加 `--read-only` 或 `--write`，两者互斥。
+  POST/PUT/PATCH/DELETE 必须显式加 `--read-only` 或 `--confirm`，两者互斥。
 - `--header` 不能指定 `Cookie`、`Authorization`、`X-Authorization`、`token`、
   `User-Agent`：这些由会话层按目标生成，手工覆盖会与自动鉴权冲突。
 - 只允许 `https://*.sysu.edu.cn`；`path` 既可写相对路径（按目标基址补全，
@@ -147,7 +147,10 @@ python -m sysuer_assistant api "https://jwxt.sysu.edu.cn/jwxt/base-info/acadyear
   纯文本等任意类型，内容按 UTF-8 原样发送，不做编码猜测。
 - 各目标的鉴权放置与路径基址取自 `references/<目标>.md` 的「请求头与 Cookie」
   一节；参考文档变更时 `AUTH_PLACEMENTS` 需同步。
-- 输出为 JSON，凭据值一律以 `***` 回显；超长响应截断并标注 `truncated`。
+- 输出为 JSON，凭据值与敏感查询参数一律以 `***` 回显；超长 JSON 不截断成不可解析文本，改为返回结构摘要并标注 `truncated`。
+- `outcome` 给出统一结果状态：`ok`、`empty`、`no_permission`、`session_expired`、`not_verified`、`unavailable`、`failed`。HTTP 200 但业务码失败时，`ok` 为 `false`。
+- 列表响应尽量给出 `total` 与 `returned`；需要限制字段时用 `--select`，需要只看规模时用 `--summary`。
+- 非文本响应（PDF、ZIP 等）不回显正文；用 `--output` 保存后按文件类型处理。
 
 仍需要原始 Cookie 时（如交给其它工具），才用 `--show-cookies`：
 
@@ -180,7 +183,7 @@ CAS 一次性 ticket 与各系统的 Authorization/Token 由独立命令管理�
 python -m sysuer_assistant ticket new --service "https://jwxt.sysu.edu.cn/jwxt/api/sso/cas/login?pattern=student-login"
 
 # 列出支持令牌观测的目标
-python -m sysuer_assistant token list        # pay / zhny / news / gym / lms / xgxt
+python -m sysuer_assistant token list        # pay / zhny / news / gym / lms / xgxt / ecert / library
 
 # 登录目标系统并返回它签发的令牌（默认脱敏）
 python -m sysuer_assistant token get pay     # 缴费平台 Token（经 ticket）
@@ -235,6 +238,12 @@ python -m sysuer_assistant token get library
 | 字段 | 含义 |
 | --- | --- |
 | `ok` | 是否成功 |
+| `ready` | 仅 `doctor`：环境与账号是否已满足首次使用条件 |
+| `checks` | 仅 `doctor`：Python、依赖、凭据后端、账号与数据目录检查 |
+| `next_steps` | 仅 `doctor`：按检查结果给出的下一步 |
+| `outcome` | `api` 的统一结果状态：`ok` / `empty` / `no_permission` / `session_expired` / `not_verified` / `unavailable` / `failed` |
+| `verified` | `api` 是否已由目标业务码确认结果；写操作未确认时为 `false` |
+| `business.code` / `business.message` | `api` 响应中的业务码与提示（仅在有值时出现） |
 | `action` | `login`（新登录）/ `cached`（复用缓存）/ `status` / `logout` 等 |
 | `validated` | 是否通过目标服务远端验证 |
 | `validation` | `remote`（已探活）/ `skipped`（未探活） |
@@ -271,7 +280,7 @@ python -m sysuer_assistant token get library
 - 缓存键 = SHA-256(profile) + 规范化服务地址 + `direct|webvpn`；文件名不含 NetID，不同账号/目标/网络模式互不串用。
 - 写入用临时文件 + 原子替换，失败保留旧文件；损坏、过期、版本或身份不匹配的缓存一律视为不存在。
 - 目录用 `icacls` 尽力限制为当前用户；若返回 `acl_ok: false`，说明权限收紧失败，Cookie 文件的保护强度不等同凭据库。
-- 换数据目录：`--home <路径>` 或环境变量 `SYSU_ASSISTANT_HOME`。
+- 换数据目录：`--home <路径>` 或环境变量 `SYSUER_ASSISTANT_HOME`。
 
 环境变量速查：
 

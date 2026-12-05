@@ -330,6 +330,7 @@ if ($usedVenv) {
 Write-Host ''
 Write-Host "下一步（在 $tgtScripts 下执行）："
 Write-Host ''
+Write-Host '  python -m sysuer_assistant doctor                           # 首次检查 Python、依赖、凭据库与账号'
 Write-Host '  python -m sysuer_assistant account set --netid <NetID>    # 首次设置账号，密码只写入系统凭据库'
 Write-Host '  python -m sysuer_assistant login jwxt                    # 取得会话，验证连通性'
 Write-Host ''

@@ -6,28 +6,25 @@
 
 ## 请求头与 Cookie（最简要求）
 
-| 要素 | Python 客户端 | curl 命令行 | 说明 |
-|---|---|---|---|
-| 头 `Authorization: Bearer <access_token>` | 必需 | 必需 | 缺失被 WAF/鉴权拒绝 |
-| Cookie `safeline_bot_token` | 必需 | 必需 | WAF 机器人放行凭据 |
-| Cookie `safeline_bot_challenge_ans` | 可省 | 可省 | 仅首次解挑战换 bot_token 时需要 |
-| Cookie `.AspNetCore.*` | 可省 | 可省 | 缺失仍成功 |
-| 头 `Referer: https://gym.sysu.edu.cn/` | 可省 | **必需** | curl 缺它被 nginx 拒为 403 |
-| 头 `User-Agent`（浏览器） | 可省 | **必需** | curl 缺它被 nginx 拒为 403 |
-| 头 `Origin: https://gym.sysu.edu.cn` | 可省 | **写操作必需** | 创建/取消预约缺它被业务层拒绝 |
-| 头 `Accept: application/json, text/plain, */*` | 可省 | **写操作必需** | 同上 |
-| 请求压缩 | 自动处理 | **必需 `--compressed`** | 服务端要求 `Accept-Encoding`；curl 不带则拿不到可解析响应 |
+| 要素 | 必需性 | 说明 |
+|---|---|---|
+| 头 `Authorization: Bearer <access_token>` | 必需 | 由会话层按当前 gym 会话注入 |
+| Cookie `safeline_bot_token` | 必需 | 由会话层自动回放 |
+| Cookie `safeline_bot_challenge_ans` | 可省 | 仅首次解挑战换 bot_token 时需要 |
+| Cookie `.AspNetCore.*` | 可省 | 缺失仍成功 |
+| 头 `Referer` | 必需 | 由会话层补齐 |
+| 头 `User-Agent` | 必需 | 由会话层补齐 |
+| 头 `Origin` | 写操作必需 | 创建/取消预约缺它被业务层拒绝 |
+| 头 `Accept` | 写操作必需 | 同上 |
+| 请求压缩 | 自动处理 | 服务端要求 `Accept-Encoding`，会话层自动声明并解压 |
 
-最简请求：`Authorization: Bearer <token>` + `Cookie: safeline_bot_token=<值>`；curl 另需 `Referer`、浏览器 `User-Agent` 与 `--compressed`。
+以下要求由 `api` 自动满足；调用方只需提供路径、查询参数或 JSON 请求体。
 
 ## 注意事项
 
-- **`--compressed` 必须带**。服务端要求请求声明 `Accept-Encoding`，但 curl 声明后不会自动解压，不加 `--compressed` 得到的是 gzip 二进制流；只有 `-H "Accept-Encoding: ..."` 而不加 `--compressed` 仍无法解析响应。
-- **`Referer` 与 `User-Agent` 对 curl 必需**。服务端 nginx 对 curl 默认头会返回 `403 Access Forbidden`；用 curl 发请求时需带 `Referer: https://gym.sysu.edu.cn/` 与浏览器 `User-Agent`。
-- **写操作还需 `Origin` 与 `Accept`**。创建、取消预约只带 `Authorization` 会被服务端以业务话术拒绝：创建返回 `{"Code":400,"Result":"系统繁忙，请重试。当前系统时间：…"}`，或纯文本「您的当前页面已不是最新，请刷新后再次提交」。补齐 `Origin: https://gym.sysu.edu.cn` 与 `Accept: application/json, text/plain, */*` 后一次通过。查询接口不需要这两个头。
+- **写操作还需 `Origin` 与 `Accept`**。创建、取消预约只带 `Authorization` 时，服务端可能返回 `{"Code":400,"Result":"系统繁忙，请重试。当前系统时间：…"}`，或纯文本「您的当前页面已不是最新，请刷新后再次提交」。补齐 `Origin: https://gym.sysu.edu.cn` 与 `Accept: application/json, text/plain, */*` 后可正常提交。查询接口不需要这两个头。
 - **`safeline_bot_token` 会过期**。过期后业务接口返回 WAF 挑战 HTML；重新 `login gym` 解挑战刷新，不要重试旧值。建议写操作前先 `login gym --force` 刷新一次，再立即取令牌调用。
-- **`--noproxy '*'`**：本机代理转发不了 `*.sysu.edu.cn`，curl 必须绕过；走代理会落到校园统一 403 页。
-- 取凭据：`login gym --show-cookies` 取 `safeline_bot_token`，`token get gym --show` 取 `Authorization` 令牌。令牌字段名是 `token`；**`--show` 不可省**，否则只得到占位值（长度约 19，会被服务端拒绝）。
+- 取凭据：统一使用 `python -m sysuer_assistant login gym` 与 `python -m sysuer_assistant api ...`；会话层自动注入 Cookie 与令牌，不导出、不手工拼接。
 
 ## 查询接口
 
@@ -53,9 +50,9 @@
 
 | 用户事项 | 方法 | 路径 | 请求参数（含义·必填性） | 操作性质 |
 |---|---|---|---|---|
-| 创建场馆预约 | POST | `/api/BookingRequestVenue` | `{"Identity":"客户端生成的预约标识（必填，算法见「预约构造算法」）","BookingId":"对外单号（必填，算法见「预约构造算法」）","VenueTypeId":"场馆类型标识（必填，来自类型列表）","VenueBookings":[{"VenueId":"场地标识（必填，候补时置 null）","VenueName":"场地名称（必填，候补时置 null）","TimeSlots":[{"Date":"预约日期（必填，取当日零点的 UTC ISO 串）","Start":"起始时刻（必填，HH:mm）","End":"结束时刻（必填，HH:mm）"}]}],"Participants":"参与者数组（正式预约为空数组；邀请时填对方 NetID）","Status":"预约状态（必填，正式预约 Accepted / 候补 WaitingList）","Description":"场馆类型名称（必填，正式预约取类型名；候补为 候补排队: <类型名>）","CreatedAt":"创建时间（必填，ISO 串）","UpdatedAt":"更新时间（必填，ISO 串）","ActionedBy":"操作人 NetID（必填，取自授权上下文，与预约人一致）","IsCash":"是否现金支付（必填，预算运动时总额 > 余额时为 true）","Charge":"费用（必填，按费用模板预算，见下）"}` | 写入 |
-| 取消场馆预约 | DELETE | `/api/BookingRequestVenue/{Identity}` | 路径参数 `{Identity}=预约标识（必填，取自本人预约记录的 `Identity` 字段，**不是** `BookingId`）`；**无请求体** | 写入；成功返回 `204` |
-| 邀请预约参与者 | POST | `/api/BookingRequestVenue/{Identity}/Participants` | 路径参数 `{Identity}=预约标识（必填，来自本人预约记录）`；请求体 `{"Participants":["被邀请人标识（必填，数组）"]}` | 写入 |
+| 创建场馆预约 | POST | `/api/BookingRequestVenue` | `{"Identity":"客户端生成的预约标识（必填，算法见「预约构造算法」）","BookingId":"对外单号（必填，算法见「预约构造算法」）","VenueTypeId":"场馆类型标识（必填，来自类型列表）","VenueBookings":[{"VenueId":"场地标识（必填，候补时置 null）","VenueName":"场地名称（必填，候补时置 null）","TimeSlots":[{"Date":"预约日期（必填，取当日零点的 UTC ISO 串）","Start":"起始时刻（必填，HH:mm）","End":"结束时刻（必填，HH:mm）"}]}],"Participants":"参与者数组（正式预约为空数组；邀请时填对方 NetID）","Status":"预约状态（必填，正式预约 Accepted / 候补 WaitingList）","Description":"场馆类型名称（必填，正式预约取类型名；候补为 候补排队: <类型名>）","CreatedAt":"创建时间（必填，ISO 串）","UpdatedAt":"更新时间（必填，ISO 串）","ActionedBy":"操作人 NetID（必填，取自授权上下文，与预约人一致）","IsCash":"是否现金支付（必填，预算运动时总额 > 余额时为 true）","Charge":"费用（必填，按费用模板预算，见下）"}` | 写入；状态：已确认 |
+| 取消场馆预约 | DELETE | `/api/BookingRequestVenue/{Identity}` | 路径参数 `{Identity}=预约标识（必填，取自本人预约记录的 `Identity` 字段，**不是** `BookingId`）`；**无请求体** | 写入；状态：已确认（返回 `204`） |
+| 邀请预约参与者 | POST | `/api/BookingRequestVenue/{Identity}/Participants` | 路径参数 `{Identity}=预约标识（必填，来自本人预约记录）`；请求体 `{"Participants":["被邀请人标识（必填，数组）"]}` | 写入；状态：未确认 |
 
 候补变更与支付操作路径未在此确认。
 
@@ -80,7 +77,7 @@ BookingId = md5_hex("SYSU888BOOKING-" + Identity + str(epoch_seconds))
 
 - `Identity`：上一步刚生成的 UUID 串（含连字符）。
 - `epoch_seconds`：`floor(当前时间 / 1000)`，即客户端秒级时间戳。
-- `hashStr`：**可留空**。页面自身的 `hashStr` 状态初值即 `null`，提交时按 `this.hashStr || ''` 传空串，因此第三段为空，单号以 `.` 结尾。留空不影响预约，可正常创建成功。
+- `hashStr`：**可留空**。页面自身的 `hashStr` 状态初值即 `null`，提交时按 `this.hashStr || ''` 传空串，因此第三段为空，单号以 `.` 结尾。留空不影响预约，创建链路已确认。
 - 盐 `SYSU888BOOKING-` 是固定常量。
 
 参考实现：
@@ -107,7 +104,7 @@ def gen_booking_id(identity: str, hash_str: str = "") -> str:
 
 | 字段 | 取值 |
 |---|---|
-| `TimeSlots[].Date` | 预约日期当天**零点的 UTC ISO 串**，如 `2026-11-30T00:00:00.000Z` |
+| `TimeSlots[].Date` | 预约日期当天**零点的 UTC ISO 串**（格式 `YYYY-MM-DDT00:00:00.000Z`） |
 | `TimeSlots[].Start` / `End` | 本地时刻 `HH:mm`，直接取时段接口返回的值 |
 | `CreatedAt` / `UpdatedAt` | 提交时刻的 ISO 串 |
 
@@ -151,4 +148,4 @@ def gen_booking_id(identity: str, hash_str: str = "") -> str:
 
 ## 限制
 
-查询到可用时段不等于预约成功，也不保证后续仍有名额。取消操作无二次确认，调用前须取得用户明确授权。
+查询到可用时段不等于预约成功，也不保证后续仍有名额。取消操作在页面上无二次确认；Agent 仍须按写操作协议完成两次确认。

@@ -1,4 +1,4 @@
-"""tools/sync_skill.py — 维护源同步到 demo，并校验一致性。"""
+"""把源码侧的 Skill、脚本与 Agent 规则同步到 demo。"""
 
 from __future__ import annotations
 
@@ -32,6 +32,7 @@ def mirror(src: Path, dst: Path, patterns: tuple[str, ...]) -> None:
 
 if __name__ == "__main__":
     mirror(SRC_SKILL, DST_SKILL, ("SKILL.md", "references/*.md"))
+    mirror(SRC_PKG, DST_SKILL, ("README.md",))
     mirror(
         SRC_PKG,
         DST_PKG,

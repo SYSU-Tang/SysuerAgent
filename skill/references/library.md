@@ -21,30 +21,13 @@
 
 ### 获取 Token
 
-通过匿名接口获取，无需登录、无需 Cookie：
+通过匿名接口获取，无需登录、无需 Cookie。通常不需要手工取令牌；`api` 会自动签发并注入。需要单独确认令牌可签发时：
 
-```bash
-curl -X POST "https://libis.sysu.edu.cn/jwt/api/Auth/AccessToken" \
-  -H "Content-Type: application/json" \
-  -d '{"orgCode":"sysu","OrgTokenLink":"https://libis.sysu.edu.cn/jwt/api/Auth/AccessToken"}'
+```powershell
+python -m sysuer_assistant token get library
 ```
 
-响应：
-
-```json
-{
-  "statusCode": "200",
-  "data": {
-    "token": "eyJ...",
-    "tokenExpiredAt": "2026-12-03T14:30:47.3263667+08:00",
-    "refreshToken": "...",
-    "refreshTokenExpireAt": "2026-12-03T14:30:47.3263671+08:00"
-  },
-  "token_type": "Bearer"
-}
-```
-
-- 取 `data.token` 作为 `Authorization: Bearer <token>` 的值
+- 响应中的 `data.token` 由模块用于 `Authorization: Bearer <token>`，默认脱敏，不写入回复或文件
 - 请求体字段 `orgCode` 为机构代码（中山大学为 `sysu`），`OrgTokenLink` 为接口地址自身
 - 响应中的 `refreshToken` 无独立刷新端点，过期后重新调用本接口即可
 
@@ -71,7 +54,6 @@ curl -X POST "https://libis.sysu.edu.cn/jwt/api/Auth/AccessToken" \
 | 第三方数据库检索 | POST | `/thirdparty-search/thirdparty-search-main` | `{"pageIndex":页码（必填，从 1 开始），"pageSize":每页条数（必填），"rule":规则对象（必填，ruleBody 可为空串），"filterRule":过滤规则（必填，可为空），"tSearchType":第三方类型编码（必填，3=中文库，6=外文库）}` | 只读 |
 | 访问指纹 | GET | `/useridentify/api/login-config/fingerprint` | 无参数 | 只读 |
 | 获取访问令牌 | POST | `/jwt/api/Auth/AccessToken` | `{"orgCode":"机构代码（必填，中山大学为 sysu）","OrgTokenLink":"令牌接口地址（必填，填本接口地址）"}`（无需认证，返回 `data.token`） | 只读 |
-| 行为日志上报 | POST | `/loganalysis/api/log-write/write-log` | 内部使用，无需外部调用 | 写入 |
 
 ## 文献详情页接口
 
@@ -319,11 +301,9 @@ data: {"success":false,"type":"message","text":" on Deep Learning","over":false,
 
 ### 1. 标题检索
 
-```bash
-curl -X POST "https://libis.sysu.edu.cn/gateway/articlesearch/api/search/asset-search@4" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer <BasicToken>" \
-  -d '{
+```powershell
+@'
+{
     "aggsField": null,
     "usePreference": false,
     "sortTypes": "",
@@ -344,7 +324,8 @@ curl -X POST "https://libis.sysu.edu.cn/gateway/articlesearch/api/search/asset-s
     "keywords": "YOLO26",
     "useCE": false,
     "useSynonym": false
-  }'
+}
+'@ | python -m sysuer_assistant api library "/search/asset-search@4" --method POST --read-only --json -
 ```
 
 ### 2. 标题 AND 摘要组合

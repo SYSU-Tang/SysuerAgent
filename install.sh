@@ -26,7 +26,7 @@ usage() {
 
 安装内容：
   <目标目录>/SKILL.md                Skill 入口
-  <目标目录>/references/             13 份业务参考
+  <目标目录>/references/             14 份系统业务参考，另含 1 份校园公开知识
   <目标目录>/README.md               模块使用指南
   <目标目录>/scripts/                Python 包 sysuer_assistant 及其依赖声明
 EOF
@@ -221,6 +221,7 @@ cat <<EOF
 
 下一步（在 $TARGET_ABS/scripts 下执行）：
 
+  python -m sysuer_assistant doctor                           # 首次检查 Python、依赖、凭据库与账号
   python -m sysuer_assistant account set --netid <NetID>    # 首次设置账号，密码只写入系统凭据库
   python -m sysuer_assistant login jwxt                    # 取得会话，验证连通性
 

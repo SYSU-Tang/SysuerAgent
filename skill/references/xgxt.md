@@ -35,14 +35,14 @@
 
 ## 各服务子系统查询接口
 
-以下接口均来自对应服务页的实际请求记录，关键接口经调用验证。路径为完整路径：多数子系统带服务前缀（如 `/jxj/api/...`），请求发往对应域名；`freshman.sysu.edu.cn` 下的服务需先经其 SSO 登录。未标域名的默认 `xgxt.sysu.edu.cn`。各子系统均有自己的 `/〈前缀〉/api/sm-sso/authority/users/current` 会话接口，不重复列出。通用下拉选项接口返回 `data:[{value,label}]`。
+以下接口来自对应服务页的请求记录；关键只读接口可用性已确认，其余按操作列标注。路径为完整路径：多数子系统带服务前缀（如 `/jxj/api/...`），请求发往对应域名；`freshman.sysu.edu.cn` 下的服务需先经其 SSO 登录。未标域名的默认 `xgxt.sysu.edu.cn`。各子系统均有自己的 `/〈前缀〉/api/sm-sso/authority/users/current` 会话接口，不重复列出。通用下拉选项接口返回 `data:[{value,label}]`。
 
 ### 奖学金（/jxj，一年级奖学金 /ynjjxj 同构）
 
 | 用户事项 | 方法 | 路径 | 请求参数（含义·必填性） | 操作性质 |
 |---|---|---|---|---|
 | 查询可申请学年列表 | GET | `/jxj/api/sm-jxj/apply/hjxn/drop` | 无参数 | 只读 |
-| 查询评定条件（奖学金类别）列表 | GET | `/jxj/api/sm-jxj/apply/pdtj/drop` | `xn=学年（必填，如 2025-2026，取自 hjxn/drop）` | 只读；返回国家/学校/捐赠奖学金类别 |
+| 查询评定条件（奖学金类别）列表 | GET | `/jxj/api/sm-jxj/apply/pdtj/drop` | `xn=学年（必填，取自 hjxn/drop）` | 只读；返回国家/学校/捐赠奖学金类别 |
 | 查询学年奖学金办理卡片列表 | GET | `/jxj/api/sm-jxj/apply/view/work` | `xn=学年（必填）&jxlxm=奖学金类别码（可空；1=国家，2=学校，3=捐赠）` | 只读；含 jxmc、kssj/jssj、sqid（已申请时非空） |
 | 查询本人申请进度 | GET | `/jxj/api/sm-jxj/apply/progress` | `sqid=申请ID（必填）` | 只读；本人业务 |
 | 查询本人申请详情 | GET | `/jxj/api/sm-jxj/apply/student/details` | `sqid=申请ID（必填）` | 只读；本人业务 |
@@ -54,13 +54,13 @@
 | 用户事项 | 方法 | 路径 | 请求参数（含义·必填性） | 操作性质 |
 |---|---|---|---|---|
 | 查询评定学年列表 | GET | `/zxj/api/sm-zxj/national/apply/gjzxjpdxn/drop` | 无参数 | 只读 |
-| 查询学年助学金办理卡片 | GET | `/zxj/api/sm-zxj/national/apply/work/card` | `gjzxjpdxn=评定学年（必填，如 2026-2027）` | 只读；含 gjzxjsqId（本人申请ID）、gjzxjspzt（审批状态码）、办理窗口 |
+| 查询学年助学金办理卡片 | GET | `/zxj/api/sm-zxj/national/apply/work/card` | `gjzxjpdxn=评定学年（必填，取自评定学年筛选）` | 只读；含 gjzxjsqId（本人申请ID）、gjzxjspzt（审批状态码）、办理窗口 |
 
 ### 勤工助学（/qgzx）
 
 | 用户事项 | 方法 | 路径 | 请求参数（含义·必填性） | 操作性质 |
 |---|---|---|---|---|
-| 查询岗位招聘分页 | GET | `/qgzx/api/sm-qgzx/gwsq` | `pageNum=页码（必填）&pageSize=每页数量（必填）&qgzxnd=年度（页面携带，如 2026）` | 只读；含岗位名、类型、校区、招聘窗口、state |
+| 查询岗位招聘分页 | GET | `/qgzx/api/sm-qgzx/gwsq` | `pageNum=页码（必填）&pageSize=每页数量（必填）&qgzxnd=年度（页面携带，取自当前学年）` | 只读；含岗位名、类型、校区、招聘窗口、state |
 | 查询岗位详情 | GET | `/qgzx/api/sm-qgzx/qgzxgw/get` | `qgzxgwId=岗位ID（必填，取自列表或待办 pcUrl）` | 只读；含职责、要求、薪酬、联系人 |
 | 查询校区选项 | GET | `/qgzx/api/sm-qgzx/gwsq/xylist/get` | 无参数 | 只读 |
 | 查询岗位类型选项 | GET | `/qgzx/api/sm-qgzx/gwsq/gwlxlist/get` | 无参数 | 只读 |

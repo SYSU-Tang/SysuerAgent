@@ -33,14 +33,14 @@
 | 查询教学楼列表 | GET | `/jwxt/base-info/teaching-building/pull` | `campusId=校区标识（可选，来自校区列表；空值可传，省略返回全部）` | 只读辅助查询 |
 | 查询教室字典 | GET | `/jwxt/base-info/classroom/queryclassroombymulticondition` | `campusId=校区标识（可选，空值可传）&buildingId=教学楼标识（可选，来自教学楼列表）&classroomCode=教室编号或名称关键字（可选）` | 只读辅助查询 |
 | 查询全部教室 | POST | `/jwxt/base-info/classroom/getClassRoomAllPull` | `{"queryParam":"过滤参数（可选，页面传 null）"}` | 只读辅助查询 |
-| 查询通用码表 | GET | `/jwxt/base-info/codedata/findcodedataNames` | `datableNumber=码表编号（必填，取值来自页面配置；已知取值 233 星期、204 授课语言、387 特殊课程类别、436 请假事由，另见 97 培养类别、127 培养层次、135 学科门类、352 课程性质）` | 只读辅助查询 |
+| 查询通用码表 | GET | `/jwxt/base-info/codedata/findcodedataNames` | `datableNumber=码表编号（必填，具体编号取自页面配置或当前调用上下文）` | 只读辅助查询 |
 | 查询课程类别下拉 | GET | `/jwxt/base-info/base-category/box` | 无参数（课程库页面） | 只读辅助查询 |
 | 查询培养类别下拉 | GET | `/jwxt/base-info/base-category/SfqyBox` | 无参数（课程完成统计页面） | 只读辅助查询 |
 | 查询招生单位下拉 | POST | `/jwxt/base-info/department/recruitUnitPull` | `{"departmentName":"单位名称（可选，null）","subordinateDepartmentNumber":"上级单位编号（可选，null）","id":"单位标识（可选，null）"}` | 只读辅助查询 |
 | 查询今日课程 | GET | `/jwxt/timetable-search/classTableInfo/queryTodayStudentClassTable` | `academicYear=学期编码（必填，YYYY-N；省略返回系统异常）` | 只读 |
 | 查询指定周课表 | GET | `/jwxt/timetable-search/classTableInfo/queryStudentClassTable` | `academicYear=学期编码（必填，YYYY-N）&weekly=指定教学周次（必填，整数）` | 只读 |
 | 查询课表辅助视图 | GET | `/jwxt/timetable-search/classTableInfo/selectStudentClassTable` | `academicYear=学期编码（必填，YYYY-N）&weekly=教学周次（页面按学期与当前周传参）` | 只读辅助查询 |
-| 查询学生课表打印数据 | POST | `/jwxt/timetable-search/stuTimeTabPrint/studentQuery` | `{"acadYear":"学期编码（必填，YYYY-N）","submitFlag":"查询提交标记（示例取 1）","nothroughCourseFlag":"是否包含未通过课程（示例取 1）"}`（页面仅传这三个字段，未传 stuId 与 week） | 只读辅助查询 |
+| 查询学生课表打印数据 | POST | `/jwxt/timetable-search/stuTimeTabPrint/studentQuery` | `{"acadYear":"学期编码（必填，YYYY-N）","submitFlag":"查询提交标记（取自页面提交参数）","nothroughCourseFlag":"是否包含未通过课程（取自页面提交参数）"}`（页面仅传这三个字段，未传 stuId 与 week） | 只读辅助查询 |
 | 查询调停课申请列表 | POST | `/jwxt/schedule/agg/mediationApply/timetable/list` | `{"pageNo":"页码（可选）","pageSize":"每页条数（可选）","total":"是否统计总数（可选）","param":{"yearTerm":"学期编码（可选，YYYY-N）"}}`（课表查询页面） | 只读辅助查询 |
 | 查询全校开课信息 | POST | `/jwxt/schedule/agg/schoolOpeningCoursesSchedule/querySchoolOpeningCourses` | `{"pageNo":"页码（可选）","pageSize":"每页条数（可选）","total":"是否统计总数（可选）","param":{"yearTerm":"起始学期编码（可选，YYYY-N）","endYearTerm":"结束学期编码（可选，YYYY-N）","courseName":"课程名称关键字（可选）","courseNumber":"课程编号（可选）","classNumber":"教学班号（可选）","className":"教学班名称（可选）","teachingNum":"教师编号（可选）","openingUnitNumber":"开课单位编号（可选，来自单位列表）","openingSchoolNumber":"开课校区标识（可选，来自校区列表）","courseCategoryNumber":"课程类别编码（可选，取值来自页面配置）","classLevelNumber":"年级或层次编号（可选，取值来自页面配置）","classRoomID":"教室标识（可选，来自教室字典）","teachingBuildingID":"教学楼标识（可选，来自教学楼列表）","teachingTypeNumber":"教学类型编码（可选，取值来自页面配置）","weekDay":"上课星期（可选，1–7）","beginWeek":"起始周（可选，整数）","endWeek":"结束周（可选，整数）","beginLesson":"起始节次（可选，整数）","endLesson":"结束节次（可选，整数）"}}`（页面最小请求 param 仅含 yearTerm） | 只读 |
 | 查询教室上课与空闲占用 | POST | `/jwxt/schedule/agg/classroomOccupy/pageCheckList?code=jwxsd_jsskqkjkxjscx` | `{"pageNo":"页码（可选）","pageSize":"每页条数（可选）","total":"是否统计总数（可选）","param":{"campusId":"校区标识（页面必选，来自校区列表）","teachingBuildID":"教学楼标识（页面必选，来自教学楼列表）","classroomID":"教室标识（页面必选，来自教室字典）","dates":["起止日期数组（可选）"],"dateA":"查询起始日期（可选，YYYY-MM-DD）","dateB":"查询结束日期（可选，YYYY-MM-DD）","weekOrTime":"查询类别（可选，time 按日期/week 按周次）"}}`（教室占用页面点击查询） | 只读 |
@@ -48,15 +48,15 @@
 | 查询自习室分页 | POST | `/jwxt/schedule/agg/selfStudyClassRoom/pageListStudyClassroom` | `{"pageNo":"页码（可选）","pageSize":"每页条数（可选）","param":{"dateStr":"查询日期（可选，YYYY-MM-DD）","teachingBuildIDs":["教学楼标识（可选，来自教学楼列表）"],"startClassTimes":"起始节次（可选，整数）","endClassTimes":"结束节次（可选，整数）","classRoomTagList":["教室标签（可选，003 自习室/002 研讨室）"]}}` | 只读 |
 | 查询教室周占用 | POST | `/jwxt/schedule/agg/classRoomUseState/week/classTimes` | `{"sumClassesID":"合班或教学班标识（可选，来自课表/开课/选课响应）","weekTimesList":["周次（可选，整数数组）"]}` | 只读辅助查询 |
 | 查询选课阶段 | GET | `/jwxt/choose-course-front-server/classCourseInfo/selectCourseInfo` | 无参数 | 只读 |
-| 查询新选课系统学期 | GET | `/jwxt/choose-course-front-server/stuCollectedCourse/getYearTerm` | 无参数（返回学期编码字符串，如 2026-1） | 只读辅助查询 |
-| 查询主选课课程分页 | POST | `/jwxt/choose-course-front-server/classCourseInfo/course/list` | `{"pageNo":"页码（必填，从 1 开始）","pageSize":"每页条数（必填）","total":"是否统计总数（可选，页面传 true）","param":{"semesterYear":"学期编码（必填，取自选课阶段或新选课系统学期）","selectedType":"选课轮次（必填，取值见「选课轮次与课程类别」）","selectedCate":"课程类别（必填，与轮次配对，取值同表）","courseName":"课程名称关键字（可选）","studyCampusId":"修读校区标识（可选，来自校区列表）","week":"上课星期（可选，来自码表 233 的 dataNumber）","classTimes":"节次（可选，来自学期节次列表的 sectionNumber）","courseUnitNum":"开课单位编号（可选）","teachingTeacherNum":"教师编号（可选）","teachingLanguageCode":"授课语言编码（可选，来自码表 204）","specialClassCode":"特殊课程类别编码（可选，来自码表 387）","hiddenConflictStatus":"是否隐藏冲突课程（页面传 0）","hiddenSelectedStatus":"是否隐藏已选课程（页面传 1 隐藏、0 显示）","hiddenEmptyStatus":"是否隐藏无余量课程（页面传 1 隐藏、0 显示）","vacancySortStatus":"是否按余量排序（页面传 1 排序、0 不排序）","collectionStatus":"是否只看收藏（页面传 1 只看、0 全部）"}}`（仅选课阶段内返回课程数据，阶段外返回 600 / 52021100「该阶段选课已经结束」） | 只读；仅选课阶段内返回数据 |
+| 查询新选课系统学期 | GET | `/jwxt/choose-course-front-server/stuCollectedCourse/getYearTerm` | 无参数（返回学期编码字符串） | 只读辅助查询 |
+| 查询主选课课程分页 | POST | `/jwxt/choose-course-front-server/classCourseInfo/course/list` | `{"pageNo":"页码（必填，从 1 开始）","pageSize":"每页条数（必填）","total":"是否统计总数（可选，按页面语义传布尔值）","param":{"semesterYear":"学期编码（必填，取自选课阶段或新选课系统学期）","selectedType":"选课轮次（必填，取自选课阶段与页面当前轮次）","selectedCate":"课程类别（必填，与轮次配对，取自页面当前类别）","courseName":"课程名称关键字（可选）","studyCampusId":"修读校区标识（可选，来自校区列表）","week":"上课星期（可选，来自上课星期码表的 dataNumber）","classTimes":"节次（可选，来自学期节次列表的 sectionNumber）","courseUnitNum":"开课单位编号（可选）","teachingTeacherNum":"教师编号（可选）","teachingLanguageCode":"授课语言编码（可选，来自授课语言码表）","specialClassCode":"特殊课程类别编码（可选，来自特殊课程类别码表）","hiddenConflictStatus":"是否隐藏冲突课程（按页面语义传布尔值或对应标记）","hiddenSelectedStatus":"是否隐藏已选课程（按页面语义传对应标记）","hiddenEmptyStatus":"是否隐藏无余量课程（按页面语义传对应标记）","vacancySortStatus":"是否按余量排序（按页面语义传对应标记）","collectionStatus":"是否只看收藏（按页面语义传对应标记）"}}`（仅选课阶段内返回课程数据，阶段外返回 600 / 52021100「该阶段选课已经结束」） | 只读；仅选课阶段内返回数据 |
 | 查询选课课程分页 | POST | `/jwxt/choose-course-front-server/schoolCourse/pageList` | `{"pageNo":"页码（可选）","pageSize":"每页条数（可选）","total":"是否统计总数（可选，页面传 false）","param":{"courseName":"课程名称关键字（可选）","studyCampusId":"修读校区标识（可选）","week":"上课星期（可选，1–7）","classTimes":"节次（可选）","courseUnitNum":"开课单位编号（可选）","teachingTeacherNum":"教师编号（可选）","hiddenSelectedStatus":"是否隐藏已选课程（页面传 0）","teachingLanguageCode":"授课语言编码（可选，空为全部）","type":"课程模式或入口类型（页面传 1）"}}` | 只读；阶段状态会影响结果 |
 | 查询本人已选课程 | POST | `/jwxt/choose-course-front-server/selectedCourse/list` | `{"pageNo":"页码（必填）","pageSize":"每页条数（必填）","total":"是否统计总数（可选，页面传 true）","param":{"successStatus":"是否包含选课成功（可选，页面传 1 包含、0 排除）","failureStatus":"是否包含选课失败（可选，同上）","retiredClass":"是否包含已退课程（可选，同上）","waitingScreen":"是否包含待筛选（可选，同上）","courseCateCode":"课程类别编码（可选，空为全部）"}}`（返回当前学期已选课程与学分合计） | 只读 |
 | 查询体育志愿排序 | POST | `/jwxt/choose-course-front-server/selectedCourse/sportsSelectedlist` | 无请求体（返回本人体育课程志愿列表，含 `volunteerNum` 志愿序号与 `studentFilterID` 标识） | 只读；需体育选课阶段与对应权限 |
 | 查询选课两级制配置 | GET | `/jwxt/choose-course-front-server/selectedCourse/getTwoTier` | 无参数 | 只读辅助查询 |
 | 查询选课历史结果 | POST | `/jwxt/choose-course-front-server/electiveCourseResult/queryHistory` | `{"pageNo":"页码（必填）","pageSize":"每页条数（必填）","param":{"successFlag":"是否包含成功记录（可选，1 包含）","failureFlag":"是否包含失败记录（可选，1 包含）","retiredFlag":"是否包含退课记录（可选，1 包含）"}}` | 只读 |
 | 查询热门课程适用学期 | POST | `/jwxt/choose-course-front-server/hotCourse/selectSemester` | `{}`（请求体可空，返回默认学期编码） | 只读辅助查询 |
-| 查询热门课程分页 | POST | `/jwxt/choose-course-front-server/hotCourse/list` | `{"pageNo":"页码（必填性未确认，示例必传）","pageSize":"每页条数（必填性未确认，示例必传）","param":{"type":"热门课程类别（必填性未确认，示例取 1）"}}` | 只读 |
+| 查询热门课程分页 | POST | `/jwxt/choose-course-front-server/hotCourse/list` | `{"pageNo":"页码（必填性未确认，页面必传）","pageSize":"每页条数（必填性未确认，页面必传）","param":{"type":"热门课程类别（必填性未确认，取自页面配置）"}}` | 只读 |
 | 查询辅修选课阶段 | GET | `/jwxt/choose-course-front-server/minor/classCourseInfo/selectCourseInfo` | 无参数（需辅修学籍；无辅修学籍返回 52021165 用户不存在辅修学籍） | 只读；需辅修学籍 |
 | 查询辅修微专业 | GET | `/jwxt/choose-course-front-server/minor/classCourseInfo/selectMicroMajor` | 无参数（需辅修学籍；返回同上） | 只读；需辅修学籍 |
 | 查询辅修课程分页 | POST | `/jwxt/choose-course-front-server/minor/classCourseInfo/course/list` | `{"pageNo":"页码（可选）","pageSize":"每页条数（可选）","total":"是否统计总数（可选，页面传 false）","param":{"courseName":"课程名称关键字（可选）","studyCampusId":"修读校区标识（可选）","week":"上课星期（可选）","classTimes":"节次（可选）","courseUnitNum":"开课单位编号（可选）","teachingTeacherNum":"教师编号（可选）","hiddenSelectedStatus":"是否隐藏已选课程（页面传 0）","vacancySortStatus":"是否按余量排序（页面传 0）","hiddenEmptyStatus":"是否隐藏无余量课程（页面传 0）","teachingLanguageCode":"授课语言编码（可选）","cultivateTypeCode":"培养类型编码（页面传 02）","microMajorNum":"微专业编号（页面传 null）"}}` | 只读；需辅修学籍 |
@@ -72,30 +72,30 @@
 | 查询排名与学分统计 | GET | `/jwxt/achievement-manage/score-check/getSortByYear` | `scoSchoolYear=学年编码（可选）&scoSemester=学期序号（可选）&trainTypeCode=修读类别编码（可选，来自成绩筛选条件）&addScoreFlag=是否包含附加分（可选，布尔语义）` | 只读 |
 | 查询等级制成绩分页 | POST | `/jwxt/achievement-manage/achievement/selfPageList` | `{"pageNo":"页码（可选）","pageSize":"每页条数（可选）","total":"是否统计总数（可选）","param":{"categoryCode":"成绩或修读类别代码（可选，取值来自页面配置）","schoolSemester":"学期编码（可选，YYYY-N）","courseTypeCode":"课程类别编码（可选，取值来自页面配置）","courseName":"课程名称关键字（可选）","courseNum":"课程编号（可选）","finalAchievement":"按最终成绩过滤（可选，数值）"}}` | 只读 |
 | 查询四六级成绩 | POST | `/jwxt/achievement-manage/englishGradeAchievement/stuPageList` | `{"pageNo":"页码（必填）","pageSize":"每页条数（必填）","total":"是否统计总数（可选，页面传 true）","param":{}}`（四六级成绩页面） | 只读 |
-| 查询毕业学分完成情况 | POST | `/jwxt/gradua-degree/graduatemsg/studentsGraduationExamination/creditHoursStu` | 查询串 `cultureTypeCode=修读或培养类别编码（可选，示例取 01 主修）`；请求体为空字符串（课程完成统计页面） | 只读 |
-| 查询毕业课程明细 | POST | `/jwxt/gradua-degree/graduatemsg/studentsGraduationExamination/studentCourse` | `{"pageNo":"页码（可选）","pageSize":"每页条数（可选）","total":"是否统计总数（可选）","param":{"cultureTypeCode":"培养类别编码（示例取 01 主修）"}}`（课程完成统计页面） | 只读 |
+| 查询毕业学分完成情况 | POST | `/jwxt/gradua-degree/graduatemsg/studentsGraduationExamination/creditHoursStu` | 查询串 `cultureTypeCode=修读或培养类别编码（可选，取自页面培养类别配置）`；请求体为空字符串（课程完成统计页面） | 只读 |
+| 查询毕业课程明细 | POST | `/jwxt/gradua-degree/graduatemsg/studentsGraduationExamination/studentCourse` | `{"pageNo":"页码（可选）","pageSize":"每页条数（可选）","total":"是否统计总数（可选）","param":{"cultureTypeCode":"培养类别编码（取自页面培养类别配置）"}}`（课程完成统计页面） | 只读 |
 | 查询个人培养方案 | GET | `/jwxt/training-programe/training-programe/undergradute/student/personalMainProgram` | 无参数（个人培养方案页面） | 只读 |
 | 查询培养方案基础信息 | GET | `/jwxt/training-programe/trainingBasicInfo/getBasicInformation` | `id=培养方案标识（可选，来自个人方案响应 id）`（个人培养方案页面） | 只读 |
 | 查询培养方案课程表 | GET | `/jwxt/training-programe/schemeSubmitAgg/getTableByProgramId` | `programId=培养方案标识（可选，来自个人方案响应 id）`（个人培养方案页面） | 只读 |
-| 查询毕业学分要求 | GET | `/jwxt/training-programe/trainingReqGraduate/showReqGraduateCreits` | `grade=年级（可选，取值来自学籍信息）&cultivateId=培养方案标识（可选，来自个人方案）&cultivateCategoryId=课程类别编码（可选，示例取 01）`（个人培养方案页面） | 只读 |
+| 查询毕业学分要求 | GET | `/jwxt/training-programe/trainingReqGraduate/showReqGraduateCreits` | `grade=年级（可选，取值来自学籍信息）&cultivateId=培养方案标识（可选，来自个人方案）&cultivateCategoryId=课程类别编码（可选，取自页面课程类别配置）`（个人培养方案页面） | 只读 |
 | 查询毕业要求说明 | GET | `/jwxt/training-programe/requirementNotes/showRequirementNotes` | `grade=年级（可选）&cultivateId=培养方案标识（可选）&cultivateCategoryId=课程类别编码（可选）`（个人培养方案页面） | 只读 |
-| 查询培养方案筛选下拉 | GET | `/jwxt/training-programe/training-programe/undergradute/baseinfo/left` | `grade=年级（可选）&professionCode=专业编码（可选）&professionId=专业标识（可选）&programType=方案类别（示例取 student）&stuNum=学号（可选）`（个人培养方案页面） | 只读辅助查询 |
-| 查询全校培养方案目录 | POST | `/jwxt/training-programe/training-programe/undergradute/profession-info` | `{"pageNo":"页码（必填）","pageSize":"每页条数（必填）","total":"是否统计总数（必填）","param":{"manageUnitNum":"学院编码（可选，来自 recruitUnitPull，电子与通信工程学院为 76150，返回 25 条；未选传 null）","grade":"年级（可选，页面传 2024；未选传 null）","professionCode":"专业方向编码（可选，来自 profession-direction/pull， n08070501 光电信息科学与工程；未选传 null）","trainTypeCode":"培养类别编码（可选，主修为 01）","trainingSchemeCategoryName":"培养类别名称（选择培养类别后页面额外传，页面传 主修）"}}`（全校培养方案页面：四个筛选均逐个填值查询核对返回条数；无任何筛选时 param 整体省略；部分筛选时未选字段传 null） | 只读 |
-| 查询本科专业列表 | POST | `/jwxt/base-info/profession-direction/list` | `{"pageNo":"页码（可选）","pageSize":"每页条数（可选）","total":"是否统计总数（可选，页面传 true）","param":{"majorProfessionDircetion":"专业方向类型（页面传 0）"}}`（本科专业查询页面，学科门类下拉用码表 135） | 只读 |
-| 查询专业方向下拉 | GET | `/jwxt/base-info/profession-direction/pull` | `majorProfessionDircetion=专业方向类型（可选，全校培养方案页面取 1）` | 只读辅助查询 |
-| 查询课程库分页 | POST | `/jwxt/base-info/courseLibrary/showCourseLibrary` | `{"pageNo":"页码（必填）","pageSize":"每页条数（必填）","total":"是否统计总数（必填）","param":{"courseNumber":"课程号（可选，页面传 ECE5703 返回 1 条）","courseName":"课程名称关键字（可选，页面传 人工智能导论 返回 17 条）","courseEngName":"课程英文名称关键字（可选，页面传 Machine Learning）","establishUnitNumber":"开设单位编码（可选，来自 enrollUnitPull，电子与通信工程学院为 76150，返回 225 条）","courseTypeNumber":"课程类型编码（可选，来自码表 352，公共必修课为 1）","courseCategoryNumber":"课程类别编码（可选，来自 base-category/box，专必为 11）","courseTeachTypeNumber":"课程教学类型编码（可选，理论为 0）","credit":"学分（可选，数字类型，页面传 2）","totalHours":"总学时（可选，数字类型，页面传 36）","whether":"筛选标记（页面固定传 1，含义未确认）"}}`（课程库查询页面：每个字段均已填值查询并核对返回条数；未填字段页面按空字符串传递。课程类型/类别/教学类型的完整编码表可从码表 352 与 base-category/box 响应中查取） | 只读 |
-| 查询课程库详情 | GET | `/jwxt/base-info/courseLibrary/findById` | `id=课程库标识（可选，来源标注为大纲响应 courseId；未复验——页面“查看详情”按钮点击未产生网络请求）` | 只读；未复验 |
-| 查询课程大纲 | GET | `/jwxt/training-programe/courseoutline/getalloutlineinfo` | `courseNum=课程编号（必填，页面传 MAR103；页面只传此参数，原文档的 auditStatus 参数未在中出现）`（个人培养方案页面点击课程编码链接，返回大纲全文与 outlineCourseInfoId） | 只读 |
-| 查询课程大纲版本 | POST | `/jwxt/training-programe/courseoutline/showOutlineUpdataCourse` | `{"pageNo":"页码（必填）","pageSize":"每页条数（必填）","total":"是否统计总数（必填）","param":{"outlineCourseInfoId":"课程大纲信息标识（必填，来自大纲查询响应， 1102883715841597440）"}}`（点击“变更历程查看”，返回 14 条版本记录） | 只读 |
-| 下载课程大纲文件 | GET | `/jwxt/training-programe/courseoutline/outlineupdateworddownload` | `outlineUpdateId=大纲版本标识（必填，来自版本列表行 id， 2074326289436962816；新窗口打开并返回文件）`（点击版本行“下载”） | 只读文件获取 |
-| 查询大纲授课安排 | GET | `/jwxt/training-programe/outlineTeachingSchedule/list` | `outlineCourseInfoId=课程大纲信息标识（必填，来自大纲查询响应， 1102883715841597440）`（点击课程编码后随大纲一起请求） | 只读辅助查询 |
-| 查询课程详情（按课程号） | GET | `/jwxt/base-info/courseLibrary/coursedetailbycoursenumber` | `courseNum=课程编号（必填，页面传 MAR103）`（点击课程编码后随大纲一起请求） | 只读辅助查询 |
+| 查询培养方案筛选下拉 | GET | `/jwxt/training-programe/training-programe/undergradute/baseinfo/left` | `grade=年级（可选）&professionCode=专业编码（可选）&professionId=专业标识（可选）&programType=方案类别（取自页面方案类别配置）&stuNum=学号（可选）`（个人培养方案页面） | 只读辅助查询 |
+| 查询全校培养方案目录 | POST | `/jwxt/training-programe/training-programe/undergradute/profession-info` | `{"pageNo":"页码（必填）","pageSize":"每页条数（必填）","total":"是否统计总数（必填）","param":{"manageUnitNum":"学院编码（可选，来自招生单位下拉；未选传 null）","grade":"年级（可选，来自页面筛选；未选传 null）","professionCode":"专业方向编码（可选，来自专业方向下拉；未选传 null）","trainTypeCode":"培养类别编码（可选，来自培养类别下拉）","trainingSchemeCategoryName":"培养类别名称（选择培养类别后页面额外传）"}}`（无任何筛选时 param 整体省略；部分筛选时未选字段传 null） | 只读 |
+| 查询本科专业列表 | POST | `/jwxt/base-info/profession-direction/list` | `{"pageNo":"页码（可选）","pageSize":"每页条数（可选）","total":"是否统计总数（可选，取自页面查询参数）","param":{"majorProfessionDircetion":"专业方向类型（取自页面下拉配置）"}}`（本科专业查询页面，学科门类下拉取自页面配置的码表） | 只读 |
+| 查询专业方向下拉 | GET | `/jwxt/base-info/profession-direction/pull` | `majorProfessionDircetion=专业方向类型（可选，取自页面下拉配置）` | 只读辅助查询 |
+| 查询课程库分页 | POST | `/jwxt/base-info/courseLibrary/showCourseLibrary` | `{"pageNo":"页码（必填）","pageSize":"每页条数（必填）","total":"是否统计总数（必填）","param":{"courseNumber":"课程号（可选）","courseName":"课程名称关键字（可选）","courseEngName":"课程英文名称关键字（可选）","establishUnitNumber":"开设单位编码（可选，来自单位下拉）","courseTypeNumber":"课程类型编码（可选，来自课程类型码表）","courseCategoryNumber":"课程类别编码（可选，来自课程类别下拉）","courseTeachTypeNumber":"课程教学类型编码（可选，来自类型下拉）","credit":"学分（可选，数值）","totalHours":"总学时（可选，数值）","whether":"筛选标记（页面固定语义，含义未确认）"}}`（未填字段页面按空字符串传递；编码表从对应码表或下拉响应查取） | 只读 |
+| 查询课程库详情 | GET | `/jwxt/base-info/courseLibrary/findById` | `id=课程库标识（可选，来源标注为大纲响应 courseId；页面“查看详情”是否产生独立请求未确认）` | 只读；状态：未确认 |
+| 查询课程大纲 | GET | `/jwxt/training-programe/courseoutline/getalloutlineinfo` | `courseNum=课程编号（必填，取自课程大纲入口或课程库）`（个人培养方案页面点击课程编码链接，返回大纲全文与 outlineCourseInfoId） | 只读 |
+| 查询课程大纲版本 | POST | `/jwxt/training-programe/courseoutline/showOutlineUpdataCourse` | `{"pageNo":"页码（必填）","pageSize":"每页条数（必填）","total":"是否统计总数（必填）","param":{"outlineCourseInfoId":"课程大纲信息标识（必填，来自大纲查询响应）"}}`（点击“变更历程查看”） | 只读 |
+| 下载课程大纲文件 | GET | `/jwxt/training-programe/courseoutline/outlineupdateworddownload` | `outlineUpdateId=大纲版本标识（必填，来自版本列表行 id；新窗口打开并返回文件）`（点击版本行“下载”） | 只读文件获取 |
+| 查询大纲授课安排 | GET | `/jwxt/training-programe/outlineTeachingSchedule/list` | `outlineCourseInfoId=课程大纲信息标识（必填，来自大纲查询响应）`（点击课程编码后随大纲一起请求） | 只读辅助查询 |
+| 查询课程详情（按课程号） | GET | `/jwxt/base-info/courseLibrary/coursedetailbycoursenumber` | `courseNum=课程编号（必填，来自课程大纲入口）`（点击课程编码后随大纲一起请求） | 只读辅助查询 |
 | 查询本人学籍总览 | GET | `/jwxt/student-status/countrystu/studentRollView` | 无参数（我的学籍、报到注册页面） | 只读 |
 | 查询学籍状态（成绩转换用） | GET | `/jwxt/student-status/countrystu/querySelfStateInfoListForConvert` | 无参数（成绩转换申请页面，返回培养类别、年级专业、校区等） | 只读 |
-| 查询学籍照片 | GET | `/jwxt/student-status/stu-photo/stuPhoto` | `photoType=照片类型（必填，取值来自页面配置； 1 入学照片、3 采集照片）` | 只读 |
+| 查询学籍照片 | GET | `/jwxt/student-status/stu-photo/stuPhoto` | `photoType=照片类型（必填，取值来自页面配置）` | 只读 |
 | 查询本人注册信息 | GET | `/jwxt/reports-register/stuRegistration/getSelfRegisterInfo` | 无参数（报到注册页面） | 只读 |
 | 查询各学期注册列表 | POST | `/jwxt/reports-register/stuRegistration/getSelfRegisterList` | `{"pageNo":"页码（必填）","pageSize":"每页条数（必填）","total":"是否统计总数（可选，页面传 true）"}`（报到注册页面） | 只读 |
-| 查询学籍采集通知 | GET | `/jwxt/student-status/rollGatherNotice/getNoticeInTime` | `targetType=通知对象类型（必填，学生端语义，示例取 2）&code=学籍采集菜单编码（必填，取值来自页面配置）`（学籍表填报页面） | 只读 |
+| 查询学籍采集通知 | GET | `/jwxt/student-status/rollGatherNotice/getNoticeInTime` | `targetType=通知对象类型（必填，学生端语义，取自页面配置）&code=学籍采集菜单编码（必填，取值来自页面配置）`（学籍表填报页面） | 只读 |
 | 查询学籍采集信息 | GET | `/jwxt/student-status/schoolColl/getCollections` | 无参数（学籍表填报页面） | 只读 |
 | 查询学籍表打印控制 | GET | `/jwxt/student-status/schoolColl/selectPrintControl` | 无参数（学籍表填报页面） | 只读辅助查询 |
 | 查询家庭成员 | POST | `/jwxt/student-status/stuFamily/showStudentFamily` | `{"pageNo":"页码（可选）","pageSize":"每页条数（可选，页面传 6）","total":"是否统计总数（可选，页面传 true）","param":{}}`（学籍表填报页面） | 只读 |
@@ -115,8 +115,8 @@
 | 查询本人预警档案 | POST | `/jwxt/alarm/alarm-archives/student/archives` | `{"pageNo":"页码（必填）","pageSize":"每页条数（必填）","total":"是否统计总数（可选，页面传 true）","param":{"publicationStatus":"发布状态（页面传 1）","alarmOperationTerm":"预警操作学期（页面按当前学期传 YYYY-N）"}}`（学业预警页面） | 只读 |
 | 查询菜单权限 | GET | `/jwxt/api/privilege` | `code=系统编码（页面固定 jwxsd）&type=权限类型（页面固定 menu）`（返回 35 个学生模块定义） | 只读辅助查询 |
 | 查询未读消息 | GET | `/jwxt/system-manage/sysmsg/showAllmessages` | 无参数（各模块页面） | 只读辅助查询 |
-| 查询首页聚合公告 | GET | `/jwxt/system-manage/info-delivery`（首页聚合参数） | `status=通知状态（必填，1 有效）&number=每栏目返回条数（必填，整数）&deliveryObject=通知对象类型（必填，学生端语义 02）&column=通知栏目（可选，省略时聚合教务与院系公告）` | 只读 |
-| 查询教务通知列表 | GET | `/jwxt/system-manage/info-delivery` | `column=通知栏目（可选，01 教务/02 学院）&deliveryObject=通知对象类型（可选，学生端语义）&status=通知状态（可选，1 有效）&resourceCode=通知来源编码（可选，取值来自页面配置）&title=标题关键字（可选，可空）` | 只读 |
+| 查询首页聚合公告 | GET | `/jwxt/system-manage/info-delivery`（首页聚合参数） | `status=通知状态（必填，有效状态语义，取值来自页面配置）&number=每栏目返回条数（必填，整数）&deliveryObject=通知对象类型（必填，学生端语义，取值来自页面配置）&column=通知栏目（可选，省略时聚合教务与院系公告）` | 只读 |
+| 查询教务通知列表 | GET | `/jwxt/system-manage/info-delivery` | `column=通知栏目（可选，取值来自页面配置）&deliveryObject=通知对象类型（可选，学生端语义）&status=通知状态（可选，取值来自页面配置）&resourceCode=通知来源编码（可选，取值来自页面配置）&title=标题关键字（可选，可空）` | 只读 |
 | 查询教务通知详情 | GET | `/jwxt/system-manage/info-delivery/noticeId` | `id=通知标识（必填，来自通知列表）` | 只读 |
 | 查询用户编号 | GET | `/jwxt/system-manage/characterSet/userNumber` | 无参数（首页） | 只读辅助查询 |
 | 会话转换检查 | POST | `/jwxt/api/convertCheck` | 请求体为空（各模块页面） | 只读辅助查询 |
@@ -125,28 +125,20 @@
 
 | 用户事项 | 方法 | 路径 | 请求参数（含义·必填性） | 操作性质 |
 |---|---|---|---|---|
-| 选课或退选 | POST | `/jwxt/choose-course-front-server/classCourseInfo/course/choose`；`/jwxt/choose-course-front-server/classCourseInfo/course/back` | choose：`{"clazzId":"教学班标识（必填，来自课程列表）","selectedType":"选课轮次（必填，取值见「选课轮次与课程类别」）","selectedCate":"课程类别（必填，与轮次配对）","check":"是否执行前端业务校验（客户端固定传 true）"}`；back：`{"courseId":"课程标识（必填，来自已选课程列表）","clazzId":"教学班标识（必填）","selectedType":"选课轮次（必填）"}` | 写入；未验证，不可据此视为当前可用 |
-| 新选课系统收藏课程 | POST | `/jwxt/choose-course-front-server/stuCollectedCourse/create` | `{"classesID":"教学班标识（必填，来自课程列表）","selectedType":"选课类型（必填，客户端固定传 1）"}` | 写入；未验证 |
-| 提交体育志愿排序 | POST | `/jwxt/choose-course-front-server/selectedCourse/updateSportsSelectedlist` | 请求体为数组：`[{"studentFilterID":"体育课程筛选标识（必填，来自体育志愿列表）","volunteerNum":"志愿序号（必填，从 1 开始，按提交顺序编号）"}]` | 写入；未验证 |
-| 设置或取消二级专业 | POST | `/jwxt/choose-course-front-server/selectedCourse/setTwoTier` | 查询串 `type=操作类型（必填，取值未确认）`；请求体 `{"clazzId":"教学班标识（必填）"}` | 写入；未验证 |
-| 提交请假申请 | POST | `/jwxt/reports-register/askLeaveAgg/applyLeave` | `{"whetherStuApply":"是否学生本人申请（客户端固定传 1）","semester":"学期编码（必填，取自学期接口的 acadYearSemester）","askLeaveDaysCount":"请假天数（必填，数值）","askLeaveTypeCode":"请假类型编码（必填，取值见「请假类型与事由取值」）","askLeaveTypeName":"请假类型名称（必填，与编码对应）","askLeaveBeginDate":"开始时间（必填，YYYY-MM-DD HH:MM:SS；上午开始传 08:00:00，下午开始传 14:00:00）","askLeaveEndDate":"结束时间（必填，YYYY-MM-DD HH:MM:SS；上午结束传 12:00:00，下午结束传 18:00:00）","askLeaveReasonCode":"事由编码（必填，来自码表 436）","askLeaveReasonExplanation":"事由说明（可选，自由文本）","fileName":"附件文件名（可选，来自上传接口响应）","filePath":"附件存储路径（可选，来自上传接口响应）"}` | 写入；未验证，不可据此视为当前可用 |
-| 上传请假附件 | POST | `/jwxt/reports-register/askLeaveAgg/importFile` | `multipart/form-data`，单个文件字段名为 `file`；返回 `fileName` 与 `filePath`，供提交申请时引用 | 写入（仅上传文件）；未验证 |
+| 选课或退选 | POST | `/jwxt/choose-course-front-server/classCourseInfo/course/choose`；`/jwxt/choose-course-front-server/classCourseInfo/course/back` | choose：`{"clazzId":"教学班标识（必填，来自课程列表）","selectedType":"选课轮次（必填，取自选课阶段与页面当前轮次）","selectedCate":"课程类别（必填，与轮次配对，取自页面当前类别）","check":"是否执行前端业务校验（客户端固定传 true）"}`；back：`{"courseId":"课程标识（必填，来自已选课程列表）","clazzId":"教学班标识（必填）","selectedType":"选课轮次（必填，取自选课阶段与页面当前轮次）"}` | 写入；状态：未确认 |
+| 新选课系统收藏课程 | POST | `/jwxt/choose-course-front-server/stuCollectedCourse/create` | `{"classesID":"教学班标识（必填，来自课程列表）","selectedType":"选课类型（必填，取自页面当前轮次）"}` | 写入；状态：未确认 |
+| 提交体育志愿排序 | POST | `/jwxt/choose-course-front-server/selectedCourse/updateSportsSelectedlist` | 请求体为数组：`[{"studentFilterID":"体育课程筛选标识（必填，来自体育志愿列表）","volunteerNum":"志愿序号（必填，从 1 开始，按提交顺序编号）"}]` | 写入；状态：未确认 |
+| 设置或取消二级专业 | POST | `/jwxt/choose-course-front-server/selectedCourse/setTwoTier` | 查询串 `type=操作类型（必填，取值未确认）`；请求体 `{"clazzId":"教学班标识（必填）"}` | 写入；状态：未确认 |
+| 提交请假申请 | POST | `/jwxt/reports-register/askLeaveAgg/applyLeave` | `{"whetherStuApply":"是否学生本人申请（客户端固定传 true）","semester":"学期编码（必填，取自学期接口的 acadYearSemester）","askLeaveDaysCount":"请假天数（必填，数值）","askLeaveTypeCode":"请假类型编码（必填，按请假天数由页面规则确定）","askLeaveTypeName":"请假类型名称（必填，与编码对应）","askLeaveBeginDate":"开始时间（必填，YYYY-MM-DD HH:MM:SS；上午开始传 08:00:00，下午开始传 14:00:00）","askLeaveEndDate":"结束时间（必填，YYYY-MM-DD HH:MM:SS；上午结束传 12:00:00，下午结束传 18:00:00）","askLeaveReasonCode":"事由编码（必填，来自请假事由码表响应）","askLeaveReasonExplanation":"事由说明（可选，自由文本）","fileName":"附件文件名（可选，来自上传接口响应）","filePath":"附件存储路径（可选，来自上传接口响应）"}` | 写入；状态：未确认 |
+| 上传请假附件 | POST | `/jwxt/reports-register/askLeaveAgg/importFile` | `multipart/form-data`，单个文件字段名为 `file`；返回 `fileName` 与 `filePath`，供提交申请时引用 | 写入（仅上传文件）；状态：未确认 |
 
 ### 选课轮次与课程类别
 
-`selectedType` 与 `selectedCate` 成对使用，决定查询哪一类课程。下表取值来源为客户端实现，接口是否直接接受同一套编码未经单独验证；页面配置变更时以页面为准。
-
-| selectedType | 含义 | 配对的 selectedCate | 含义 |
-|---|---|---|---|
-| 1 | 本专业 | 11 / 21 / 30 / 31 / 10 | 专业必修 / 专业选修 / 院内公选 / 荣誉课程 / 公共必修 |
-| 2 | 跨专业 | 21 | 跨专业选修 |
-| 3 | 体育 | 10 | 体育课程（可提交志愿排序） |
-| 4 | 全校公选 | 30 | 全校公共选修 |
-| 5 | 英语 | 1 | 英语课程 |
+`selectedType` 与 `selectedCate` 成对使用，决定查询哪一类课程。具体编码取自选课阶段、页面当前轮次与课程类别下拉，不在文档中固化；页面配置变更时以页面为准。
 
 ### 请假类型与事由取值
 
-请假类型由请假天数决定，按下表编码提交 `askLeaveTypeCode`；事由编码取自码表 436（`datableNumber=436`），返回 `dataNumber` 与 `dataName`。
+请假类型由请假天数决定，具体编码按页面规则提交 `askLeaveTypeCode`；事由编码取自请假事由码表（`datableNumber` 取自页面配置），返回 `dataNumber` 与 `dataName`。
 
 | askLeaveTypeCode | 含义 | 判定条件 |
 |---|---|---|
@@ -165,4 +157,4 @@
 
 ## 限制
 
-查询表中的分页、选课、考试、成绩、培养方案、课程库、学籍、请假、异动与预警接口均经确认可用；未能确认的路径不收录或如实标注。`score-check/list` 以 `semester` 传参返回系统异常，参数名以 `getPull` 响应字段为准。辅修选课接口在无辅修学籍会话返回 52021165。教师课表、考试管理部分接口及 `scorePointSetting/query`、`englishGradeAchievement/selectHighestAchievement` 返回 403 没有该接口的执行权限，未收录。选课主列表 `classCourseInfo/course/list` 仅在选课阶段内返回课程数据，阶段外返回 600 / 52021100「该阶段选课已经结束」；体育志愿列表 `sportsSelectedlist` 需体育选课阶段与对应权限。选课、退课、收藏、体育志愿排序、二级专业以及请假与异动等写接口均未验证，不可据此视为当前可用。请假申请的附件必须先经 `importFile` 上传取得 `fileName` 与 `filePath`，再随申请提交；`applyLeave` 的起止时间由客户端拼接为 `YYYY-MM-DD HH:MM:SS`（上午段 08:00:00–12:00:00，下午段 14:00:00–18:00:00），接口是否接受纯日期未确认。请假与异动模块的服务前缀为 `reports-register` 与 `student-status-move`（不是 `register`/`student-status`），易拼错。涉及个人成绩、学籍、请假与异动记录时只返回用户请求所需字段。
+查询表只保留有来源依据的条目；未能确认的路径不收录或如实标注。`score-check/list` 以 `semester` 传参返回系统异常，参数名以 `getPull` 响应字段为准。辅修选课接口在无辅修学籍会话返回 52021165。教师课表、考试管理部分接口及 `scorePointSetting/query`、`englishGradeAchievement/selectHighestAchievement` 返回 403 没有该接口的执行权限，未收录。选课主列表 `classCourseInfo/course/list` 仅在选课阶段内返回课程数据，阶段外返回 600 / 52021100「该阶段选课已经结束」；体育志愿列表 `sportsSelectedlist` 需体育选课阶段与对应权限。选课、退课、收藏、体育志愿排序、二级专业以及请假与异动等写接口均未确认可用，不可据此视为当前能力。请假申请的附件必须先经 `importFile` 上传取得 `fileName` 与 `filePath`，再随申请提交；`applyLeave` 的起止时间由客户端拼接为 `YYYY-MM-DD HH:MM:SS`（上午段 08:00:00–12:00:00，下午段 14:00:00–18:00:00），接口是否接受纯日期未确认。请假与异动模块的服务前缀为 `reports-register` 与 `student-status-move`（不是 `register`/`student-status`），易拼错。涉及个人成绩、学籍、请假与异动记录时只返回用户请求所需字段。

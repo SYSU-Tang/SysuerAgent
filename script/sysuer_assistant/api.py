@@ -198,7 +198,7 @@ AUTH_PLACEMENTS: dict[str, AuthPlacement] = {
     "zhny": AuthPlacement(
         base_path="/kbp",
         token_header="Authorization",
-        token_prefix="Bearer ",
+        token_prefix="",
         referer="https://zhny.sysu.edu.cn/",
     ),
     "gym": AuthPlacement(

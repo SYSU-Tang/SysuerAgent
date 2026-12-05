@@ -28,7 +28,7 @@
 | 查询用水余额预警状态 | GET | `/cwbs/balanceWarningConfig/isNeedWarn` | 无参数 | 只读 |
 | 查询用电账单列表或详情 | POST | `/ele/mobile/billRecord` | `{"roomCode":"授权房间标识（必填，缺失报错）","id":"记录主键（可选；传入时查询本人单条账单详情）","useEleType":"用电类型（可选，取值来自页面配置）","billStatus":"账单状态（可选，取值来自页面配置）","startDate":"起始日期（可选）","endDate":"结束日期（可选）","billType":"账单类型（可选，取值来自页面配置）"}` | 只读 |
 | 查询每日用电明细 | POST | `/ele/wechat/eleConsume` | `{"roomCode":"授权房间标识（必填，来自授权上下文）","startDate":"起始日期（必填，yyyy-MM-dd）","endDate":"结束日期（必填，yyyy-MM-dd）","useEleType":"用电类型（可选；页面“全部”不传，具体类型取值来自字典）"}` | 只读 |
-| 查询用电量概况 | GET | `/ele/wechat/eleSituation` | `username=用户标识（必填，仅从授权上下文取得，不写具体值）` | 只读 |
+| 查询用电量概况 | GET | `/ele/wechat/eleSituation` | `username=用户标识（必填，不写具体值）` | 只读 |
 | 查询用电余额预警状态 | GET | `/ele/wechat/ele/isWarningBalance` | 无参数 | 只读 |
 | 查询房间钱包余额 | GET | `/pay/roomBalance` | `roomCode=授权房间标识（必填，来自授权上下文）` | 只读 |
 | 查询余额账单 | POST | `/record/balance/bill` | `{"billType":"账单类型筛选（必填，取值来自页面配置）"}` | 只读 |
@@ -37,12 +37,12 @@
 | 查询通知详情 | GET | `/kbmp/base/system/notice/details/query` | `id=通知标识（必填，来自通知列表）` | 只读 |
 | 查询校园卡订单 | GET | `/pay/order/weCard/query` | `outTradeNo=外部订单流水标识（必填，来自订单记录）` | 只读；接口路径有记录，当前响应受会话/订单状态限制 |
 | 查询微信订单 | GET | `/pay/order/wx/query` | `outTradeNo=外部订单流水标识（必填，来自订单记录）` | 只读；接口路径有记录，响应可用性未确认 |
-| 查询本人授权房间列表 | POST | `/admin/sys/personRoom/list` | `{"username":"用户标识（必填，仅从授权上下文取得）"}` | 只读；用于取得后续水电、账单和余额查询所需的授权房间标识 |
+| 查询本人授权房间列表 | POST | `/admin/sys/personRoom/list` | `{"username":"用户标识（必填）"}` | 只读；用于取得后续水电、账单和余额查询所需的授权房间标识 |
 | 查询房间信息 | POST | `/ele/wechat/area/getRoom` | `{"roomCode":"授权房间标识（必填，来自本人授权房间列表）"}` | 只读 |
-| 查询当前登录用户信息 | GET | `/auth/userInfo` | 无参数 | 只读；仅使用当前授权会话 |
-| 查询移动端用户信息 | GET | `/admin/applet/sys/user/getUserInfo` | 无参数 | 只读；仅使用当前授权会话 |
-| 查询用户角色 | GET | `/auth/app/getRole` | `username=用户标识（必填，仅从授权上下文取得）` | 只读；用于普通用户页面初始化，不扩展管理员能力 |
-| 校验用户区域登录状态 | GET | `/auth/verifyUserLoginByArea` | `username=用户标识（必填，仅从授权上下文取得）` | 只读 |
+| 查询当前登录用户信息 | GET | `/auth/userInfo` | 无参数 | 只读 |
+| 查询移动端用户信息，包括用户房间和用户标识 | GET | `/admin/applet/sys/user/getUserInfo` | 无参数 | 只读 |
+| 查询用户角色 | GET | `/auth/app/getRole` | `username=用户标识（必填）` | 只读；用于普通用户页面初始化，不扩展管理员能力 |
+| 校验用户区域登录状态 | GET | `/auth/verifyUserLoginByArea` | `username=用户标识（必填）` | 只读 |
 | 查询普通用户应用菜单 | POST | `/auth/app/menu2` | `{"appChannel":"应用渠道（必填，H5 页面使用数值 2）","memberType":"成员类型（必填，普通用户页面使用数值 1）","roleType":"角色类型（必填，普通用户页面传空字符串）"}` | 只读；仅返回当前用户可见菜单 |
 | 查询能源类型字典 | GET | `/admin/sys/dateDictionary/group` | `group=energy_type（必填，固定分组）` | 只读；用于水费、电费账单分类展示 |
 | 查询用水类型字典 | GET | `/cwbs/pbs/sys/dataDictionary/group` | `groups=useWaterType（必填，固定分组）` | 只读；用于水费详情和每日用水筛选 |

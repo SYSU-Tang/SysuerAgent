@@ -12,14 +12,4 @@ demo/
     └── scripts/                    ← 完整 Python 包（sysuer_assistant）
 ```
 
-## 运行
-
-```powershell
-cd demo\.agents\skills\sysuer-assistant\scripts
-python -m pip install -r requirements.txt
-python -m sysuer_assistant doctor                      # 首次检查 Python、依赖、凭据后端与账号
-python -m sysuer_assistant account set --netid <学号>   # 首次，密码存系统加密凭据库（Windows 凭据管理器 / macOS 钥匙串 / Linux Secret Service、KWallet）
-python -m sysuer_assistant login jwxt
-```
-
 把 `demo\AGENTS.md` 作为 system prompt 交给任意能执行 PowerShell 的 Agent，即可开始使用面向终端用户的校园助手。

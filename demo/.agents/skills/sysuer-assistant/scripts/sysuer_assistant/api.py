@@ -31,7 +31,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit
 from requests import Response, Session
 
 from .cookie_store import SessionKey
-from .http import DEFAULT_TIMEOUT, request
+from .http import DEFAULT_TIMEOUT, OFFCAMPUS_GATEWAY_HOST, needs_webvpn, request
 from .models import (
     INVALID_SERVICE_URL,
     NOT_SUPPORTED,
@@ -52,6 +52,7 @@ OUTCOMES = (
     "empty",
     "no_permission",
     "session_expired",
+    "needs_webvpn",
     "not_verified",
     "unavailable",
     "failed",
@@ -1347,6 +1348,11 @@ def _inspect_response(
     write_operation: bool,
 ) -> BusinessStatus:
     """结合 HTTP 状态与业务响应给出统一结果。"""
+    if needs_webvpn(response):
+        return BusinessStatus(
+            "needs_webvpn",
+            message=f"直连被校外网关拦截（{OFFCAMPUS_GATEWAY_HOST}），当前不在校园网",
+        )
     if info.binary:
         if response.status_code >= 400:
             return _http_outcome(response.status_code)

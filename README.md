@@ -1,12 +1,13 @@
 # SysuerAgent
 
-面向中山大学学生的校园助手 Agent：把 14 个校园系统的接口知识整理成该 Agent 可直接查阅的业务参考，并提供统一的会话与凭据管理模块，附带一个可直接运行的 demo。
+面向中山大学学生的校园助手 Agent：把 14 个校园系统的接口整理成该 Agent 可直接查阅的业务参考，补充无需登录即可获取的校园公开知识，并提供统一的会话与凭据管理模块，附带一个可直接运行的 demo。
 
 ## 解决什么问题
 
 | 问题 | 本项目的做法 |
 | --- | --- |
 | 校园助手 Agent 知道用户要查什么，但不知道该调哪个接口 | `skill/references/` 按业务事项组织接口目录，给出方法、路径、请求参数与操作性质 |
+| 校历、转专业、办事流程这类问题没有接口可调 | `knowledge/` 收录无需登录即可获取的公开信息与学生经验参考，与接口目录分开放置，互不混用 |
 | 各系统登录方式不同，凭据容易散落或被写进日志 | `script/` 统一 CAS 登录、会话复用与凭据保管，密码只进系统凭据库 |
 | 想验证校园助手 Agent 能否真的跑通 | `demo/` 是样例，含系统提示词、Skill 与 Python 包 |
 
@@ -18,24 +19,34 @@
 ├── install.sh                      ← macOS / Linux / WSL 安装脚本（POSIX sh）
 ├── agents/
 │   └── AGENTS.md                   ← 面向终端用户的校园助手 Agent 系统提示词
-├── skill/                          ← Skill 源（校园助手 Agent 的业务知识）
+├── skill/                          ← Skill 源（业务参考与工作流）
 │   ├── SKILL.md                    ← 入口：工作流程、业务参考表、会话与认证
-│   └── references/                 ← 14 份系统业务参考，另含 1 份校园公开知识
+│   └── references/                 ← 14 份系统业务参考（接口目录，按事项组织）
+├── knowledge/                      ← 校园公开知识（官方公开信息 + 学生经验参考）
+│   ├── official.md                 ← 学校概况、校区与官方公开入口
+│   ├── study.md                    ← 校历、转专业、辅修、奖助等学习相关
+│   └── life.md                     ← 军训、宿舍、美食、交通等生活相关
 ├── script/                         ← 统一会话层（Python 包 sysuer_assistant）
 │   ├── sysuer_assistant/           ← CLI、CAS 认证、会话与凭据存储、各系统适配器
 │   │   └── targets/library.py      ← 图书馆检索匿名令牌生成（无需 CAS）
 │   ├── pyproject.toml
 │   ├── requirements.txt
 │   └── README.md                   ← 模块使用指南（命令、存储、安全边界）
+├── tools/
+│   └── sync.py                     ← 把 skill / knowledge / agents / script 源同步到 demo
+├── pets/                           ← 鸭鸭形象素材（先知鸭、得意鸭、疑惑鸭等表情与立绘）
+├── reports/                        ← 竞赛材料（原创承诺书、作品说明文档）
 └── demo/                           ← Agent 样例
     ├── AGENTS.md                   ← 面向终端用户的校园助手 Agent 系统提示词（副本）
+    ├── README.md
     └── .agents/skills/sysuer-assistant/
         ├── SKILL.md
-        ├── references/             ← skill
-        └── scripts/                ← Python 模块
+        ├── references/             ← 业务参考（副本）
+        ├── knowledge/              ← 校园公开知识（副本）
+        └── scripts/                ← Python 模块（副本）
 ```
 
-`agents/AGENTS.md` 是面向终端用户的校园助手 Agent 提示词源，`skill/` 是业务知识与工作流维护源；`demo/` 内的对应文件是副本，改动源之后需要同步到 demo。
+`agents/AGENTS.md` 是面向终端用户的校园助手 Agent 提示词源，`skill/` 是业务参考与工作流维护源，`knowledge/` 是校园公开知识维护源；`demo/` 内的对应文件是副本，改动源之后用 `python tools/sync.py` 同步到 demo。
 
 ## 安装到校园助手 Agent
 
@@ -119,7 +130,7 @@ python -m sysuer_assistant status jwxt
 
 模块另外支持 `login`（纯 CAS 会话）、`ketangpie`（课堂派）、`xinfang`（信访平台）等登录目标，暂无对应业务参考文档。
 
-`references/campus.md` 是校园公开知识，用于背景信息与办事入口说明，不属于接口目录；后续计划归入 `knowledge/`，当前仍随 `references/` 提供。
+`knowledge/` 下三份文件是校园公开知识，随 Skill 一并安装：`official.md` 收录学校概况、校区地址与官方公开入口，`study.md` 收录校历、转专业、辅修与奖助等学习相关事项，`life.md` 收录军训、宿舍、餐饮与交通等生活相关事项。它只用于背景信息与办事入口说明，不是接口目录，也不能作为接口可用性的依据；其中标注【经验参考】的内容来自学生分享，不是官方规定，涉及时间、条件与流程时以学校最新通知为准。
 
 **接口目录是知识索引，不等于调用能力**：实际能否调用取决于当前校园助手 Agent 的工具、账号权限与服务状态。参考文档中标注「未验证」的写入操作不得当作可用能力。
 
@@ -170,8 +181,12 @@ python -m sysuer_assistant status jwxt
 
 - WebVPN 模式尚未完整联网验证。
 - 部分系统的令牌仅在单次进程内有效，跨进程需重新登录。
-- 参考文档中未执行的写入接口、参数或响应未确认的条目均已如实标注，不可据此视为可用。
+- 参考文档中未执行的写入接口、参数或响应未确认的条目均已如实标注。
 - 凭据后端限定系统加密凭据库（Windows 凭据管理器 / macOS 钥匙串 / Linux Secret Service、KWallet），chainer / fail / null 等其它后端会被拒绝，不降级为明文存储。
+
+## 宠物：先知鸭
+
+形象素材在 `pets/`（先知鸭、得意鸭、疑惑鸭、悠闲鸭、可爱鸭、知道鸭、喊话鸭的表情与立绘）。其中**先知鸭**支持在线收养：打开 [收养链接](https://chatgpt.com/sharepet_6b155b15670c8191a49f2895af43c387) 即可收养一只先知鸭。
 
 ## 文档维护约定
 

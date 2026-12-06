@@ -36,6 +36,10 @@ def inject_system_trust() -> bool:
 
 def build_session(verify_tls: bool = True) -> requests.Session:
     """创建不读取系统代理、默认校验证书的会话。"""
+    if verify_tls:
+        # 部分校园站点（如 CAS 前置网关）只下发叶子证书，
+        # certifi 无法补全中间证书，需用系统证书库才能完成校验。
+        inject_system_trust()
     session = requests.Session()
     session.trust_env = False
     session.verify = verify_tls

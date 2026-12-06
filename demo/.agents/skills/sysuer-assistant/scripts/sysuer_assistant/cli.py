@@ -109,6 +109,11 @@ def build_parser() -> argparse.ArgumentParser:
     token_get = token_sub.add_parser("get", help="登录目标并返回它签发的令牌")
     token_get.add_argument("target", choices=list(TOKEN_TARGET_NAMES))
     token_get.add_argument(
+        "--webvpn",
+        action="store_true",
+        help="使用校外访问方式（仅对配置了 WebVPN 入口的目标生效）",
+    )
+    token_get.add_argument(
         "--show",
         action="store_true",
         default=argparse.SUPPRESS,
@@ -400,7 +405,9 @@ def _target_session_payload(
     匿名目标（``requires_cas=False``，如 library）无需 CAS 会话，跳过登录。
     """
     adapter = (
-        get_token_target(target_name) if target_name else None
+        get_token_target(target_name, webvpn=getattr(args, "webvpn", False))
+        if target_name
+        else None
     )
 
     if adapter is None or adapter.spec.requires_cas:
@@ -417,10 +424,10 @@ def _target_session_payload(
     profile = manager.credentials.resolve_profile(args.profile)
     session = manager.http_factory(manager.verify_tls)
 
-    # 目标域 Cookie（如 gym 的 .AspNetCore.CasSample）
+    # 目标域 Cookie（如 gym 的 .AspNetCore.CasSample）；按适配器实际模式取对应缓存桶
     if adapter is not None:
         target_jar = manager.cookies.load(
-            SessionKey(profile, adapter.service_url, "direct")
+            SessionKey(profile, adapter.service_url, adapter.mode)
         )
         if target_jar is not None:
             for cookie in target_jar:
@@ -486,7 +493,7 @@ def _handle_token(args, manager: SessionManager, out) -> int:
     )
     if session is None:
         return code
-    adapter = get_token_target(args.target)
+    adapter = get_token_target(args.target, webvpn=args.webvpn)
     info = adapter.collect_token(session)
     if info is None:
         _emit(
@@ -510,6 +517,7 @@ def _handle_token(args, manager: SessionManager, out) -> int:
             "target": args.target,
             "host": info.host,
             "kind": info.kind,
+            "webvpn": adapter.webvpn,
             "token": info.display if not show else info.value,
             "shown": bool(show and info.value),
         },

@@ -5,12 +5,12 @@
 只打印账号脱敏值与密码长度，不打印密码明文。
 
 用法（在 script 目录下）：
-    py -3.14 debug_account_set.py --netid <学号> --profile default
+    python debug_account_set.py --netid <学号> --profile default
 
 环境变量方式：
     set SYSU_NETID=学号
     set SYSU_PASSWORD=密码
-    py -3.14 debug_account_set.py --from-env
+    python debug_account_set.py --from-env
 """
 
 from __future__ import annotations

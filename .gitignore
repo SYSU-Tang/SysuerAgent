@@ -1,5 +1,5 @@
-/AGENTS.md
 __pycache__/
 .ruff_cache/
 .venv/
 *.pyc
+reports/

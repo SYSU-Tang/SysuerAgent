@@ -9,6 +9,13 @@
   <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey" alt="macOS, Windows, and Linux">
 </p>
 
+<p align="center">
+  <a href="#安装">安装</a>
+  <a href="#快速开始">快速开始</a>
+  <a href="#宠物">领养鸭鸭</a>
+</p>
+
+
 面向中山大学学生的校园助手 Agent：把 14 个校园系统的接口整理成该 Agent 可直接查阅的业务参考，补充无需登录即可获取的校园公开知识，并提供统一的会话与凭据管理模块，附带一个可直接运行的 demo。
 
 ## 解决什么问题
@@ -218,7 +225,7 @@ sh install.sh --global
 
 - [SYSU-Anything](https://github.com/qybaihe/SYSU-Anything)
 - [Sysuer](https://github.com/SYSU-Tang/Sysuer)
-- [SysuguGuide](https://sysuguide.cn/)
+- [SysuGuide](https://sysuguide.cn/)
 - [康乐园生存导航 2026](https://blog.fffcx.com/project/kangleyuan-2026/#digital)
 
 ## 开源许可

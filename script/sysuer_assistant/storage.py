@@ -49,6 +49,8 @@ def _restrict_windows(path: Path) -> bool:
             ],
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             timeout=15,
             check=False,
         )
@@ -118,7 +120,22 @@ def atomic_write_json(path: Path, value: Mapping[str, Any] | list[Any]) -> None:
             handle.flush()
             os.fsync(handle.fileno())
         restrict_file(Path(tmp_name))
-        os.replace(tmp_name, path)
+        try:
+            os.replace(tmp_name, path)
+        except OSError as exc:
+            # 部分 Windows 环境会拦截重命名操作，即使源与目标在同一目录也
+            # 返回 WinError 17（跨卷）。此时退化为直接写入目标文件，避免
+            # 配置完全无法保存；该路径不保证原子性，但只用于这一特定错误。
+            if os.name == "nt" and getattr(exc, "winerror", None) == 17:
+                with path.open("w", encoding="utf-8") as handle:
+                    json.dump(value, handle, ensure_ascii=False, indent=2, sort_keys=True)
+                    handle.write("\n")
+                    handle.flush()
+                    os.fsync(handle.fileno())
+                with contextlib.suppress(OSError):
+                    os.unlink(tmp_name)
+            else:
+                raise
     except BaseException:
         with contextlib.suppress(OSError):
             os.unlink(tmp_name)

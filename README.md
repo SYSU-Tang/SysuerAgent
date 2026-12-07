@@ -48,9 +48,19 @@
 
 `agents/AGENTS.md` 是面向终端用户的校园助手 Agent 提示词源，`skill/` 是业务参考与工作流维护源，`knowledge/` 是校园公开知识维护源；`demo/` 内的对应文件是副本，改动源之后用 `python tools/sync.py` 同步到 demo。
 
-## 安装到校园助手 Agent
+## 安装
 
-仓库提供两个等价的安装脚本，按平台选一个，都在仓库根目录执行：
+1. 克隆仓库到本地：
+```bash
+git clone https://github.com/yourusername/SysuerSkills.git
+```
+
+2. 进入仓库目录：
+```bash
+cd SysuerSkills
+```
+
+3. 按平台在仓库根目录执行安装脚本：
 
 | 平台 | 脚本 | 命令 |
 | --- | --- | --- |
@@ -58,8 +68,6 @@
 | macOS / Linux / WSL | `install.sh` | `sh install.sh` |
 
 默认装到当前项目的 `.agents/skills/sysuer-assistant`，加 `-Global` / `--global` 则装到用户主目录下的同名目录，所有项目可用。
-
-安装后的 Skill 以 `SKILL.md` front matter 中的 `name: sysuer-assistant` 标识；Agent 应按该名称定位，不要只凭目录显示名或其它 `SKILL.md` 猜测。
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File install.ps1 -Global
@@ -82,9 +90,6 @@ sh install.sh --global
 | `-Force` | `--force` | 目标目录已有其他内容时强制覆盖 |
 
 重复执行会更新已安装的 Skill，虚拟环境与已保存的账号不受影响。
-
-Windows 版在选择解释器时额外排除了 free-threaded 构建（如 `python3.14t`）：该构建下导入本模块会直接崩溃，脚本会跳过它并在只能找到这类构建时报错说明原因。
-
 
 ## 快速开始
 

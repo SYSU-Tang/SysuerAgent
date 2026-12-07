@@ -27,16 +27,16 @@
 | 各系统登录方式不同，凭据容易散落或被写进日志 | `script/` 统一 CAS 登录、会话复用与凭据保管，密码只进系统凭据库 |
 | 想验证校园助手 Agent 能否真的跑通 | `demo/` 是样例，含系统提示词、Skill 与 Python 包 |
 
-## 安装
+## 安装/卸载
 
-要求系统安装 Python 3.11+。
-
-1. 克隆仓库到本地：
+1. 克隆仓库到本地（要求系统安装 Git）：
 
 ```bash
 git clone https://github.com/yourusername/SysuerSkills.git
 cd SysuerSkills
 ```
+
+或直接下载压缩包解压到项目目录：
 
 2. 在仓库根目录按平台执行安装脚本：
 
@@ -76,6 +76,53 @@ sh install.sh --global
 
 > 重复执行会更新已安装的 Skill，虚拟环境与已保存的账号不受影响。
 
+## 卸载
+
+在仓库根目录执行卸载脚本，默认只删除 Skill 目录，**账号凭据与数据目录会保留**：
+
+```sh
+# macOS / Linux / WSL
+sh uninstall.sh
+```
+
+```powershell
+# Windows
+powershell -ExecutionPolicy Bypass -File uninstall.ps1
+```
+
+如需连账号与数据一起清除：
+
+```sh
+# macOS / Linux / WSL
+sh uninstall.sh --purge
+```
+
+```powershell
+# Windows
+powershell -ExecutionPolicy Bypass -File uninstall.ps1 -Purge
+```
+
+### 卸载选项
+
+| PowerShell | sh | 作用 |
+| --- | --- | --- |
+| `-Target <目录>` | `--target <目录>` | 指定要卸载的目录，默认为当前项目下的 skills 目录 |
+| `-Global` | `--global` | 卸载用户主目录下的 skills 目录 |
+| `-WithPrompt <文件>` | `--with-prompt <文件>` | 同时删除 `install` 时 `--with-prompt` 复制出的提示词文件 |
+| `-Purge` | `--purge` | 删除系统凭据库中的账号与用户数据目录 |
+| `-KeepData` | `--keep-data` | 与 `-Purge` 连用，只删凭据、保留数据目录 |
+| `-Force` | `--force` | 目录存在但内容不属于本 Skill 时仍执行删除 |
+
+卸载行为说明：
+
+- 删除前会校验目标目录的 `SKILL.md` 归属，不属于本 Skill 的目录默认拒绝删除，避免误删其他 Skill。
+- `--purge` 会先删除凭据再删除目录（凭据清理依赖模块代码，顺序反了就清不掉），逐个 profile 调用 `account delete`。
+- 数据目录按模块的解析顺序查找：`SYSUER_ASSISTANT_HOME` → `%LOCALAPPDATA%\SysuAssistant` → `$XDG_DATA_HOME/SysuAssistant` → `~/.local/share/SysuAssistant`。
+- 卸载后仓库本身不受影响；重新安装直接再跑一次 `install.sh` 即可。
+
+
+> 卸载
+
 ## 快速开始
 
 1. 将本项目的 demo 文件夹作为工作目录打开任一智能体，或者在任意项目中将 `agents/AGENTS.md` 作为项目提示词并引用该 Skill；
@@ -93,6 +140,8 @@ sh install.sh --global
 .
 ├── install.ps1                     ← Windows 安装脚本（PowerShell 5.1+）
 ├── install.sh                      ← macOS / Linux / WSL 安装脚本（POSIX sh）
+├── uninstall.sh                    ← macOS / Linux / WSL 卸载脚本
+├── uninstall.ps1                   ← Windows 卸载脚本（PowerShell 5.1+）
 ├── agents/
 │   └── AGENTS.md                   ← SysuerAgent 系统提示词
 ├── skill/                          ← Skill 源（业务参考与工作流）
@@ -134,7 +183,7 @@ sh install.sh --global
 | 逸讯资讯 | `references/news.md` | `news` | 栏目内容、全站搜索、AI 问答、订阅与收藏 |
 | 网费 | `references/netpay.md` | `netpay` | 网络服务与期限费用、服务状态、本人订单 |
 | 缴费大厅 | `references/pay.md` | `pay` | 待缴与选交费用、交费与付款退费记录、凭据 PDF |
-| 体测与游泳 | `references/tice.md` | `tice` | 体测成绩、游泳达标、课外积分 |
+| 体测系统 | `references/tice.md` | `tice` | 体测成绩、游泳达标、体育积分 |
 | 学工 | `references/xgxt.md` | `xgxt` | 待办与办理、奖助学金、勤工助学、宿舍、贷款、假期、第二课堂 |
 | 综合能源 | `references/zhny.md` | `zhny` | 水电账单与用量、余额与交易明细、通知 |
 | 评教 | `references/pjxt.md` | `pjxt` | 评价任务、被评课程、问卷题目与作答、保存与提交 |

@@ -27,7 +27,7 @@
 | 各系统登录方式不同，凭据容易散落或被写进日志 | `script/` 统一 CAS 登录、会话复用与凭据保管，密码只进系统凭据库 |
 | 想验证校园助手 Agent 能否真的跑通 | `demo/` 是样例，含系统提示词、Skill 与 Python 包 |
 
-## 安装/卸载
+## 安装
 
 1. 克隆仓库到本地（要求系统安装 Git）：
 
@@ -125,12 +125,16 @@ powershell -ExecutionPolicy Bypass -File uninstall.ps1 -Purge
 
 ## 快速开始
 
-1. 将本项目的 demo 文件夹作为工作目录打开任一智能体，或者在任意项目中将 `agents/AGENTS.md` 作为项目提示词并引用该 Skill；
+1. 将本项目的 demo 文件夹作为工作目录打开任一智能体，或者在任意项目中将 `agents/AGENTS.md` 作为项目指令并引用该 Skill对话；
 2. 按智能体提示设置 NetID，密码经交互方式写入系统加密凭据库；
 3. 与智能体对话即可体验课表、成绩、账单等各项功能；
 4. 按需可以在 Codex 中领养先知鸭宠物，领养方式见下节。
 
 ## 宠物
+
+<p align="center">
+<img src="pets/先知鸭宠物.png" alt="先知鸭宠物" >
+</p>
 
 校园助手 Agent 的形象是**先知鸭**，形象素材在 `pets/`（先知鸭、得意鸭、疑惑鸭、悠闲鸭、可爱鸭、知道鸭、喊话鸭的表情与立绘）。目前支持在Codex上在线收养：打开 [收养链接](https://chatgpt.com/sharepet_6b155b15670c8191a49f2895af43c387) 即可收养一只鸭鸭。
 

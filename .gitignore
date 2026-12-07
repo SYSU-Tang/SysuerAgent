@@ -2,8 +2,4 @@ __pycache__/
 .ruff_cache/
 .venv/
 *.pyc
-<<<<<<< HEAD
 reports/
-=======
-reports/
->>>>>>> 5e7364a04645ff7a3cdea91cc4ae9d560b27a78a

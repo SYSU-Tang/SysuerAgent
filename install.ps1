@@ -283,7 +283,9 @@ if (-not $NoCheck) {
         & $runPy -m sysuer_assistant --help | Out-Null
         $helpCode = $LASTEXITCODE
         if ($helpCode -eq 0) {
-            $accountOut = & $runPy -m sysuer_assistant account list
+            # doctor 覆盖环境、依赖、凭据库与账号检查，替代原先零散的 account list 探测
+            Write-Host '正在运行 doctor 环境自检……'
+            $accountOut = & $runPy -m sysuer_assistant doctor
             $accountCode = $LASTEXITCODE
         }
     } finally {
@@ -297,12 +299,20 @@ if (-not $NoCheck) {
         Stop-Install '自检失败：sysuer_assistant 模块无法启动（是否漏装依赖？）'
     }
     if ($accountCode -ne 0) {
-        Stop-Install '自检失败：account list 执行出错'
+        if ($NoDeps) {
+            Write-WarningLine 'doctor 未通过；因指定了 -NoDeps，请自行安装依赖后重跑 doctor'
+        } else {
+            Stop-Install 'doctor 自检未通过，按输出中的 next_steps 处理后重试'
+        }
     }
 
     Write-Host ($accountOut -join "`n")
-    if ($accountOut -match 'backends\.(fail|null|chainer)') {
-        Write-WarningLine '当前系统没有可用的加密凭据库后端，账号密码无法保存，请检查 Windows 凭据管理器服务是否可用'
+    if (($accountOut -join "`n") -match '"ready": false') {
+        if ($NoDeps) {
+            Write-WarningLine 'doctor 报告环境未就绪（ready: false）；因指定了 -NoDeps，请自行安装依赖后重跑 doctor'
+        } else {
+            Stop-Install 'doctor 报告环境未就绪（ready: false），按上方 next_steps 处理后重试'
+        }
     }
 }
 

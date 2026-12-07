@@ -15,7 +15,6 @@
   <a href="#宠物">领养鸭鸭</a>
 </p>
 
-
 面向中山大学学生的校园助手 Agent：把 14 个校园系统的接口整理成该 Agent 可直接查阅的业务参考，补充无需登录即可获取的校园公开知识，并提供统一的会话与凭据管理模块，附带一个可直接运行的 demo。
 
 ## 解决什么问题
@@ -70,11 +69,23 @@ sh install.sh --global
 | `-Global` | `--global` | 安装到用户主目录下的 skills 目录 |
 | `-Python <命令>` | `--python <命令>` | 指定 Python 解释器，需 3.11+，默认自动选择 |
 | `-NoDeps` | `--no-deps` | 跳过依赖安装 |
-| `-NoCheck` | `--no-check` | 跳过安装后的自检 |
+| `-NoCheck` | `--no-check` | 跳过安装后的 doctor 自检 |
 | `-WithPrompt <文件>` | `--with-prompt <文件>` | 同时把面向终端用户的校园助手 Agent 提示词复制为指定文件 |
 | `-Force` | `--force` | 目标目录已有其他内容时强制覆盖 |
 
 > 重复执行会更新已安装的 Skill，虚拟环境与已保存的账号不受影响。
+
+安装最后会自动运行 `doctor`，检查 Python 版本、依赖、数据目录权限、凭据库后端与账号状态：
+
+- `ready: true` —— 环境就绪，按输出的下一步设置账号即可。
+- `ready: false` —— 安装以非零退出码结束，按输出中的 `next_steps` 处理后重跑安装。
+- 同时指定了 `-NoDeps` / `--no-deps` 时，未就绪只作警告（依赖由用户自行安装）。
+
+跳过自检加 `-NoCheck` / `--no-check`；安装后也可随时手动运行：
+
+```sh
+python -m sysuer_assistant doctor
+```
 
 ## 卸载
 

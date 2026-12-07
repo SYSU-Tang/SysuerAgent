@@ -183,16 +183,38 @@ if [ "$DO_CHECK" = 1 ]; then
 			"$RUN_PY" -m sysuer_assistant --help >/dev/null
 	) || die "自检失败：sysuer_assistant 模块无法启动（是否漏装依赖？）"
 
-	account_out=$(
+	# doctor 覆盖环境、依赖、凭据库与账号检查，替代原先零散的 account list 探测
+	printf '正在运行 doctor 环境自检……\n'
+	set +e
+	doctor_out=$(
 		cd "$TARGET_ABS/scripts" &&
-			"$RUN_PY" -m sysuer_assistant account list
-	) || die "自检失败：account list 执行出错"
+			"$RUN_PY" -m sysuer_assistant doctor
+	)
+	doctor_code=$?
+	set -e
 
-	printf '%s\n' "$account_out"
+	printf '%s\n' "$doctor_out"
 
-	case "$account_out" in
-	*backends.fail* | *backends.null* | *backends.chainer*)
-		warn "当前系统没有可用的加密凭据库后端，账号密码无法保存。Linux 上需安装并启动 Secret Service（gnome-keyring / KWallet），或改用 macOS / Windows"
+	if [ "$doctor_code" -ne 0 ]; then
+		if [ "$DO_DEPS" = 0 ]; then
+			warn "doctor 未通过；因指定了 --no-deps，请自行安装依赖后重跑 doctor"
+		else
+			die "doctor 自检未通过，按输出中的 next_steps 处理后重试"
+		fi
+	fi
+	case "$doctor_out" in
+	*"\"ready\": true"*)
+		: # 环境就绪
+		;;
+	*"\"ready\": false"*)
+		if [ "$DO_DEPS" = 0 ]; then
+			warn "doctor 报告环境未就绪（ready: false）；因指定了 --no-deps，请自行安装依赖后重跑 doctor"
+		else
+			die "doctor 报告环境未就绪（ready: false），按上方 next_steps 处理后重试"
+		fi
+		;;
+	*)
+		warn "doctor 输出中没有 ready 字段，请人工确认"
 		;;
 	esac
 fi
